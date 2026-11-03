@@ -17,6 +17,7 @@
 | `sa_sets2023/` | 學長 SA-SETS 原始程式重現，**可直接執行** | SA-SETS 2023 原始程式重現 |
 | `rl_experiments/` | E01–E06 RL 實驗 | rl_experiments |
 | `artifacts/` | 9/19–10/10 原本在 `wsn_project/artifacts/` 的一次性腳本、報告與舊實驗結果 | artifacts |
+| `experiment/` | 原 `Algorithm/experiment/`：分散式路由、保留路由、局部排程、量子局部 v2、mealpy GA、TN-GEO 等獨立原型與結果 | experiment |
 
 ## RL-SETS v1–v5（2026-10-04 移入，檔案在 `rl_sets/`）
 
@@ -259,3 +260,8 @@ E07 用到的 E03／E06 環境程式已複製進 E07（`base_e03.py`、`base_e06
 | 檔案 | 內容 |
 | --- | --- |
 | `wsn_research_before_cleanup_20261002.tar.gz` | 10/02 整理前 `wsn問題研究` 的 markdown 文件（量子編碼、代理模型、CP-SAT 文獻調查、2023 計劃書等） |
+
+## experiment（2026-11-03 移入，原 `Algorithm/experiment/`）
+
+整個資料夾原封不動搬來（程式、設計文件、log、`results/`、`.numba_cache`），各子專案說明見資料夾內 README。
+程式裡的 `from Algorithm.experiment...` 仍指向原位置，要重跑需先把 import 改成 `legacy.experiment...` 或移回原位。

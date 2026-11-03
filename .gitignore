@@ -45,4 +45,4 @@ Models/*
 # 全域擋 *.png 只會讓之後要進版控的論文圖表被默默略過。
 
 # 研究原型的實驗產物
-Algorithm/experiment/results
+legacy/experiment/results

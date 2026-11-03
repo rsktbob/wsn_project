@@ -12,4 +12,4 @@
 
 這是特定參數下的路由原型驗證，非完整論文效能證據；多數實驗因控制或資料能量不足停止。固定需求服務時間不能與同時最佳化感測排程的 Ring-SETS 壽命直接比較。
 
-完整設計與重現命令見 ../../codes/2027WSN/Algorithm/experiment/README.md；config.json 記錄參數，各 JSON 保存逐 slot 下一跳及成本。
+完整設計與重現命令見 ../../experiment/README.md；config.json 記錄參數，各 JSON 保存逐 slot 下一跳及成本。
