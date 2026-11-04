@@ -5,8 +5,8 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from Algorithm.quantum.QditTSpri import QditTSpri
-from Algorithm.quantum.QTSpri import QTSpri
+from Algorithm.quantum.qts.QditTSpri import QditTSpri
+from Algorithm.quantum.qts.QTSpri import QTSpri
 from Problem.Problem import Problem
 from State.PriorityEncoding import PriorityEncoding
 from experiment_algorithms import parse_args, build_algorithm

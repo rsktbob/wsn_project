@@ -28,7 +28,7 @@ P += delta * (g - l) with delta=0.02 (no rotation).
 
 import numpy as np
 
-from Algorithm.quantum.QditTS import QditTS
+from Algorithm.quantum.qts.QditTS import QditTS
 
 
 class QditTS_Smooth(QditTS):

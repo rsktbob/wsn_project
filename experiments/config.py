@@ -9,6 +9,7 @@ from Problem.services import (
     FitnessService,
     FitnessServiceV2,
     FitnessServiceV3,
+    FitnessServiceV4,
 )
 
 IMPLEMENTATION_NAME = "algorithm"
@@ -17,6 +18,7 @@ FITNESS_SERVICES = {
     "v1": FitnessService,
     "v2": FitnessServiceV2,
     "v3": FitnessServiceV3,
+    "v4": FitnessServiceV4,
 }
 ROUTING_SERVICES = ("v1",)
 

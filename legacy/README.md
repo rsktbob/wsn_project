@@ -7,7 +7,7 @@
 
 | 資料夾 | 內容 | 詳細說明 |
 | --- | --- | --- |
-| `algorithms/` | 淘汰的演算法：misc、nsga、Routing、Scheduling、map_elites、gomea、BaseGA、SA-SETS 選區變體、QEA3、Q-Ring-SE、Q-SI-SETS、CodingSEv2 | 下面各節 |
+| `algorithms/` | 淘汰的演算法：misc、nsga、Routing、Scheduling、map_elites、gomea、BaseGA、SA-SETS 選區變體、QEA3、Q-Ring-SE、Q-SI-SETS、Qdit-TS smooth、CodingSEv2 | 下面各節 |
 | `core/` | 只被淘汰演算法用到的 `evaluation.py`、`initialization.py`、`budget.py` | Retired core helpers、Evaluation budget helper |
 | `plotting/` | 選區策略第一段的繪圖 | SA-SETS 選區變體 |
 | `tests/` | 上述淘汰程式的測試，不在現行測試套件 | 下面各節 |
@@ -205,6 +205,20 @@ label `Q-SI-SETS (SI-SETS with Q-bit goods)`。parameter_basis 說明：same def
 **結果（10/13）：** 三個版本都沒贏 si_sets，最好的 guided 只追平。
 **若要恢復：** 檔案移回原位置，並在 `experiments/registry.py`、`experiments/presets.py`、`experiments/parameter_basis.json` 加回 `qsi_sets`。
 
+
+## Qdit-TS smooth（2026-11-03 移入）
+
+使用者決定移出正式程式。**不在 registry、不在測試套件內**；import 路徑仍指向 `Algorithm.quantum.QditTS_Smooth`，不能直接執行。
+平滑在所有測試都沒贏 Qdit-TS（10/18：kernel (1, 0.25) 1068.5 對 kernel (1,)＝Qdit-TS 1079.7）。
+
+| 檔案 | 原位置 | 內容 |
+| --- | --- | --- |
+| `algorithms/quantum/QditTS_Smooth.py` | `Algorithm/quantum/` | Qdit-TS 的更新改成把旋轉角分攤到最好／最差選項附近（kernel），等級與優先順序都平滑 |
+| `tests/smoke_qdit_ts_smooth.py` | `tests/` | smoke 測試 |
+
+registry 名 `qdit_ts_smooth`；移除的 preset：n30、rotation 0.2π、kernel (1.0, 0.25)、probability_floor 0.01，label `Qdit-TS smooth`。
+
+**若要恢復：** 檔案移回原位置，並在 `experiments/registry.py`、`experiments/presets.py`、`experiments/parameter_basis.json` 加回 `qdit_ts_smooth`。
 
 ## rl_experiments（10/22）
 

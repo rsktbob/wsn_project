@@ -5,7 +5,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from Algorithm.quantum.QTS import QTS
+from Algorithm.quantum.qts.QTS import QTS
 from Problem.Problem import Problem
 from State.SensorEncoding import SensorEncoding
 from experiment_algorithms import parse_args, build_algorithm

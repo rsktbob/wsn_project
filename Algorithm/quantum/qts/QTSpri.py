@@ -13,7 +13,7 @@ ring_sepri 1156.2, p=.075; seed 12-21: 1150.0 against 1158.9, p=.047).
 
 import numpy as np
 
-from Algorithm.quantum.QTS import QTS
+from Algorithm.quantum.qts.QTS import QTS
 from State.QuantumPriorityEncoding import QuantumPriorityEncoding
 
 

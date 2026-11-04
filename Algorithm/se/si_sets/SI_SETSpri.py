@@ -31,16 +31,17 @@ class SI_SETSpri(SI_SETS):
         return candidate
 
     def mutate_candidate(self, problem, candidate):
-        """1–3 組（90/5/5），每組改開啟、路由或兩者，新值都是 0–9。"""
-        precision = PriorityEncoding.RANK_PRECISION
+        """1–3 組（90/5/5），每組改開啟、路由或兩者。"""
         for _ in range(self.random.choice(self.MUTATION_COUNTS)):
             gene_id = self.random.randrange(self.code_length)
-            activation_id = gene_id - gene_id % 2
+            first_id = gene_id - gene_id % 2
+            first_range = PriorityEncoding.RANK_PRECISION
+            second_range = PriorityEncoding.RANK_PRECISION
             operation = self.random.randint(0, 2)
             if operation in (0, 1):
-                candidate.code[activation_id] = self.random.randrange(precision)
+                candidate.code[first_id] = self.random.randrange(first_range)
             if operation in (0, 2):
-                candidate.code[activation_id + 1] = self.random.randrange(precision)
+                candidate.code[first_id + 1] = self.random.randrange(second_range)
         return candidate
 
 

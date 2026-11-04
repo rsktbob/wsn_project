@@ -39,13 +39,6 @@ ALGORITHM_PRESETS = {
                 'rotation': 0.6283185307179586,
                 'probability_floor': 0.01}},
 
-    'qdit_ts_smooth': {'label': 'Qdit-TS smooth',
-     'encoding': 'SensorEncoding: sensing levels + routing-priority ranks',
-     'params': {'n': 30,
-                'rotation': 0.6283185307179586,
-                'kernel': (1.0, 0.25),
-                'probability_floor': 0.01}},
-
     'qts_pri': {'label': 'QTS-pri',
      'encoding': 'PriorityEncoding: activation priorities (E) + routing priorities (E + F)',
      'params': {'n': 30,

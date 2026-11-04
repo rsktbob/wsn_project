@@ -15,7 +15,7 @@ Defaults n=10, rotation=0.03*pi are the best setting of the 2026-10-18 grid
 
 import numpy as np
 
-from Algorithm.quantum.QditTS import QditTS
+from Algorithm.quantum.qts.QditTS import QditTS
 from State.PriorityEncoding import PriorityEncoding
 
 

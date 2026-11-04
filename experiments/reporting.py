@@ -6,7 +6,7 @@ import sys
 import time
 from pathlib import Path
 
-from Problem.services import FitnessServiceV2, FitnessServiceV3
+from Problem.services import FitnessServiceV2, FitnessServiceV3, FitnessServiceV4
 from Problem.services.evaluation_kernels import NUMBA_AVAILABLE, NUMBA_VERSION
 from State.SensorEncoding import DEFAULT_SENSOR_ENCODING
 
@@ -218,6 +218,15 @@ def build_algorithm_parameter_report(algorithms, args):
             "infeasible": (
                 "fitness = -uncovered_count - disconnected_ratio - "
                 "energy_deficit_ratio"
+            ),
+        }
+    elif fitness_version == "v4":
+        fitness_parameters = {
+            "weights": list(FitnessServiceV4.DEFAULT_WEIGHTS),
+            "feasible": "fitness = quality",
+            "infeasible": (
+                "fitness = 0.5 * quality - 0.5 - uncovered_ratio - "
+                "disconnected_ratio"
             ),
         }
     return {
