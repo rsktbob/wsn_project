@@ -12,6 +12,7 @@ CASES = [
     ("GA", "tests/smoke_ga.py"),
     ("GA variants", "tests/test_ga_variants.py"),
     ("PSO", "tests/test_pso.py"),
+    ("GWO", "tests/test_gwo.py"),
 ]
 
 

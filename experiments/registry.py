@@ -26,6 +26,8 @@ ALGORITHM_IMPORTS = {
     "codingse": ("Algorithm.se.sets.CodingSE", "CodingSE"),
     "ga": ("Algorithm.ga.GA", "GA"),
     "pso": ("Algorithm.pso.PSO", "PSO"),
+    "sno": ("Algorithm.sno.SNO", "SNO"),
+    "gwo": ("Algorithm.gwo.GWO", "GWO"),
     "ga_elitist": ("Algorithm.ga.ElitistGA", "ElitistGA"),
     "ga_adaptive": ("Algorithm.ga.AdaptiveGA", "AdaptiveGA"),
 }

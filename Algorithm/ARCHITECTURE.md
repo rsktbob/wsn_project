@@ -18,6 +18,8 @@
 每對親代的交配率及每個體的突變率。詳見 `ga/README.md`。
 舊 `BaseGA` 保存在 `legacy/algorithms/ga/`，供封存的 SGA、RGA 引用。
 
+`gwo/GWO.py` 直接繼承 `Algorithm`，用 `Algorithm.score` 評估染色體；初始三個領頭解也計入評估預算。
+
 ## 目錄與責任
 
 ```text
@@ -30,7 +32,7 @@ Algorithm/
 ├─ ga/GA.py              # GA 編碼操作與族群演化流程，直接繼承 Algorithm
 ├─ BasePSO.py            # PSO 粒子更新流程
 ├─ BaseEDA.py            # EDA 分布取樣與更新流程
-├─ BaseGWO.py            # GWO leader 與位置更新流程
+├─ gwo/GWO.py            # GWO 直接繼承 Algorithm，保留三領頭狼與位置更新流程
 ├─ BaseNSGAII.py         # NSGA-II Pareto 排序與族群演化
 ├─ BaseSE.py             # SE 市場、投資與信念更新流程
 ├─ BaseGIGOMEA.py        # GI-GOMEA linkage learning 與 mixing
@@ -53,8 +55,8 @@ Algorithm
 ├─ BaseEDA
 │  ├─ Combine.EDA
 │  └─ Scheduling.NBEDA
-├─ BaseGWO
-│  └─ Combine.GWO
+├─ gwo.GWO
+├─ sno.SNO                       （通用 SpaceNetOptimizer＋SensorEncoding 取整，見 sno/README.md）
 ├─ BaseNSGAII
 │  ├─ Combine.NSGAII
 │  └─ Scheduling.SNSGAII
@@ -142,7 +144,6 @@ RL_SETS v1–v5、`rl_sets_components.py`、`train_rl_sets.py` 及其測試與�
 
 使用組合：
 
-- `BatchEvaluator`：PSO、EDA、GWO 共用的 process workers
 - RLHH 使用的 SA-SETS operators
 
 留在 individual algorithm：

@@ -225,8 +225,7 @@ def build_algorithm_parameter_report(algorithms, args):
             "weights": list(FitnessServiceV4.DEFAULT_WEIGHTS),
             "feasible": "fitness = quality",
             "infeasible": (
-                "fitness = 0.5 * quality - 0.5 - uncovered_ratio - "
-                "disconnected_ratio"
+                "fitness = 0.5 * quality - 0.5 - uncovered_ratio"
             ),
         }
     return {

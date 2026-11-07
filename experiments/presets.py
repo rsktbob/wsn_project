@@ -181,6 +181,20 @@ ALGORITHM_PRESETS = {
         "encoding": 'SensorEncoding: sensing choices + routing-priority ranks',
         "params": {'n': 30, 'w': 0.7, 'c1': 1.5, 'c2': 1.5, 'vmax': 0.2},
     },
+    'sno': {
+        "label": 'SNO',
+        "encoding": 'SensorEncoding: sensing choices + routing-priority ranks',
+        "params": {
+            'n_s': 40, 'n_s_end': 4, 'n_x': 6, 'n_x_end': 4, 'n_p': 25,
+            'rho_max': 0.2, 'alpha': 0.5, 'beta': 0.19228474299219128,
+            'cs': 0.75, 'cx': 0.5, 'na_max': 1, 'adapt': True,
+        },
+    },
+    'gwo': {
+        "label": 'GWO',
+        "encoding": 'SensorEncoding: sensing choices + routing-priority ranks',
+        "params": {'n': 60},
+    },
 }
 
 

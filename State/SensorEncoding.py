@@ -121,6 +121,10 @@ class SensorEncoding(Encoding):
         """沿用 v2 排程，但保留無法加入路由的 sensor 與 chromosome。"""
         return self._decode_version(problem, version="v3")
 
+    def decodev4(self, problem):
+        """沿用 v2 排程；無法加入路由的 sensor 在 State 中關閉，chromosome 不變。"""
+        return self._decode_version(problem, version="v4")
+
     def _decode_version(self, problem, version):
         """執行共用的基因準備、版本排程規則及路由建構。"""
         if self.code is None:
@@ -159,7 +163,7 @@ class SensorEncoding(Encoding):
                 np.asarray(problem.coverage_table),
                 np.asarray(schedule_genes, dtype=np.int64),
                 np.asarray(sensor_order, dtype=np.int64),
-                version in ("v2", "v3"),
+                version in ("v2", "v3", "v4"),
                 state.levels,
             )
         else:
@@ -177,8 +181,8 @@ class SensorEncoding(Encoding):
                     state.levels[sensor_id] = schedule_genes[sensor_id]
                     routing_ids.append(int(sensor_id))
 
-            if version in ("v2", "v3"):
-                # v2／v3：從低 priority 端移除仍可由其他 sensor 接手的冗餘。
+            if version in ("v2", "v3", "v4"):
+                # v2／v3／v4：從低 priority 端移除仍可由其他 sensor 接手的冗餘。
                 coverage_count = np.zeros(
                     problem.TARGET_NUMBER,
                     dtype=int,
@@ -206,15 +210,16 @@ class SensorEncoding(Encoding):
                 routing_ids = list(reversed(retained_reversed))
 
         # 路由服務只允許連接到已成功接上基地台的節點，逐步形成無環轉送樹。
-        # V3 失敗時直接保留 level，不需要先關閉再恢復排程。
+        # V3 失敗時直接保留 level，不需要先關閉再恢復排程；v4 關閉失敗的
+        # sensor（level 設 0），但和 v3 一樣不回寫 chromosome。
         routing_result = problem.routing_service.build_routes(
             state,
             routing_ids,
             disable_failed=version != "v3",
         )
-        if version != "v3":
+        if version in ("v1", "v2"):
             # v1／v2 保留歷史副作用：容量失敗會同步關閉 chromosome；
-            # v3 則不修改 State 排程或 encoding。
+            # v3 不修改 State 排程或 encoding，v4 只修改 State。
             for sensor_id in routing_result.capacity_failed_ids:
                 self._disable_sensor(sensor_id)
         # 同步最終排程對應的物理感測半徑。

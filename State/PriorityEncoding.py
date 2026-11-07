@@ -11,6 +11,10 @@ from Problem.services.evaluation_kernels import (
 from State.Encoding import Encoding
 from State.State import State
 
+# decode() 的預設版本：v1 路由失敗時保留 level；v2 在 State 中關閉路由失敗
+# 的 sensor（level 設 0）。兩版都不修改 chromosome。
+DEFAULT_PRIORITY_ENCODING = "v1"
+
 
 class PriorityEncoding(Encoding):
     """每顆感測器兩個 priority 基因 [a0, b0, a1, b1, ...]，不含 level。
@@ -21,7 +25,9 @@ class PriorityEncoding(Encoding):
 
     level 不在染色體中：依開啟順序處理每顆 sensor，選「新增覆蓋最多的最小
     level」；沒有新增覆蓋就不開。之後照 SensorEncoding v3 的規則從開啟順序
-    尾端移除冗餘，再依路由順序建立路由；路由失敗時保留 level，也不修改染色體。
+    尾端移除冗餘，再依路由順序建立路由。路由失敗時 v1 保留 level（對應
+    SensorEncoding v3），v2 關閉該 sensor（對應 SensorEncoding v4）；兩版都
+    不修改染色體。
 
     這組開啟／路由 base 是 2026-10-12 lifetime 實驗選定的（tmp/route_dir、tmp/open_dir）。
     其他 base、level 規則與單基因版本在 2026-10-13 移到 ``legacy/priority_encoding/``。
@@ -126,6 +132,17 @@ class PriorityEncoding(Encoding):
         return np.asarray(retained_reversed[::-1], dtype=np.int64)
 
     def decode(self, problem):
+        return self._decode_version(problem, version=DEFAULT_PRIORITY_ENCODING)
+
+    def decodev1(self, problem):
+        """路由失敗的 sensor 保留 level。"""
+        return self._decode_version(problem, version="v1")
+
+    def decodev2(self, problem):
+        """路由失敗的 sensor 在 State 中關閉（level 設 0）。"""
+        return self._decode_version(problem, version="v2")
+
+    def _decode_version(self, problem, version):
         if self.code is None:
             raise ValueError("PriorityEncoding.code has not been initialized")
         code = np.asarray(self.code, dtype=int)
@@ -155,10 +172,10 @@ class PriorityEncoding(Encoding):
         routing_ids = retained[np.argsort(rank[retained])]
 
         problem.routing_service.build_routes(
-            state, routing_ids, disable_failed=False
+            state, routing_ids, disable_failed=version == "v2"
         )
         problem.resolve_state_radius(state)
         return state
 
 
-__all__ = ["PriorityEncoding"]
+__all__ = ["DEFAULT_PRIORITY_ENCODING", "PriorityEncoding"]

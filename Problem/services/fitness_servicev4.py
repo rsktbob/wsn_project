@@ -21,8 +21,7 @@ class FitnessServiceV4:
 
         infeasible (an uncovered target, a disconnected active sensor, or a
         sensor with negative remaining energy):
-            fitness = 0.5 * quality - 0.5 - uncovered_percent
-                      - disconnected_ratio                               # in [-2.5, 0]
+            fitness = 0.5 * quality - 0.5 - uncovered_percent          # in [-1.5, 0]
 
     v3 split the infeasible case in two: incomplete coverage used the
     formula above, and disconnected / energy-negative states were floored
@@ -30,8 +29,11 @@ class FitnessServiceV4:
     SensorEncoding (which can switch a sensor off and leave a target
     uncovered) and PriorityEncoding (whose decoder opens every sensor that
     adds coverage, so a dying sensor ends up disconnected) on one scale.
-    The energy-deficit term is dropped: a sensor short of energy cannot
-    send its own packets, so the router already counts it as disconnected.
+    The energy-deficit and disconnected-ratio terms are dropped: a
+    disconnected or energy-negative state is still infeasible, but only
+    coverage and quality grade it.  With SensorEncoding v4 / PriorityEncoding
+    v2 the decoder switches routing failures off, so their targets show up
+    in ``uncovered_percent`` instead.
     """
 
     OBJECTIVE_NAMES = (
@@ -128,13 +130,10 @@ class FitnessServiceV4:
         )
 
         if uncovered_count or disconnected_count or len(energy_failed):
-            active_count = max(1, int(np.count_nonzero(sensing_radii > 0)))
-            disconnected_ratio = disconnected_count / active_count
             desired_fitness = (
                 self.INFEASIBLE_QUALITY_WEIGHT * quality
                 - self.INFEASIBLE_QUALITY_WEIGHT
                 - uncovered_percent
-                - disconnected_ratio
             )
             if debug:
                 print("energy failed sensors", energy_failed)
