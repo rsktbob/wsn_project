@@ -1,0 +1,398 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="460.8pt" viewBox="0 0 864 460.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-10T01:16:33.430298</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 460.8 
+L 864 460.8 
+L 864 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 65.98 413.396 
+L 853.2 413.396 
+L 853.2 32.64 
+L 65.98 32.64 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="172.562776" y="431.856" transform="rotate(-0 172.562776 431.856)">GA</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="363.914259" y="431.856" transform="rotate(-0 363.914259 431.856)">PSO</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="555.265741" y="431.856" transform="rotate(-0 555.265741 431.856)">SA-SETS</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="746.617224" y="431.856" transform="rotate(-0 746.617224 431.856)">Quantum Region SE</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 65.98 413.396 
+L 853.2 413.396 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_5">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="62.48" y="419.556" transform="rotate(-0 62.48 419.556)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 65.98 362.628533 
+L 853.2 362.628533 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_6">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="62.48" y="368.788533" transform="rotate(-0 62.48 368.788533)">200</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 65.98 311.861067 
+L 853.2 311.861067 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_7">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="62.48" y="318.021067" transform="rotate(-0 62.48 318.021067)">400</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 65.98 261.0936 
+L 853.2 261.0936 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="62.48" y="267.2536" transform="rotate(-0 62.48 267.2536)">600</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 65.98 210.326133 
+L 853.2 210.326133 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="62.48" y="216.486133" transform="rotate(-0 62.48 216.486133)">800</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <path d="M 65.98 159.558667 
+L 853.2 159.558667 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_10">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="62.48" y="165.718667" transform="rotate(-0 62.48 165.718667)">1000</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_17">
+      <path d="M 65.98 108.7912 
+L 853.2 108.7912 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_11">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="62.48" y="114.9512" transform="rotate(-0 62.48 114.9512)">1200</text>
+     </g>
+    </g>
+    <g id="ytick_8">
+     <g id="line2d_19">
+      <path d="M 65.98 58.023733 
+L 853.2 58.023733 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_20"/>
+     <g id="text_12">
+      <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="62.48" y="64.183733" transform="rotate(-0 62.48 64.183733)">1400</text>
+     </g>
+    </g>
+    <g id="text_13">
+     <text style="font-size: 16px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="25.48" y="223.018" transform="rotate(-90 25.48 223.018)">網路壽命（lifetime）</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 65.98 413.396 
+L 853.2 413.396 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 101.762727 413.396 
+L 170.649261 413.396 
+L 170.649261 199.868035 
+L 101.762727 199.868035 
+z
+" clip-path="url(#p9c1a0b93c4)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(117.471229 164.004109)">841.2</text>
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(114.133729 180.190047)">±57.9</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 174.476291 413.396 
+L 243.362825 413.396 
+L 243.362825 159.152527 
+L 174.476291 159.152527 
+z
+" clip-path="url(#p9c1a0b93c4)" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(186.022292 128.163081)">1001.6</text>
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(186.847292 144.349019)">±38.7</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 293.11421 413.396 
+L 362.000744 413.396 
+L 362.000744 224.439489 
+L 293.11421 224.439489 
+z
+" clip-path="url(#p9c1a0b93c4)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(308.822711 173.507139)">744.4</text>
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(301.322711 189.790342)">±116.9</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 365.827773 413.396 
+L 434.714307 413.396 
+L 434.714307 140.723937 
+L 365.827773 140.723937 
+z
+" clip-path="url(#p9c1a0b93c4)" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(377.373775 115.990091)">1074.2</text>
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(378.198775 132.176029)">±14.0</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 484.465693 413.396 
+L 553.352227 413.396 
+L 553.352227 176.667303 
+L 484.465693 176.667303 
+z
+" clip-path="url(#p9c1a0b93c4)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(500.174194 149.756572)">932.6</text>
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(496.836694 165.94251)">±22.6</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 14px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52514e" x="591.622523" y="400.29332" transform="rotate(-0 591.622523 400.29332)">不適用</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 675.817175 413.396 
+L 744.703709 413.396 
+L 744.703709 156.461851 
+L 675.817175 156.461851 
+z
+" clip-path="url(#p9c1a0b93c4)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(687.363177 130.806564)">1012.2</text>
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(688.188177 146.992501)">±17.7</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 748.530739 413.396 
+L 817.417273 413.396 
+L 817.417273 133.007282 
+L 748.530739 133.007282 
+z
+" clip-path="url(#p9c1a0b93c4)" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(760.07674 108.258986)">1104.6</text>
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; fill: #0b0b0b" transform="translate(760.90174 124.444924)">±14.1</text>
+   </g>
+   <g id="text_22">
+    <text style="font-size: 18px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #0b0b0b" x="853.2" y="26.64" transform="rotate(-0 853.2 26.64)">MAP05</text>
+   </g>
+   <g id="LineCollection_1">
+    <path d="M 136.205994 214.558179 
+L 136.205994 185.177892 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #52514e; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_21">
+    <defs>
+     <path id="mfecc0c0b1a" d="M 4.5 0 
+L -4.5 -0 
+" style="stroke: #52514e"/>
+    </defs>
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="136.205994" y="214.558179" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="line2d_22">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="136.205994" y="185.177892" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="LineCollection_2">
+    <path d="M 208.919558 168.96819 
+L 208.919558 149.336863 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #52514e; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_23">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="208.919558" y="168.96819" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="line2d_24">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="208.919558" y="149.336863" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="LineCollection_3">
+    <path d="M 327.557477 254.100791 
+L 327.557477 194.778187 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #52514e; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_25">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="327.557477" y="254.100791" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="line2d_26">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="327.557477" y="194.778187" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="LineCollection_4">
+    <path d="M 400.27104 144.283999 
+L 400.27104 137.163874 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #52514e; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_27">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="400.27104" y="144.283999" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="line2d_28">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="400.27104" y="137.163874" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="LineCollection_5">
+    <path d="M 518.90896 182.404251 
+L 518.90896 170.930355 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #52514e; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_29">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="518.90896" y="182.404251" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="line2d_30">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="518.90896" y="170.930355" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="LineCollection_6">
+    <path d="M 710.260442 160.943356 
+L 710.260442 151.980346 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #52514e; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_31">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="710.260442" y="160.943356" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="line2d_32">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="710.260442" y="151.980346" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="LineCollection_7">
+    <path d="M 782.974006 136.581794 
+L 782.974006 129.432769 
+" clip-path="url(#p9c1a0b93c4)" style="fill: none; stroke: #52514e; stroke-width: 1.2"/>
+   </g>
+   <g id="line2d_33">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="782.974006" y="136.581794" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="line2d_34">
+    <g clip-path="url(#p9c1a0b93c4)">
+     <use xlink:href="#mfecc0c0b1a" x="782.974006" y="129.432769" style="fill: #1f77b4; stroke: #52514e"/>
+    </g>
+   </g>
+   <g id="legend_1">
+    <g id="patch_11">
+     <path d="M 79.48 59.34 
+L 97.48 59.34 
+L 97.48 48.84 
+L 79.48 48.84 
+z
+" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_23">
+     <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: start" x="109.48" y="59.34" transform="rotate(-0 109.48 59.34)">學長的編碼（使用 SA-SETS）</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 335.858125 59.34 
+L 353.858125 59.34 
+L 353.858125 48.84 
+L 335.858125 48.84 
+z
+" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.2; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_24">
+     <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: start" x="365.858125" y="59.34" transform="rotate(-0 365.858125 59.34)">Priority encoding</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_25">
+   <text style="font-size: 11px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="855.36" y="453.617313" transform="rotate(-0 855.36 453.617313)">每張地圖 5 次執行，誤差線＝標準差；評估次數 10000；GA、PSO、SA-SETS 參數依學長論文設定；SA-SETS 需依開關基因分區，不做 priority 編碼</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p9c1a0b93c4">
+   <rect x="65.98" y="32.64" width="787.22" height="380.756"/>
+  </clipPath>
+ </defs>
+</svg>

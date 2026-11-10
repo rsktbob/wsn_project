@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="890" viewBox="0 0 1060 890" font-family="'Noto Sans CJK TC','Microsoft JhengHei','PingFang TC',sans-serif">
+<rect width="1060" height="890" fill="#fff"/>
+<rect x="260.0" y="24.0" width="140.0" height="50.0" rx="25.0" fill="#2B2F36" stroke="#2B2F36" stroke-width="2"/>
+<text x="308.0" y="57.0" font-size="22" font-weight="bold" fill="#fff" xml:space="preserve">開始</text>
+<polyline points="330.0,74.0 330.0,89.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="330.0,100.0 335.5,87.0 324.5,87.0" fill="#2B2F36"/>
+<rect x="70.0" y="100.0" width="520.0" height="84.0" rx="8.0" fill="#fff" stroke="#2B2F36" stroke-width="2"/>
+<text x="297.0" y="134.0" font-size="22" font-weight="bold" fill="#1E2228" xml:space="preserve">初始化</text>
+<text x="149.2" y="166.0" font-size="19" font-weight="normal" fill="#4A505A" xml:space="preserve">4 區 Q<tspan font-size="13.7" dy="4.8">r</tspan><tspan dy="-4.8">​</tspan> 均勻、h<tspan font-size="13.7" dy="4.8">r</tspan><tspan dy="-4.8">​</tspan> 為空、8 位投資者（CCS）</text>
+<polyline points="330.0,184.0 330.0,199.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="330.0,210.0 335.5,197.0 324.5,197.0" fill="#2B2F36"/>
+<polygon points="330.0,210.0 475.0,258.0 330.0,306.0 185.0,258.0" fill="#FFF8E1" stroke="#2B2F36" stroke-width="2"/>
+<text x="253.0" y="266.0" font-size="22" font-weight="bold" fill="#1E2228" xml:space="preserve">達到評估上限？</text>
+<rect x="595.0" y="229.0" width="210.0" height="58.0" rx="8.0" fill="#fff" stroke="#2B2F36" stroke-width="2"/>
+<text x="645.0" y="265.9" font-size="22" font-weight="bold" fill="#1E2228" xml:space="preserve">輸出最佳解</text>
+<polyline points="475.0,258.0 584.0,258.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="595.0,258.0 582.0,252.5 582.0,263.5" fill="#2B2F36"/>
+<text x="525.0" y="248.0" font-size="20" font-weight="bold" fill="#1E2228" xml:space="preserve">是</text>
+<polyline points="805.0,258.0 869.0,258.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="880.0,258.0 867.0,252.5 867.0,263.5" fill="#2B2F36"/>
+<rect x="880.0" y="233.0" width="130.0" height="50.0" rx="25.0" fill="#2B2F36" stroke="#2B2F36" stroke-width="2"/>
+<text x="923.0" y="266.0" font-size="22" font-weight="bold" fill="#fff" xml:space="preserve">結束</text>
+<polyline points="330.0,306.0 330.0,325.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="330.0,336.0 335.5,323.0 324.5,323.0" fill="#2B2F36"/>
+<text x="342.0" y="328.0" font-size="20" font-weight="bold" fill="#1E2228" xml:space="preserve">否</text>
+<rect x="70.0" y="336.0" width="520.0" height="58.0" rx="8.0" fill="#EAF1FB" stroke="#2F5DA8" stroke-width="2.4"/>
+<text x="160.0" y="372.9" font-size="22" font-weight="bold" fill="#2F5DA8" xml:space="preserve">1. 觀測：</text>
+<text x="251.0" y="372.9" font-size="22" font-weight="normal" fill="#1E2228" xml:space="preserve">依 Q<tspan font-size="15.8" dy="5.5">r</tspan><tspan dy="-5.5">​</tspan> 為每位投資者抽解 o</text>
+<text x="616.0" y="371.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">每位投資者 4 區各抽一條</text>
+<polyline points="330.0,394.0 330.0,409.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="330.0,420.0 335.5,407.0 324.5,407.0" fill="#2B2F36"/>
+<rect x="70.0" y="420.0" width="520.0" height="58.0" rx="8.0" fill="#fff" stroke="#2B2F36" stroke-width="2"/>
+<text x="184.8" y="456.9" font-size="22" font-weight="bold" fill="#1E2228" xml:space="preserve">2. 交換：</text>
+<text x="275.8" y="456.9" font-size="22" font-weight="normal" fill="#1E2228" xml:space="preserve">每條 o 產生兩個子代</text>
+<text x="616.0" y="443.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">子代 1：投資者的 [L, R) 換成 o</text>
+<text x="616.0" y="467.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">子代 2：o 的 [L, R) 換成投資者</text>
+<polyline points="330.0,478.0 330.0,493.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="330.0,504.0 335.5,491.0 324.5,491.0" fill="#2B2F36"/>
+<rect x="70.0" y="504.0" width="520.0" height="58.0" rx="8.0" fill="#fff" stroke="#2B2F36" stroke-width="2"/>
+<text x="165.0" y="540.9" font-size="22" font-weight="bold" fill="#1E2228" xml:space="preserve">3. 評估：</text>
+<text x="256.0" y="540.9" font-size="22" font-weight="normal" fill="#1E2228" xml:space="preserve">64 個子代（8 × 4 × 2）</text>
+<polyline points="330.0,562.0 330.0,577.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="330.0,588.0 335.5,575.0 324.5,575.0" fill="#2B2F36"/>
+<rect x="70.0" y="588.0" width="520.0" height="58.0" rx="8.0" fill="#EAF1FB" stroke="#2F5DA8" stroke-width="2.4"/>
+<text x="181.5" y="624.9" font-size="22" font-weight="bold" fill="#2F5DA8" xml:space="preserve">4. 區域更新：</text>
+<text x="316.5" y="624.9" font-size="22" font-weight="normal" fill="#1E2228" xml:space="preserve">更新 h<tspan font-size="15.8" dy="5.5">r</tspan><tspan dy="-5.5">​</tspan>、旋轉 Q<tspan font-size="15.8" dy="5.5">r</tspan><tspan dy="-5.5">​</tspan></text>
+<text x="616.0" y="599.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">h<tspan font-size="12.2" dy="4.2">r</tspan><tspan dy="-4.2">​</tspan>：該區子代中最好的（變好才換）</text>
+<text x="616.0" y="623.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">最差子代與 h<tspan font-size="12.2" dy="4.2">r</tspan><tspan dy="-4.2">​</tspan> 值不同的基因，</text>
+<text x="616.0" y="647.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">機率移向 h<tspan font-size="12.2" dy="4.2">r</tspan><tspan dy="-4.2">​</tspan></text>
+<polyline points="330.0,646.0 330.0,661.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="330.0,672.0 335.5,659.0 324.5,659.0" fill="#2B2F36"/>
+<rect x="70.0" y="672.0" width="520.0" height="58.0" rx="8.0" fill="#fff" stroke="#2B2F36" stroke-width="2"/>
+<text x="207.5" y="708.9" font-size="22" font-weight="bold" fill="#1E2228" xml:space="preserve">5. 選區：</text>
+<text x="298.5" y="708.9" font-size="22" font-weight="normal" fill="#1E2228" xml:space="preserve">依期望值選一區</text>
+<text x="616.0" y="695.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">期望值 ＝ 區域最佳 × 投資平均 × 市占</text>
+<text x="616.0" y="719.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">經 Beta 分布轉成機率，2 選 1 錦標賽</text>
+<polyline points="330.0,730.0 330.0,745.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="330.0,756.0 335.5,743.0 324.5,743.0" fill="#2B2F36"/>
+<rect x="70.0" y="756.0" width="520.0" height="58.0" rx="8.0" fill="#fff" stroke="#2B2F36" stroke-width="2"/>
+<text x="152.5" y="792.9" font-size="22" font-weight="bold" fill="#1E2228" xml:space="preserve">6. 投資者更新：</text>
+<text x="309.5" y="792.9" font-size="22" font-weight="normal" fill="#1E2228" xml:space="preserve">取所選區的較佳子代</text>
+<text x="616.0" y="791.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">比原本好才取代</text>
+<polyline points="330.0,814.0 330.0,838.0 36.0,838.0 36.0,258.0 174.0,258.0" fill="none" stroke="#2B2F36" stroke-width="2.2"/>
+<polygon points="185.0,258.0 172.0,252.5 172.0,263.5" fill="#2B2F36"/>
+<text x="46.0" y="866.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">下一回合</text>
+<rect x="616.0" y="850.0" width="26.0" height="20.0" rx="4.0" fill="#EAF1FB" stroke="#2F5DA8" stroke-width="2.4"/>
+<text x="652.0" y="867.0" font-size="17" font-weight="normal" fill="#4A505A" xml:space="preserve">量子機率表的部分</text>
+</svg>

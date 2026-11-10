@@ -1,0 +1,267 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="864pt" height="460.8pt" viewBox="0 0 864 460.8" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-11-10T01:09:40.876656</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 460.8 
+L 864 460.8 
+L 864 0 
+L 0 0 
+z
+" style="fill: #fcfcfb"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 63.1 413.396 
+L 853.2 413.396 
+L 853.2 10.8 
+L 63.1 10.8 
+z
+" style="fill: #fcfcfb"/>
+   </g>
+   <g id="matplotlib.axis_1">
+    <g id="xtick_1">
+     <g id="line2d_1"/>
+     <g id="text_1">
+      <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="170.072703" y="431.856" transform="rotate(-0 170.072703 431.856)">GA</text>
+     </g>
+    </g>
+    <g id="xtick_2">
+     <g id="line2d_2"/>
+     <g id="text_2">
+      <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="362.124234" y="431.856" transform="rotate(-0 362.124234 431.856)">PSO</text>
+     </g>
+    </g>
+    <g id="xtick_3">
+     <g id="line2d_3"/>
+     <g id="text_3">
+      <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="554.175766" y="431.856" transform="rotate(-0 554.175766 431.856)">SA-SETS</text>
+     </g>
+    </g>
+    <g id="xtick_4">
+     <g id="line2d_4"/>
+     <g id="text_4">
+      <text style="font-size: 17px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="746.227297" y="431.856" transform="rotate(-0 746.227297 431.856)">Quantum Region SE</text>
+     </g>
+    </g>
+   </g>
+   <g id="matplotlib.axis_2">
+    <g id="ytick_1">
+     <g id="line2d_5">
+      <path d="M 63.1 413.396 
+L 853.2 413.396 
+" clip-path="url(#pe988b64577)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_6"/>
+     <g id="text_5">
+      <text style="font-size: 13px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="59.6" y="419.116" transform="rotate(-0 59.6 419.116)">0</text>
+     </g>
+    </g>
+    <g id="ytick_2">
+     <g id="line2d_7">
+      <path d="M 63.1 353.752148 
+L 853.2 353.752148 
+" clip-path="url(#pe988b64577)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_8"/>
+     <g id="text_6">
+      <text style="font-size: 13px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="59.6" y="359.472148" transform="rotate(-0 59.6 359.472148)">200</text>
+     </g>
+    </g>
+    <g id="ytick_3">
+     <g id="line2d_9">
+      <path d="M 63.1 294.108296 
+L 853.2 294.108296 
+" clip-path="url(#pe988b64577)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_10"/>
+     <g id="text_7">
+      <text style="font-size: 13px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="59.6" y="299.828296" transform="rotate(-0 59.6 299.828296)">400</text>
+     </g>
+    </g>
+    <g id="ytick_4">
+     <g id="line2d_11">
+      <path d="M 63.1 234.464444 
+L 853.2 234.464444 
+" clip-path="url(#pe988b64577)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_12"/>
+     <g id="text_8">
+      <text style="font-size: 13px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="59.6" y="240.184444" transform="rotate(-0 59.6 240.184444)">600</text>
+     </g>
+    </g>
+    <g id="ytick_5">
+     <g id="line2d_13">
+      <path d="M 63.1 174.820593 
+L 853.2 174.820593 
+" clip-path="url(#pe988b64577)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_14"/>
+     <g id="text_9">
+      <text style="font-size: 13px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="59.6" y="180.540593" transform="rotate(-0 59.6 180.540593)">800</text>
+     </g>
+    </g>
+    <g id="ytick_6">
+     <g id="line2d_15">
+      <path d="M 63.1 115.176741 
+L 853.2 115.176741 
+" clip-path="url(#pe988b64577)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_16"/>
+     <g id="text_10">
+      <text style="font-size: 13px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="59.6" y="120.896741" transform="rotate(-0 59.6 120.896741)">1000</text>
+     </g>
+    </g>
+    <g id="ytick_7">
+     <g id="line2d_17">
+      <path d="M 63.1 55.532889 
+L 853.2 55.532889 
+" clip-path="url(#pe988b64577)" style="fill: none; stroke: #e4e3df; stroke-linecap: square"/>
+     </g>
+     <g id="line2d_18"/>
+     <g id="text_11">
+      <text style="font-size: 13px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="59.6" y="61.252889" transform="rotate(-0 59.6 61.252889)">1200</text>
+     </g>
+    </g>
+    <g id="text_12">
+     <text style="font-size: 16px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="24.82" y="212.098" transform="rotate(-90 24.82 212.098)">網路壽命（lifetime）</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 63.1 413.396 
+L 853.2 413.396 
+" style="fill: none; stroke: #52514e; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 99.013636 413.396 
+L 168.152188 413.396 
+L 168.152188 130.356101 
+L 99.013636 130.356101 
+z
+" clip-path="url(#pe988b64577)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="133.582912" y="124.97747" transform="rotate(-0 133.582912 124.97747)">949.1</text>
+   </g>
+   <g id="patch_5">
+    <path d="M 171.993218 413.396 
+L 241.13177 413.396 
+L 241.13177 91.915639 
+L 171.993218 91.915639 
+z
+" clip-path="url(#pe988b64577)" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="206.562494" y="86.537007" transform="rotate(-0 206.562494 86.537007)">1078.0</text>
+   </g>
+   <g id="patch_6">
+    <path d="M 291.065168 413.396 
+L 360.203719 413.396 
+L 360.203719 168.060956 
+L 291.065168 168.060956 
+z
+" clip-path="url(#pe988b64577)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="325.634443" y="162.682325" transform="rotate(-0 325.634443 162.682325)">822.7</text>
+   </g>
+   <g id="patch_7">
+    <path d="M 364.04475 413.396 
+L 433.183301 413.396 
+L 433.183301 78.416247 
+L 364.04475 78.416247 
+z
+" clip-path="url(#pe988b64577)" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="398.614025" y="73.037616" transform="rotate(-0 398.614025 73.037616)">1123.3</text>
+   </g>
+   <g id="patch_8">
+    <path d="M 483.116699 413.396 
+L 552.25525 413.396 
+L 552.25525 112.413242 
+L 483.116699 112.413242 
+z
+" clip-path="url(#pe988b64577)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="517.685975" y="107.034611" transform="rotate(-0 517.685975 107.034611)">1009.3</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 13px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #52514e" x="590.665557" y="399.90723" transform="rotate(-0 590.665557 399.90723)">不適用</text>
+   </g>
+   <g id="patch_9">
+    <path d="M 675.16823 413.396 
+L 744.306782 413.396 
+L 744.306782 86.279295 
+L 675.16823 86.279295 
+z
+" clip-path="url(#pe988b64577)" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="709.737506" y="80.900663" transform="rotate(-0 709.737506 80.900663)">1096.9</text>
+   </g>
+   <g id="patch_10">
+    <path d="M 748.147812 413.396 
+L 817.286364 413.396 
+L 817.286364 62.411813 
+L 748.147812 62.411813 
+z
+" clip-path="url(#pe988b64577)" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: middle; fill: #0b0b0b" x="782.717088" y="57.033182" transform="rotate(-0 782.717088 57.033182)">1176.9</text>
+   </g>
+   <g id="legend_1">
+    <g id="patch_11">
+     <path d="M 76.6 37.5 
+L 94.6 37.5 
+L 94.6 27 
+L 76.6 27 
+z
+" style="fill: #2a78d6; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_21">
+     <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: start" x="106.6" y="37.5" transform="rotate(-0 106.6 37.5)">學長的編碼（使用 SA-SETS）</text>
+    </g>
+    <g id="patch_12">
+     <path d="M 332.978125 37.5 
+L 350.978125 37.5 
+L 350.978125 27 
+L 332.978125 27 
+z
+" style="fill: #eb6834; stroke: #fcfcfb; stroke-width: 1.5; stroke-linejoin: miter"/>
+    </g>
+    <g id="text_22">
+     <text style="font-size: 15px; font-family: 'Noto Sans CJK JP'; text-anchor: start" x="362.978125" y="37.5" transform="rotate(-0 362.978125 37.5)">Priority encoding</text>
+    </g>
+   </g>
+  </g>
+  <g id="text_23">
+   <text style="font-size: 11px; font-family: 'Noto Sans CJK JP'; text-anchor: end; fill: #52514e" x="855.36" y="453.617313" transform="rotate(-0 855.36 453.617313)">6 張地圖 × 每張 5 次執行，評估次數 10000；GA、PSO、SA-SETS 參數依學長論文設定；SA-SETS 需依開關基因分區，不做 priority 編碼</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pe988b64577">
+   <rect x="63.1" y="10.8" width="790.1" height="402.596"/>
+  </clipPath>
+ </defs>
+</svg>
