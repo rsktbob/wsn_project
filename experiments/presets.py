@@ -52,6 +52,21 @@ ALGORITHM_PRESETS = {
                 'rotation': 0.09424777960769379,
                 'probability_floor': 0.01}},
 
+    'quantum_region_se': {
+        'label': 'Quantum Region SE (SA-SETS selection)',
+        'encoding': 'SensorEncoding v4: sensing levels + routing-priority ranks',
+        'params': {'n': 8, 'h': 4, 'w': 4,
+                   'rotation': 0.6283185307179586,
+                   'probability_floor': 0.01},
+    },
+    'quantum_region_se_pri': {
+        'label': 'Quantum Region SE-pri (SA-SETS selection)',
+        'encoding': 'PriorityEncoding v2: activation priorities (E) + routing priorities (E + F)',
+        'params': {'n': 8, 'h': 4, 'w': 4,
+                   'rotation': 0.6283185307179586,
+                   'probability_floor': 0.01},
+    },
+
     'sa_sets': {
         "label": 'SA-SETS',
         "params": {

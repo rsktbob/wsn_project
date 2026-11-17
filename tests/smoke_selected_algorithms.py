@@ -9,6 +9,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 CASES = [
     ("SA-SETS", "tests/smoke_sa_sets.py"),
     ("Ring-SE", "tests/smoke_ring_se.py"),
+    ("Quantum Region SE", "tests/smoke_quantum_region_se.py"),
     ("GA", "tests/smoke_ga.py"),
     ("GA variants", "tests/test_ga_variants.py"),
     ("PSO", "tests/test_pso.py"),

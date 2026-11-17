@@ -13,6 +13,8 @@ ALGORITHM_IMPORTS = {
     "qdit_ts": ("Algorithm.quantum.qts.QditTS", "QditTS"),
     "qts_pri": ("Algorithm.quantum.qts.QTSpri", "QTSpri"),
     "qdit_ts_pri": ("Algorithm.quantum.qts.QditTSpri", "QditTSpri"),
+    "quantum_region_se": ("Algorithm.se.quantum_region_se.QuantumRegionSE", "QuantumRegionSE"),
+    "quantum_region_se_pri": ("Algorithm.se.quantum_region_se.QuantumRegionSE", "QuantumRegionSEPri"),
     "sa_sets": ("Algorithm.se.sets.SA_SETS", "SA_SETS"),
     "sa_setspri": ("Algorithm.se.sets.SA_SETSpri", "SA_SETSpri"),
     "ring_se": ("Algorithm.se.ring_se.Ring_SE", "Ring_SE"),

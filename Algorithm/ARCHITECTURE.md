@@ -71,6 +71,8 @@ Algorithm
 │  ├─ se.ring_se.Ring_SE        （家族三：區域只決定交配範圍，共用商品；每組交易各自隨機選段）
 │  │  ├─ se.ring_se.Ring_SEpri
 │  │  └─ se.ring_se.LinUCB_Ring_SE / LinUCB_Ring_SEpri（每組交易用 LinUCB 選區段）
+│  ├─ se.quantum_region_se.QuantumRegionSE（Q-dit 區域，投資後用 SA-SETS 選區）
+│  │  └─ se.quantum_region_se.QuantumRegionSEPri（PriorityEncoding）
 │  └─ Scheduling.SES
 ├─ BaseGIGOMEA
 │  ├─ Combine.GI_GOMEA
