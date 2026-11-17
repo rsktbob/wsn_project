@@ -1,5 +1,10 @@
 """Two-tier fitness: valid states graded by coverage and quality, invalid
 states floored strictly below them.
+
+重要函式：
+
+* ``FitnessServiceV3._quality_components``：品質＝0.3 ×（1 − 全網耗電比）＋ 0.7 ×（1 − 最差 target 耗電比）
+* ``FitnessServiceV3.evaluate_state``：可行＝品質；覆蓋不足＝0.5Q − c；斷線／電量不足再往下壓
 """
 
 from __future__ import annotations

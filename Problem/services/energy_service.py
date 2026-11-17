@@ -1,3 +1,15 @@
+"""耗電與剩餘電量計算。
+
+重要函式：
+
+* ``calculate_scheduling_cost``：感測耗電＝半徑² × sensing_factor
+* ``calculate_routing_cost``：依 tx_load 與下一跳距離算收發／放大器耗電
+* ``calculate_total_cost``：感測＋傳輸，每顆 sensor 這一段的總耗電
+* ``calculate_remaining_energy``：電量扣掉 cost
+* ``calculate_target_remaining_energy``：每個 target 周圍 sensor 的剩餘電量總和（fitness 用）
+* ``find_energy_failed_sensors``：扣完電量小於 0 的 sensor
+"""
+
 import numpy as np
 
 from Problem.Cal import pj

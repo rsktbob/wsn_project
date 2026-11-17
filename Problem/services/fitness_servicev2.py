@@ -1,4 +1,10 @@
-"""Depletion-based fitness with a feasible maximum of one."""
+"""Depletion-based fitness with a feasible maximum of one.
+
+重要函式：
+
+* ``FitnessServiceV2._aggregate_depletion``：全網耗電／目前電量的比例
+* ``FitnessServiceV2.evaluate_state``：可行時分數最高 1，不可行時加可行性引導項
+"""
 
 from __future__ import annotations
 

@@ -1,3 +1,19 @@
+"""路由：priority、建路由樹、路徑與連線容量。
+
+重要函式：
+
+* ``RoutingResult``：一次建路由的結果（連上、被拒、沒得接、容量不夠的 sensor）
+* ``RoutingService.compute_priorities``：離 BS 遠近分數 proximity_score 與電量分數 energy_score
+* ``RoutingService.build_routes``：依 routing_order 一顆顆接上「瓶頸容量最大」的下一跳，建成路由樹
+* ``RoutingService.build_capacities``：建 link_capacity[sensor, level, next_hop] 與放大器成本 amp_cost
+* ``RoutingService.update_capacities``：把已耗電反映到 link_capacity
+* ``RoutingService.trace_paths``／``trace_path``：追 sensor 到 BS 的路徑（偵測迴圈）
+* ``RoutingService.calculate_loads``：每顆 sensor 要傳／轉送的封包量
+* ``RoutingService.find_disconnected``：連不到 BS 的開啟 sensor
+
+檔案最後的 ``calculate_routing_priority``、``trace_route`` 等是舊名稱相容層。
+"""
+
 from dataclasses import dataclass
 
 import numpy as np

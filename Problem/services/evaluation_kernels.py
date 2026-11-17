@@ -1,4 +1,16 @@
-"""WSN 評估流程的 Numba 純陣列核心。"""
+"""WSN 評估流程的 Numba 純陣列核心。
+
+重要函式（都是 numba 核心，沒有邊界檢查，呼叫前要先驗 level）：
+
+* ``count_covered_targets_kernel``／``find_uncovered_targets_kernel``：覆蓋次數、未覆蓋 target
+* ``decode_sensor_schedule_kernel``：SensorEncoding 的排程寫進 levels，回傳要建路由的 sensor
+* ``decode_priority_schedule_kernel``：PriorityEncoding 解碼：依優先度貪婪選 level，再反向刪冗餘
+* ``build_routes_kernel``：瓶頸容量最大的貪婪路由，直接寫進 State 陣列
+* ``find_disconnected_kernel``：連不到 BS 的開啟 sensor
+* ``calculate_routing_cost_kernel``：每顆 sensor 的傳輸耗電
+* ``target_remaining_energy_kernel``：每個 target 周圍 sensor 的剩餘電量總和
+* ``warm_evaluation_kernels``：開子程序前先編譯好核心
+"""
 
 from __future__ import annotations
 

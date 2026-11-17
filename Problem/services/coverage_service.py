@@ -1,3 +1,14 @@
+"""覆蓋相關計算（Problem 的覆蓋功能都轉給這裡）。
+
+重要函式：
+
+* ``calculate_coverage_matrix``：建 coverage_table[target, sensor, level] 與最大半徑下的 target_sensor_mask
+* ``count_covered_targets``：每個 target 被幾顆開啟的 sensor 覆蓋
+* ``find_uncovered_targets``：回傳沒被覆蓋的 target id
+* ``build_cover_candidate_sets``：每個 target 可用的 [sensor, level] 清單（CCS 初始化用）
+* ``_prepare_schedule``／``_validate_schedule_options``：進 numba 核心前驗一次 level 範圍（核心沒有邊界檢查）
+"""
+
 import numpy as np
 
 from Problem.services.evaluation_kernels import (

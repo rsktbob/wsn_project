@@ -1,5 +1,10 @@
 """Two-case fitness: feasible states graded by quality, every other state
 scored on one shared penalty scale.
+
+重要函式：
+
+* ``FitnessServiceV4._quality_components``：品質＝0.3 ×（1 − 全網耗電比）＋ 0.7 ×（1 − 最差 target 耗電比）
+* ``FitnessServiceV4.evaluate_state``：只分兩種：可行＝品質；不可行＝0.5 × 品質 − 0.5 − 未覆蓋比例
 """
 
 from __future__ import annotations

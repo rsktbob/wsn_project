@@ -1,3 +1,13 @@
+"""sensor 移動：把關閉的 sensor 移到覆蓋弱或沒覆蓋的 target 附近（experiments/problem_setup.py 的 apply_mobility 會用到）。
+
+重要函式：
+
+* ``MobilityService.relocate_sensors``：主入口，移動 sensor 後回傳更新的座標資料
+* ``_move_uncovered_sensors``：先處理沒被覆蓋的 target
+* ``_select_backup_targets``／``_select_mobile_sensors``：挑要補強的 target、挑要移動的 sensor
+* ``Move``：舊名稱相容層
+"""
+
 import numpy as np
 
 

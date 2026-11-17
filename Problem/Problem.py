@@ -2,6 +2,41 @@
 
 演算法與 State 應把 ``Problem`` 視為環境介面：State 負責把基因解碼成
 ``levels``、``next_hops``、``tx_load``，Problem 再統一處理覆蓋、路由、能量與 fitness。
+
+重要函式一覽（Problem 類別）：
+
+* 建立問題
+  * ``__init__``：建地圖、BS、感測等級、距離表、能量參數，最後建好容量表與解碼快取
+  * ``create_map_data``：隨機產生或從 csv 載入 sensor／target 座標，通過檢查才採用
+  * ``validate_problem``：最大感測範圍下每個 target 都要被至少 k 顆 sensor 覆蓋
+  * ``sort_nodes_by_bs_distance``：把 sensor 依「距離環 → 環內角度」重排成染色體順序
+  * ``configure_sensing_ranges``：建立每顆 sensor 的可選感測半徑表（discrete／bucketed／exact）
+* 感測範圍查詢
+  * ``sensing_option_count``／``sensing_radius``／``sensing_cost``／``maximum_radius``
+  * ``validate_schedule_bounds``：檢查每顆 sensor 的 level 沒超出自己的選項數
+  * ``resolve_radius``／``state_radius``：level 索引轉成實際半徑
+* 覆蓋（交給 CoverageService）
+  * ``calculate_coverage_matrix``：建 coverage_table[target, sensor, level]
+  * ``count_covered_targets``：每個 target 被幾顆開啟的 sensor 覆蓋
+  * ``find_uncovered_targets``：沒被覆蓋的 target
+  * ``build_cover_candidate_sets``：每個 target 可用的 [sensor, level] 清單（CCS 用）
+* 路由（交給 RoutingService）
+  * ``compute_priorities``：算離 BS 遠近分數與剩餘電量分數，給路由／priority 用
+  * ``build_capacities``／``update_capacities``：建立、更新連線容量表 link_capacity
+  * ``trace_paths``：追每顆開啟 sensor 到 BS 的路徑
+  * ``calculate_loads``：依路徑算每顆 sensor 要傳／轉送的封包量
+  * ``find_disconnected``：連不到 BS 的開啟 sensor
+* 能量與評估（交給 EnergyService／FitnessService）
+  * ``calculate_total_cost``：每顆 sensor 這一段的耗電＝感測＋傳輸
+  * ``evaluate_state``：算 fitness 分量
+  * ``calculate_remaining_energy``：電量扣掉這一段的耗電
+  * ``find_energy_failed_sensors``：扣完電量小於 0 的 sensor
+* lifetime 推進
+  * ``prepare_coding_cache``：換下一段前，用已耗電更新容量、CCS 和 priority
+  * ``is_state_alive``：電量夠、全連通、全覆蓋才能再撐一段
+
+``J``、``FULL``、``CCS`` 等 property 和檔案最後的 ``CalAllDistance``、``LifeCheck`` 等
+大寫方法都是舊名稱的相容層，行為和上面的新名稱相同。
 """
 
 import numpy as np
@@ -509,9 +544,11 @@ class Problem:
             self.sensing_costs = self.radius_table**2 * self.sensing_factor
 
     def sensing_option_count(self, sensor_id):
+        """這顆 sensor 有幾個 level 可選（含 0＝關閉）。"""
         return int(self.radius_option_counts[int(sensor_id)])
 
     def sensing_radius(self, sensor_id, option_id):
+        """把 (sensor, level) 換成實際感測半徑；超出範圍會報錯。"""
         sensor_id = int(sensor_id)
         option_id = int(option_id)
         if not 0 <= sensor_id < self.SENSOR_NUMBER:
@@ -523,6 +560,7 @@ class Problem:
         return float(self.radius_table[sensor_id, option_id])
 
     def sensing_cost(self, sensor_id, option_id):
+        """(sensor, level) 的感測耗電＝半徑² × sensing_factor。"""
         sensor_id = int(sensor_id)
         option_id = int(option_id)
         self.sensing_radius(sensor_id, option_id)
@@ -614,6 +652,7 @@ class Problem:
         return min(max(1, level), len(options) - 1)
 
     def maximum_radius(self, sensor_id=None):
+        """某顆 sensor 的最大感測半徑；不給 sensor_id 時回傳全部 sensor 中最大的。"""
         if sensor_id is None:
             return float(np.max(self.radius_table[:, -1]))
         return float(self.radius_options[int(sensor_id)][-1])

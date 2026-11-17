@@ -1,3 +1,10 @@
+"""fitness v1（學長的 fitness）：總剩餘電量、最小剩餘電量、覆蓋三個加權分量。
+
+重要函式：
+
+* ``FitnessService.evaluate_state``：回傳三個 fitness 分量，總和就是 fitness
+"""
+
 import numpy as np
 
 
