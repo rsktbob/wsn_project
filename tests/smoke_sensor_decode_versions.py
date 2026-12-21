@@ -91,10 +91,10 @@ def main():
         encoding.decodev3(problem).levels,
         [0, 0, 1],
     )
-    # 公開 decode 現在選擇 v3；無路由拒絕時與 v2 排程相同。
+    # 公開 decode 現在選擇 v1（DEFAULT_SENSOR_ENCODING）。
     np.testing.assert_array_equal(
         encoding.decode(problem).levels,
-        [0, 0, 1],
+        encoding.decodev1(problem).levels,
     )
     np.testing.assert_array_equal(encoding.code, code)
 

@@ -6,7 +6,7 @@ This is the 2026-11-10 final `QRegionE_Swap2_SASelect_A` experiment, moved from
 | Registry name | Class | Encoding |
 | --- | --- | --- |
 | `quantum_region_se` | `QuantumRegionSE` | SensorEncoding v4 |
-| `quantum_region_se_pri` | `QuantumRegionSEPri` | PriorityEncoding v2 |
+| `quantum_region_se_pri` | `QuantumRegionSEPri`（`QuantumRegionSEPri.py`，2026-11-30 拆出） | PriorityEncoding v2 |
 
 Each searcher observes every Q-dit region once per round. One observation gives
 both complementary segment-swap children, so the round evaluates `2 × n × h`
@@ -25,7 +25,7 @@ wide defaults. To reproduce the recorded setup, also select fitness v4:
 
 ```bash
 python experiment_algorithms.py --algorithm quantum_region_se quantum_region_se_pri \
-  --mode lifetime --maps maps/maps_100100100.json --runs 5 --seed 7 \
+  --mode lifetime --maps data/100100100_QUICK_MAP_TEST --runs 5 --seed 7 \
   --evaluate 10000 --fitness-service v4
 ```
 

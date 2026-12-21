@@ -9,3 +9,5 @@ python experiment_algorithms.py --algorithm pso --runs 1
 ```
 
 The preset uses 30 particles, inertia `0.7`, cognitive/social coefficients `1.5`, and velocity cap `0.2`. These are exploratory defaults, not tuned WSN parameters. The evaluation budget counts each decoded chromosome exactly once, including a partial final swarm iteration. `history` records the best score after each evaluation.
+
+`pso_pri`（`PSOpri.py`）：同一個 PSO 流程與參數，只把位置離散化成 PriorityEncoding v2（每個基因 0–9）。

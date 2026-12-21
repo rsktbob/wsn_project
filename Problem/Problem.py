@@ -39,6 +39,8 @@
 大寫方法都是舊名稱的相容層，行為和上面的新名稱相同。
 """
 
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -54,6 +56,8 @@ from Problem.services.evaluation_kernels import (
     NUMBA_AVAILABLE,
     first_out_of_range_per_sensor_kernel,
 )
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
 class Problem:
@@ -107,7 +111,8 @@ class Problem:
             S: sensor 數量。
             T: target 數量。
             F: 每個 sensor 的初始能量。
-            FILE: 資料集代號；None 表示隨機產生 sensor/target。
+            FILE: 地圖資料夾路徑（例如 ``data/100100100_QUICK_MAP_TEST/MAP01``）；
+                None 表示隨機產生 sensor/target。
             sch: 舊版呼叫介面保留參數，目前建構流程未使用。
             update_position: 移動後的 sensor 座標；None 表示建立新資料。
             updated_power: 移動或 lifetime 更新後的 sensor 剩餘能量。
@@ -122,13 +127,15 @@ class Problem:
         # 幾何與資料產生工具，負責距離、隨機座標及資料可行性檢查。
         self.G = Cal()
 
-        # FILE/MFILE 分別是輸入資料與舊版處理結果的目錄。
+        # FILE 是地圖資料夾（內含 sensor.csv）；相對路徑以專案根目錄為準。
         if FILE is None:
             print("New")
             self.FILE = None
         else:
-            self.MFILE = "process/" + str(B) + str(S) + str(T) + "_" + str(FILE) + "/"
-            self.FILE = "data/" + str(B) + str(S) + str(T) + "_" + str(FILE) + "/"
+            map_dir = Path(FILE).expanduser()
+            if not map_dir.is_absolute():
+                map_dir = PROJECT_ROOT / map_dir
+            self.FILE = str(map_dir) + "/"
             print("Read:" + self.FILE)
 
         # 基本拓樸大小與 id 陣列。sensor/target 會在 create_map_data 中填入座標。

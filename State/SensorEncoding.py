@@ -12,7 +12,7 @@ from Problem.services.evaluation_kernels import (
 )
 
 # decode() 的預設編碼版本；改版時同時影響 RL checkpoint 的環境契約。
-DEFAULT_SENSOR_ENCODING = "v3"
+DEFAULT_SENSOR_ENCODING = "v1"
 
 
 class SensorEncoding(Encoding):

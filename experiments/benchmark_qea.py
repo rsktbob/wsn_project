@@ -25,7 +25,7 @@ from experiments.evaluation import state_metrics
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--maps', default='maps/maps_100100100.json')
+    parser.add_argument('--maps', default='data/100100100_QUICK_MAP_TEST')
     parser.add_argument('--map-count', type=int, default=3)
     parser.add_argument('--runs', type=int, default=5)
     parser.add_argument('--budget', type=int, default=3006)

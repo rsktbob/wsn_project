@@ -1,4 +1,4 @@
-"""Formal Quantum Region SE keeps the recorded decoder and market behavior."""
+"""Formal Quantum Region SE uses the default decoder like the other algorithms."""
 
 import sys
 from pathlib import Path
@@ -28,10 +28,9 @@ def main():
     old_priority = priority_module.DEFAULT_PRIORITY_ENCODING
     try:
         for name, expected_type in (
-            ("quantum_region_se", "_FinalSensorEncoding"),
-            ("quantum_region_se_pri", "_FinalPriorityEncoding"),
+            ("quantum_region_se", "SensorEncoding"),
+            ("quantum_region_se_pri", "PriorityEncoding"),
         ):
-            results = []
             for sensor_version, priority_version in (("v3", "v1"), ("v4", "v2")):
                 sensor_module.DEFAULT_SENSOR_ENCODING = sensor_version
                 priority_module.DEFAULT_PRIORITY_ENCODING = priority_version
@@ -46,9 +45,12 @@ def main():
                     (algorithm.q_amplitudes ** 2).sum(axis=2), 1.0
                 )
                 assert np.all((algorithm.selected_regions >= 0) & (algorithm.selected_regions < 4))
-                results.append((result.history, algorithm.final_coding.code))
-            np.testing.assert_array_equal(*[run[0] for run in results])
-            np.testing.assert_array_equal(*[run[1] for run in results])
+                version = sensor_version if name == "quantum_region_se" else priority_version
+                coding = algorithm.final_coding
+                np.testing.assert_array_equal(
+                    coding.decode(problem).levels,
+                    coding._decode_version(problem, version=version).levels,
+                )
     finally:
         sensor_module.DEFAULT_SENSOR_ENCODING = old_sensor
         priority_module.DEFAULT_PRIORITY_ENCODING = old_priority

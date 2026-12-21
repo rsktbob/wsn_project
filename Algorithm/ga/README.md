@@ -5,6 +5,7 @@
 | CLI name | Method | Default |
 | --- | --- | --- |
 | `ga` | Tournament selection, fixed two-point crossover and 2023-thesis mutation (each chromosome with probability mu redraws one random gene) | n=30, cu=0.8, mu=0.1 |
+| `ga_pri` | GA 流程不變，染色體換成 PriorityEncoding v2（`GApri.py`；基因全 0–9、均勻隨機初始化） | n=30, cu=0.8, mu=0.1 |
 | `ga_elitist` | As GA, plus two cached elites | n=30, elite_count=2 |
 | `ga_adaptive` | Srinivas–Patnaik (1994) fitness-dependent crossover and mutation probabilities | n=30, k1=k3=1, k2=k4=0.5, baseline mutation=0.005 |
 

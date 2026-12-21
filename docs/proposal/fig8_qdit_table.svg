@@ -1,0 +1,1038 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="496.36281pt" height="167.228207pt" viewBox="0 0 496.36281 167.228207" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-02T10:48:47.232260</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.0, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 167.228207 
+L 496.36281 167.228207 
+L 496.36281 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 74.869887 53.036818 
+L 101.63283 53.036818 
+L 101.63283 34.907082 
+L 74.869887 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f7f7f7; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 101.63283 53.036818 
+L 128.395774 53.036818 
+L 128.395774 34.907082 
+L 101.63283 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f4f4f4; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 128.395774 53.036818 
+L 155.158717 53.036818 
+L 155.158717 34.907082 
+L 128.395774 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #eaeaea; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 155.158717 53.036818 
+L 181.92166 53.036818 
+L 181.92166 34.907082 
+L 155.158717 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #d9d9d9; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 181.92166 53.036818 
+L 208.684604 53.036818 
+L 208.684604 34.907082 
+L 181.92166 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 208.684604 53.036818 
+L 235.447547 53.036818 
+L 235.447547 34.907082 
+L 208.684604 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #bdbdbd; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 235.447547 53.036818 
+L 262.210491 53.036818 
+L 262.210491 34.907082 
+L 235.447547 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #9f9f9f; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 262.210491 53.036818 
+L 288.973434 53.036818 
+L 288.973434 34.907082 
+L 262.210491 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #8d8d8d; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 288.973434 53.036818 
+L 315.736377 53.036818 
+L 315.736377 34.907082 
+L 288.973434 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #848484; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_11">
+    <path d="M 315.736377 53.036818 
+L 342.499321 53.036818 
+L 342.499321 34.907082 
+L 315.736377 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 74.869887 71.166554 
+L 101.63283 71.166554 
+L 101.63283 53.036818 
+L 74.869887 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #eaeaea; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 101.63283 71.166554 
+L 128.395774 71.166554 
+L 128.395774 53.036818 
+L 101.63283 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #e4e4e4; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 128.395774 71.166554 
+L 155.158717 71.166554 
+L 155.158717 53.036818 
+L 128.395774 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #d9d9d9; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 155.158717 71.166554 
+L 181.92166 71.166554 
+L 181.92166 53.036818 
+L 155.158717 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 181.92166 71.166554 
+L 208.684604 71.166554 
+L 208.684604 53.036818 
+L 181.92166 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #bdbdbd; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 208.684604 71.166554 
+L 235.447547 71.166554 
+L 235.447547 53.036818 
+L 208.684604 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #a9a9a9; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_18">
+    <path d="M 235.447547 71.166554 
+L 262.210491 71.166554 
+L 262.210491 53.036818 
+L 235.447547 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #959595; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_19">
+    <path d="M 262.210491 71.166554 
+L 288.973434 71.166554 
+L 288.973434 53.036818 
+L 262.210491 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #bdbdbd; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_20">
+    <path d="M 288.973434 71.166554 
+L 315.736377 71.166554 
+L 315.736377 53.036818 
+L 288.973434 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_21">
+    <path d="M 315.736377 71.166554 
+L 342.499321 71.166554 
+L 342.499321 53.036818 
+L 315.736377 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #dfdfdf; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_22">
+    <path d="M 74.869887 89.29629 
+L 101.63283 89.29629 
+L 101.63283 71.166554 
+L 74.869887 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_23">
+    <path d="M 101.63283 89.29629 
+L 128.395774 89.29629 
+L 128.395774 71.166554 
+L 101.63283 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #bdbdbd; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_24">
+    <path d="M 128.395774 89.29629 
+L 155.158717 89.29629 
+L 155.158717 71.166554 
+L 128.395774 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #9f9f9f; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_25">
+    <path d="M 155.158717 89.29629 
+L 181.92166 89.29629 
+L 181.92166 71.166554 
+L 155.158717 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #727272; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_26">
+    <path d="M 181.92166 89.29629 
+L 208.684604 89.29629 
+L 208.684604 71.166554 
+L 181.92166 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #b3b3b3; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_27">
+    <path d="M 208.684604 89.29629 
+L 235.447547 89.29629 
+L 235.447547 71.166554 
+L 208.684604 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_28">
+    <path d="M 235.447547 89.29629 
+L 262.210491 89.29629 
+L 262.210491 71.166554 
+L 235.447547 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #d9d9d9; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_29">
+    <path d="M 262.210491 89.29629 
+L 288.973434 89.29629 
+L 288.973434 71.166554 
+L 262.210491 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #eaeaea; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_30">
+    <path d="M 288.973434 89.29629 
+L 315.736377 89.29629 
+L 315.736377 71.166554 
+L 288.973434 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f0f0f0; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_31">
+    <path d="M 315.736377 89.29629 
+L 342.499321 89.29629 
+L 342.499321 71.166554 
+L 315.736377 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f4f4f4; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_32">
+    <path d="M 74.869887 107.426025 
+L 101.63283 107.426025 
+L 101.63283 89.29629 
+L 74.869887 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f4f4f4; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_33">
+    <path d="M 101.63283 107.426025 
+L 128.395774 107.426025 
+L 128.395774 89.29629 
+L 101.63283 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f0f0f0; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_34">
+    <path d="M 128.395774 107.426025 
+L 155.158717 107.426025 
+L 155.158717 89.29629 
+L 128.395774 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #eaeaea; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_35">
+    <path d="M 155.158717 107.426025 
+L 181.92166 107.426025 
+L 181.92166 89.29629 
+L 155.158717 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #dfdfdf; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_36">
+    <path d="M 181.92166 107.426025 
+L 208.684604 107.426025 
+L 208.684604 89.29629 
+L 181.92166 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #d2d2d2; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_37">
+    <path d="M 208.684604 107.426025 
+L 235.447547 107.426025 
+L 235.447547 89.29629 
+L 208.684604 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #c4c4c4; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_38">
+    <path d="M 235.447547 107.426025 
+L 262.210491 107.426025 
+L 262.210491 89.29629 
+L 235.447547 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #b3b3b3; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_39">
+    <path d="M 262.210491 107.426025 
+L 288.973434 107.426025 
+L 288.973434 89.29629 
+L 262.210491 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #9f9f9f; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_40">
+    <path d="M 288.973434 107.426025 
+L 315.736377 107.426025 
+L 315.736377 89.29629 
+L 288.973434 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #959595; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_41">
+    <path d="M 315.736377 107.426025 
+L 342.499321 107.426025 
+L 342.499321 89.29629 
+L 315.736377 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #8d8d8d; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_42">
+    <path d="M 74.869887 125.555761 
+L 101.63283 125.555761 
+L 101.63283 107.426025 
+L 74.869887 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #d9d9d9; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_43">
+    <path d="M 101.63283 125.555761 
+L 128.395774 125.555761 
+L 128.395774 107.426025 
+L 101.63283 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #d2d2d2; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_44">
+    <path d="M 128.395774 125.555761 
+L 155.158717 125.555761 
+L 155.158717 107.426025 
+L 128.395774 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_45">
+    <path d="M 155.158717 125.555761 
+L 181.92166 125.555761 
+L 181.92166 107.426025 
+L 155.158717 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #bdbdbd; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_46">
+    <path d="M 181.92166 125.555761 
+L 208.684604 125.555761 
+L 208.684604 107.426025 
+L 181.92166 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #9f9f9f; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_47">
+    <path d="M 208.684604 125.555761 
+L 235.447547 125.555761 
+L 235.447547 107.426025 
+L 208.684604 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #a9a9a9; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_48">
+    <path d="M 235.447547 125.555761 
+L 262.210491 125.555761 
+L 262.210491 107.426025 
+L 235.447547 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #bdbdbd; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_49">
+    <path d="M 262.210491 125.555761 
+L 288.973434 125.555761 
+L 288.973434 107.426025 
+L 262.210491 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_50">
+    <path d="M 288.973434 125.555761 
+L 315.736377 125.555761 
+L 315.736377 107.426025 
+L 288.973434 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #e4e4e4; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_51">
+    <path d="M 315.736377 125.555761 
+L 342.499321 125.555761 
+L 342.499321 107.426025 
+L 315.736377 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f0f0f0; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_52">
+    <path d="M 74.869887 143.685497 
+L 101.63283 143.685497 
+L 101.63283 125.555761 
+L 74.869887 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #bdbdbd; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_53">
+    <path d="M 101.63283 143.685497 
+L 128.395774 143.685497 
+L 128.395774 125.555761 
+L 101.63283 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #a9a9a9; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_54">
+    <path d="M 128.395774 143.685497 
+L 155.158717 143.685497 
+L 155.158717 125.555761 
+L 128.395774 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #848484; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_55">
+    <path d="M 155.158717 143.685497 
+L 181.92166 143.685497 
+L 181.92166 125.555761 
+L 155.158717 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #959595; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_56">
+    <path d="M 181.92166 143.685497 
+L 208.684604 143.685497 
+L 208.684604 125.555761 
+L 181.92166 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #bdbdbd; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_57">
+    <path d="M 208.684604 143.685497 
+L 235.447547 143.685497 
+L 235.447547 125.555761 
+L 208.684604 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #cbcbcb; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_58">
+    <path d="M 235.447547 143.685497 
+L 262.210491 143.685497 
+L 262.210491 125.555761 
+L 235.447547 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #dfdfdf; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_59">
+    <path d="M 262.210491 143.685497 
+L 288.973434 143.685497 
+L 288.973434 125.555761 
+L 262.210491 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #eaeaea; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_60">
+    <path d="M 288.973434 143.685497 
+L 315.736377 143.685497 
+L 315.736377 125.555761 
+L 288.973434 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f0f0f0; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_61">
+    <path d="M 315.736377 143.685497 
+L 342.499321 143.685497 
+L 342.499321 125.555761 
+L 315.736377 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #f7f7f7; stroke: #000000; stroke-width: 0.4; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_62">
+    <path d="M 74.869887 143.685497 
+L 342.499321 143.685497 
+L 342.499321 34.907082 
+L 74.869887 34.907082 
+L 74.869887 143.685497 
+z
+" clip-path="url(#peeb0e46917)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_63">
+    <path d="M 355.28776 89.29629 
+Q 386.742615 89.29629 417.19124 89.29629 
+" clip-path="url(#peeb0e46917)" style="fill: none; stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+    <path d="M 412.39124 86.89629 
+L 417.19124 89.29629 
+L 412.39124 91.69629 
+z
+" clip-path="url(#peeb0e46917)" style="stroke: #000000; stroke-width: 0.9; stroke-linecap: round"/>
+   </g>
+   <g id="patch_64">
+    <path d="M 430.989698 53.036818 
+L 457.752642 53.036818 
+L 457.752642 34.907082 
+L 430.989698 34.907082 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_65">
+    <path d="M 430.989698 71.166554 
+L 457.752642 71.166554 
+L 457.752642 53.036818 
+L 430.989698 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_66">
+    <path d="M 430.989698 89.29629 
+L 457.752642 89.29629 
+L 457.752642 71.166554 
+L 430.989698 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_67">
+    <path d="M 430.989698 107.426025 
+L 457.752642 107.426025 
+L 457.752642 89.29629 
+L 430.989698 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_68">
+    <path d="M 430.989698 125.555761 
+L 457.752642 125.555761 
+L 457.752642 107.426025 
+L 430.989698 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_69">
+    <path d="M 430.989698 143.685497 
+L 457.752642 143.685497 
+L 457.752642 125.555761 
+L 430.989698 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: #ffffff; stroke: #000000; stroke-width: 0.9; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="88.251358" y="46.24026" transform="rotate(-0 88.251358 46.24026)">0.02</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="115.014302" y="46.24026" transform="rotate(-0 115.014302 46.24026)">0.03</text>
+   </g>
+   <g id="text_3">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="141.777245" y="46.24026" transform="rotate(-0 141.777245 46.24026)">0.05</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="168.540189" y="46.24026" transform="rotate(-0 168.540189 46.24026)">0.08</text>
+   </g>
+   <g id="text_5">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="195.303132" y="46.24026" transform="rotate(-0 195.303132 46.24026)">0.10</text>
+   </g>
+   <g id="text_6">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="222.066075" y="46.24026" transform="rotate(-0 222.066075 46.24026)">0.12</text>
+   </g>
+   <g id="text_7">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="248.829019" y="46.24026" transform="rotate(-0 248.829019 46.24026)">0.15</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="275.591962" y="46.24026" transform="rotate(-0 275.591962 46.24026)">0.17</text>
+   </g>
+   <g id="text_9">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="302.354906" y="46.24026" transform="rotate(-0 302.354906 46.24026)">0.18</text>
+   </g>
+   <g id="text_10">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="329.117849" y="46.24026" transform="rotate(-0 329.117849 46.24026)">0.10</text>
+   </g>
+   <g id="text_11">
+    <!-- $a_1$ -->
+    <g transform="translate(55.92 47.075954)">
+     <text>
+      <tspan x="0" y="-0.875" style="font-style: italic; font-size: 13px; font-family: 'Liberation Serif'">a</tspan>
+      <tspan x="6.5" y="1.065625" style="font-size: 9.1px; font-family: 'Noto Serif CJK TC'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_12">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="88.251358" y="64.369996" transform="rotate(-0 88.251358 64.369996)">0.05</text>
+   </g>
+   <g id="text_13">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="115.014302" y="64.369996" transform="rotate(-0 115.014302 64.369996)">0.06</text>
+   </g>
+   <g id="text_14">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="141.777245" y="64.369996" transform="rotate(-0 141.777245 64.369996)">0.08</text>
+   </g>
+   <g id="text_15">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="168.540189" y="64.369996" transform="rotate(-0 168.540189 64.369996)">0.10</text>
+   </g>
+   <g id="text_16">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="195.303132" y="64.369996" transform="rotate(-0 195.303132 64.369996)">0.12</text>
+   </g>
+   <g id="text_17">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="222.066075" y="64.369996" transform="rotate(-0 222.066075 64.369996)">0.14</text>
+   </g>
+   <g id="text_18">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="248.829019" y="64.369996" transform="rotate(-0 248.829019 64.369996)">0.16</text>
+   </g>
+   <g id="text_19">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="275.591962" y="64.369996" transform="rotate(-0 275.591962 64.369996)">0.12</text>
+   </g>
+   <g id="text_20">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="302.354906" y="64.369996" transform="rotate(-0 302.354906 64.369996)">0.10</text>
+   </g>
+   <g id="text_21">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="329.117849" y="64.369996" transform="rotate(-0 329.117849 64.369996)">0.07</text>
+   </g>
+   <g id="text_22">
+    <!-- $b_1$ -->
+    <g transform="translate(55.92 65.248854)">
+     <text>
+      <tspan x="0" y="-0.984375" style="font-style: italic; font-size: 13px; font-family: 'Liberation Serif'">b</tspan>
+      <tspan x="6.5" y="0.95625" style="font-size: 9.1px; font-family: 'Noto Serif CJK TC'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_23">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="88.251358" y="82.499732" transform="rotate(-0 88.251358 82.499732)">0.10</text>
+   </g>
+   <g id="text_24">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="115.014302" y="82.499732" transform="rotate(-0 115.014302 82.499732)">0.12</text>
+   </g>
+   <g id="text_25">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="141.777245" y="82.499732" transform="rotate(-0 141.777245 82.499732)">0.15</text>
+   </g>
+   <g id="text_26">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="168.540189" y="82.499732" transform="rotate(-0 168.540189 82.499732)">0.20</text>
+   </g>
+   <g id="text_27">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="195.303132" y="82.499732" transform="rotate(-0 195.303132 82.499732)">0.13</text>
+   </g>
+   <g id="text_28">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="222.066075" y="82.499732" transform="rotate(-0 222.066075 82.499732)">0.10</text>
+   </g>
+   <g id="text_29">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="248.829019" y="82.499732" transform="rotate(-0 248.829019 82.499732)">0.08</text>
+   </g>
+   <g id="text_30">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="275.591962" y="82.499732" transform="rotate(-0 275.591962 82.499732)">0.05</text>
+   </g>
+   <g id="text_31">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="302.354906" y="82.499732" transform="rotate(-0 302.354906 82.499732)">0.04</text>
+   </g>
+   <g id="text_32">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="329.117849" y="82.499732" transform="rotate(-0 329.117849 82.499732)">0.03</text>
+   </g>
+   <g id="text_33">
+    <!-- $a_2$ -->
+    <g transform="translate(55.14 83.335426)">
+     <text>
+      <tspan x="0" y="-0.875" style="font-style: italic; font-size: 13px; font-family: 'Liberation Serif'">a</tspan>
+      <tspan x="6.5" y="1.109375" style="font-size: 9.1px; font-family: 'Noto Serif CJK TC'">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_34">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="88.251358" y="100.629468" transform="rotate(-0 88.251358 100.629468)">0.03</text>
+   </g>
+   <g id="text_35">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="115.014302" y="100.629468" transform="rotate(-0 115.014302 100.629468)">0.04</text>
+   </g>
+   <g id="text_36">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="141.777245" y="100.629468" transform="rotate(-0 141.777245 100.629468)">0.05</text>
+   </g>
+   <g id="text_37">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="168.540189" y="100.629468" transform="rotate(-0 168.540189 100.629468)">0.07</text>
+   </g>
+   <g id="text_38">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="195.303132" y="100.629468" transform="rotate(-0 195.303132 100.629468)">0.09</text>
+   </g>
+   <g id="text_39">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="222.066075" y="100.629468" transform="rotate(-0 222.066075 100.629468)">0.11</text>
+   </g>
+   <g id="text_40">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="248.829019" y="100.629468" transform="rotate(-0 248.829019 100.629468)">0.13</text>
+   </g>
+   <g id="text_41">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="275.591962" y="100.629468" transform="rotate(-0 275.591962 100.629468)">0.15</text>
+   </g>
+   <g id="text_42">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="302.354906" y="100.629468" transform="rotate(-0 302.354906 100.629468)">0.16</text>
+   </g>
+   <g id="text_43">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="329.117849" y="100.629468" transform="rotate(-0 329.117849 100.629468)">0.17</text>
+   </g>
+   <g id="text_44">
+    <!-- $b_2$ -->
+    <g transform="translate(55.14 101.508325)">
+     <text>
+      <tspan x="0" y="-0.984375" style="font-style: italic; font-size: 13px; font-family: 'Liberation Serif'">b</tspan>
+      <tspan x="6.5" y="1" style="font-size: 9.1px; font-family: 'Noto Serif CJK TC'">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_45">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="88.251358" y="118.759204" transform="rotate(-0 88.251358 118.759204)">0.08</text>
+   </g>
+   <g id="text_46">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="115.014302" y="118.759204" transform="rotate(-0 115.014302 118.759204)">0.09</text>
+   </g>
+   <g id="text_47">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="141.777245" y="118.759204" transform="rotate(-0 141.777245 118.759204)">0.10</text>
+   </g>
+   <g id="text_48">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="168.540189" y="118.759204" transform="rotate(-0 168.540189 118.759204)">0.12</text>
+   </g>
+   <g id="text_49">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="195.303132" y="118.759204" transform="rotate(-0 195.303132 118.759204)">0.15</text>
+   </g>
+   <g id="text_50">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="222.066075" y="118.759204" transform="rotate(-0 222.066075 118.759204)">0.14</text>
+   </g>
+   <g id="text_51">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="248.829019" y="118.759204" transform="rotate(-0 248.829019 118.759204)">0.12</text>
+   </g>
+   <g id="text_52">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="275.591962" y="118.759204" transform="rotate(-0 275.591962 118.759204)">0.10</text>
+   </g>
+   <g id="text_53">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="302.354906" y="118.759204" transform="rotate(-0 302.354906 118.759204)">0.06</text>
+   </g>
+   <g id="text_54">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="329.117849" y="118.759204" transform="rotate(-0 329.117849 118.759204)">0.04</text>
+   </g>
+   <g id="text_55">
+    <!-- $a_3$ -->
+    <g transform="translate(55.14 119.594897)">
+     <text>
+      <tspan x="0" y="-0.875" style="font-style: italic; font-size: 13px; font-family: 'Liberation Serif'">a</tspan>
+      <tspan x="6.5" y="1.109375" style="font-size: 9.1px; font-family: 'Noto Serif CJK TC'">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_56">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="88.251358" y="136.88894" transform="rotate(-0 88.251358 136.88894)">0.12</text>
+   </g>
+   <g id="text_57">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="115.014302" y="136.88894" transform="rotate(-0 115.014302 136.88894)">0.14</text>
+   </g>
+   <g id="text_58">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="141.777245" y="136.88894" transform="rotate(-0 141.777245 136.88894)">0.18</text>
+   </g>
+   <g id="text_59">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="168.540189" y="136.88894" transform="rotate(-0 168.540189 136.88894)">0.16</text>
+   </g>
+   <g id="text_60">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="195.303132" y="136.88894" transform="rotate(-0 195.303132 136.88894)">0.12</text>
+   </g>
+   <g id="text_61">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="222.066075" y="136.88894" transform="rotate(-0 222.066075 136.88894)">0.10</text>
+   </g>
+   <g id="text_62">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="248.829019" y="136.88894" transform="rotate(-0 248.829019 136.88894)">0.07</text>
+   </g>
+   <g id="text_63">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="275.591962" y="136.88894" transform="rotate(-0 275.591962 136.88894)">0.05</text>
+   </g>
+   <g id="text_64">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="302.354906" y="136.88894" transform="rotate(-0 302.354906 136.88894)">0.04</text>
+   </g>
+   <g id="text_65">
+    <text style="font-size: 9.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="329.117849" y="136.88894" transform="rotate(-0 329.117849 136.88894)">0.02</text>
+   </g>
+   <g id="text_66">
+    <!-- $b_3$ -->
+    <g transform="translate(55.14 137.767797)">
+     <text>
+      <tspan x="0" y="-0.984375" style="font-style: italic; font-size: 13px; font-family: 'Liberation Serif'">b</tspan>
+      <tspan x="6.5" y="1" style="font-size: 9.1px; font-family: 'Noto Serif CJK TC'">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_67">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="88.251358" y="28.544517" transform="rotate(-0 88.251358 28.544517)">0</text>
+   </g>
+   <g id="text_68">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="115.014302" y="28.544517" transform="rotate(-0 115.014302 28.544517)">1</text>
+   </g>
+   <g id="text_69">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="141.777245" y="28.544517" transform="rotate(-0 141.777245 28.544517)">2</text>
+   </g>
+   <g id="text_70">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="168.540189" y="28.544517" transform="rotate(-0 168.540189 28.544517)">3</text>
+   </g>
+   <g id="text_71">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="195.303132" y="28.544517" transform="rotate(-0 195.303132 28.544517)">4</text>
+   </g>
+   <g id="text_72">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="222.066075" y="28.544517" transform="rotate(-0 222.066075 28.544517)">5</text>
+   </g>
+   <g id="text_73">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="248.829019" y="28.544517" transform="rotate(-0 248.829019 28.544517)">6</text>
+   </g>
+   <g id="text_74">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="275.591962" y="28.544517" transform="rotate(-0 275.591962 28.544517)">7</text>
+   </g>
+   <g id="text_75">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="302.354906" y="28.544517" transform="rotate(-0 302.354906 28.544517)">8</text>
+   </g>
+   <g id="text_76">
+    <text style="font-size: 11px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="329.117849" y="28.544517" transform="rotate(-0 329.117849 28.544517)">9</text>
+   </g>
+   <g id="AnnotationBbox_1">
+    <g id="text_77">
+     <text style="font-size: 10px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: start" x="3.6" y="28.760337" transform="rotate(-0 3.6 28.760337)">基因 ＼ 取值</text>
+    </g>
+    <g id="text_78">
+     <!-- $v$ -->
+     <g transform="translate(62.6 28.760337)">
+      <text>
+       <tspan x="0" y="-0.40625" style="font-style: italic; font-size: 10px; font-family: 'Liberation Serif'">v</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="AnnotationBbox_2">
+    <g id="text_79">
+     <text style="font-size: 11.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: start" x="145.74351" y="13.340859" transform="rotate(-0 145.74351 13.340859)">(a) 區域</text>
+    </g>
+    <g id="text_80">
+     <!-- $j$ -->
+     <g transform="translate(188.381713 13.340859)">
+      <text>
+       <tspan x="0" y="-0.390625" style="font-style: italic; font-size: 11.5px; font-family: 'Liberation Serif'">j</tspan>
+      </text>
+     </g>
+    </g>
+    <g id="text_81">
+     <text style="font-size: 11.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: start" x="195.601713" y="13.340859" transform="rotate(-0 195.601713 13.340859)">的 Q-dit 機率表</text>
+    </g>
+   </g>
+   <g id="text_82">
+    <!-- $\vdots$ -->
+    <g transform="translate(56.641774 154.709113)">
+     <text>
+      <tspan x="0" y="-0.734375" style="font-size: 12px; font-family: 'STIXGeneral'">⋮</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_83">
+    <!-- $\vdots$ -->
+    <g transform="translate(205.564604 154.709113)">
+     <text>
+      <tspan x="0" y="-0.734375" style="font-size: 12px; font-family: 'STIXGeneral'">⋮</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_84">
+    <text style="font-size: 10.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="386.744509" y="83.576893" transform="rotate(-0 386.744509 83.576893)">觀測</text>
+   </g>
+   <g id="text_85">
+    <text style="font-size: 9px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="386.744509" y="100.381291" transform="rotate(-0 386.744509 100.381291)">（輪盤法）</text>
+   </g>
+   <g id="text_86">
+    <text style="font-size: 12px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="444.37117" y="46.837184" transform="rotate(-0 444.37117 46.837184)">8</text>
+   </g>
+   <g id="text_87">
+    <!-- $a_1$ -->
+    <g transform="translate(462.932566 46.837184)">
+     <text>
+      <tspan x="0" y="-0.34375" style="font-style: italic; font-size: 12px; font-family: 'Liberation Serif'">a</tspan>
+      <tspan x="6" y="1.445312" style="font-size: 8.4px; font-family: 'Noto Serif CJK TC'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_88">
+    <text style="font-size: 12px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="444.37117" y="64.96692" transform="rotate(-0 444.37117 64.96692)">6</text>
+   </g>
+   <g id="text_89">
+    <!-- $b_1$ -->
+    <g transform="translate(462.932566 65.006764)">
+     <text>
+      <tspan x="0" y="-0.671875" style="font-style: italic; font-size: 12px; font-family: 'Liberation Serif'">b</tspan>
+      <tspan x="6" y="1.117188" style="font-size: 8.4px; font-family: 'Noto Serif CJK TC'">1</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_90">
+    <text style="font-size: 12px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="444.37117" y="83.096656" transform="rotate(-0 444.37117 83.096656)">3</text>
+   </g>
+   <g id="text_91">
+    <!-- $a_2$ -->
+    <g transform="translate(462.932566 83.096656)">
+     <text>
+      <tspan x="0" y="-0.34375" style="font-style: italic; font-size: 12px; font-family: 'Liberation Serif'">a</tspan>
+      <tspan x="6" y="1.489063" style="font-size: 8.4px; font-family: 'Noto Serif CJK TC'">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_92">
+    <text style="font-size: 12px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="444.37117" y="101.226392" transform="rotate(-0 444.37117 101.226392)">9</text>
+   </g>
+   <g id="text_93">
+    <!-- $b_2$ -->
+    <g transform="translate(462.932566 101.266236)">
+     <text>
+      <tspan x="0" y="-0.671875" style="font-style: italic; font-size: 12px; font-family: 'Liberation Serif'">b</tspan>
+      <tspan x="6" y="1.160937" style="font-size: 8.4px; font-family: 'Noto Serif CJK TC'">2</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_94">
+    <text style="font-size: 12px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="444.37117" y="119.356128" transform="rotate(-0 444.37117 119.356128)">4</text>
+   </g>
+   <g id="text_95">
+    <!-- $a_3$ -->
+    <g transform="translate(462.932566 119.356128)">
+     <text>
+      <tspan x="0" y="-0.34375" style="font-style: italic; font-size: 12px; font-family: 'Liberation Serif'">a</tspan>
+      <tspan x="6" y="1.489063" style="font-size: 8.4px; font-family: 'Noto Serif CJK TC'">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_96">
+    <text style="font-size: 12px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="444.37117" y="137.485864" transform="rotate(-0 444.37117 137.485864)">2</text>
+   </g>
+   <g id="text_97">
+    <!-- $b_3$ -->
+    <g transform="translate(462.932566 137.525707)">
+     <text>
+      <tspan x="0" y="-0.671875" style="font-style: italic; font-size: 12px; font-family: 'Liberation Serif'">b</tspan>
+      <tspan x="6" y="1.160937" style="font-size: 8.4px; font-family: 'Noto Serif CJK TC'">3</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_98">
+    <!-- $\vdots$ -->
+    <g transform="translate(441.25117 154.709113)">
+     <text>
+      <tspan x="0" y="-0.734375" style="font-size: 12px; font-family: 'STIXGeneral'">⋮</tspan>
+     </text>
+    </g>
+   </g>
+   <g id="text_99">
+    <text style="font-size: 11.5px; font-family: 'Liberation Serif', 'Noto Serif CJK TC'; text-anchor: middle" x="444.37117" y="13.388926" transform="rotate(-0 444.37117 13.388926)">(b) 觀測出的候選解</text>
+   </g>
+   <g id="patch_70">
+    <path d="M 288.973434 53.036818 
+L 315.736377 53.036818 
+L 315.736377 34.907082 
+L 288.973434 34.907082 
+L 288.973434 53.036818 
+z
+" clip-path="url(#peeb0e46917)" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_71">
+    <path d="M 235.447547 71.166554 
+L 262.210491 71.166554 
+L 262.210491 53.036818 
+L 235.447547 53.036818 
+L 235.447547 71.166554 
+z
+" clip-path="url(#peeb0e46917)" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_72">
+    <path d="M 155.158717 89.29629 
+L 181.92166 89.29629 
+L 181.92166 71.166554 
+L 155.158717 71.166554 
+L 155.158717 89.29629 
+z
+" clip-path="url(#peeb0e46917)" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_73">
+    <path d="M 315.736377 107.426025 
+L 342.499321 107.426025 
+L 342.499321 89.29629 
+L 315.736377 89.29629 
+L 315.736377 107.426025 
+z
+" clip-path="url(#peeb0e46917)" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_74">
+    <path d="M 181.92166 125.555761 
+L 208.684604 125.555761 
+L 208.684604 107.426025 
+L 181.92166 107.426025 
+L 181.92166 125.555761 
+z
+" clip-path="url(#peeb0e46917)" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_75">
+    <path d="M 128.395774 143.685497 
+L 155.158717 143.685497 
+L 155.158717 125.555761 
+L 128.395774 125.555761 
+L 128.395774 143.685497 
+z
+" clip-path="url(#peeb0e46917)" style="fill: none; stroke: #000000; stroke-width: 1.8; stroke-linejoin: miter"/>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="peeb0e46917">
+   <rect x="31.703849" y="10.431939" width="457.56" height="153.196268"/>
+  </clipPath>
+ </defs>
+</svg>

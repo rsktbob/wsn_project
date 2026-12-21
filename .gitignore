@@ -46,3 +46,5 @@ Models/*
 
 # 研究原型的實驗產物
 legacy/experiment/results
+# 不再使用的舊地圖（12/10 從 data/ 移來：RL 線 RLTRAIN01–200、RLTRAINVAL01–40、RLTEST01–30；學長 A1–A3、DS1–DS5 共 16 個）
+legacy/data

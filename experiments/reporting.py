@@ -8,6 +8,7 @@ from pathlib import Path
 
 from Problem.services import FitnessServiceV2, FitnessServiceV3, FitnessServiceV4
 from Problem.services.evaluation_kernels import NUMBA_AVAILABLE, NUMBA_VERSION
+from State.PriorityEncoding import DEFAULT_PRIORITY_ENCODING
 from State.SensorEncoding import DEFAULT_SENSOR_ENCODING
 
 from experiments import PROJECT_ROOT
@@ -37,6 +38,7 @@ _RUN_FIELDS = (
     "map_seed",
 )
 _SETTING_FIELDS = (
+    "param_set",
     "max_rounds",
     "segment_slot_limit",
     "lifetime_cap",
@@ -132,6 +134,7 @@ def common_result_fields(name, run_id, seed, args):
         "map": map_spec["name"],
         "map_seed": "" if map_spec["map_seed"] is None else map_spec["map_seed"],
         "evaluate_budget": evaluate_budget(args),
+        "param_set": getattr(args, "param_set", "paper2023"),
         "boundary": map_spec["boundary"],
         "sensors": map_spec["sensors"],
         "targets": map_spec["targets"],
@@ -233,6 +236,7 @@ def build_algorithm_parameter_report(algorithms, args):
             "mode": args.mode,
             "runs_per_map": args.runs,
             "sensor_encoding": DEFAULT_SENSOR_ENCODING,
+            "priority_encoding": DEFAULT_PRIORITY_ENCODING,
             "map_count": len(args.map_specs),
             "total_cases_per_algorithm": args.runs * len(args.map_specs),
             "maps": args.map_specs,
@@ -364,6 +368,8 @@ def build_result_root(args):
         else:
             selected = "_".join(requested)
         experiment_name = time.strftime("%Y%m%d_%H%M%S") + "_" + selected
+        if getattr(args, "param_set", "paper2023") != "paper2023":
+            experiment_name += "_" + args.param_set
 
     result_root = base_dir / experiment_name
     if not result_root.exists():

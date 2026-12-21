@@ -16,3 +16,5 @@ positions stay continuous; evaluation maps each coordinate to its own
 `SensorEncoding` gene domain, then uses the shared decoder and fitness service.
 All evaluations, including the three initial leaders, count toward `budget`.
 `run()` returns a decoded `State` with the standard result and history.
+
+`gwo_pri`（`GWOpri.py`）：同一個 GWO 流程與參數（60 隻狼），初始位置改用均勻隨機 priority 染色體，評估時離散化成 PriorityEncoding v2（每個基因 0–9）。

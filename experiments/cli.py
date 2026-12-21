@@ -19,6 +19,7 @@ from experiments.config import (
     parse_bool,
 )
 from experiments.maps import load_map_specs
+from experiments.param_sets import DEFAULT_PARAM_SET, PARAM_SET_CHOICES
 from experiments.registry import (
     ALGORITHM_CHOICES,
     ALL_RUNNABLE_ALGORITHMS,
@@ -49,6 +50,16 @@ def build_parser():
         ),
     )
     parser.add_argument(
+        "--param-set",
+        choices=PARAM_SET_CHOICES,
+        default=DEFAULT_PARAM_SET,
+        help=(
+            "Hyper-parameter set for the thesis algorithms listed in "
+            "experiments/param_sets.py: paper2023 (2023 thesis, default) or "
+            "tpe (TPE-tuned). Other algorithms keep their presets."
+        ),
+    )
+    parser.add_argument(
         "--mode",
         choices=("lifetime", "single"),
         default="lifetime",
@@ -69,12 +80,12 @@ def build_parser():
     parser.add_argument("--seed", type=int, default=7)
     parser.add_argument(
         "--maps",
-        default="maps/maps_100100100.json",
-        metavar="JSON",
+        default="data/100100100_QUICK_MAP_TEST",
+        metavar="DIR",
         help=(
-            "JSON map manifest. Each entry supplies name/file and optional "
-            "boundary, sensors, targets, full_energy, and map_seed. "
-            "Default: maps/maps_100100100.json."
+            "Map folder. Runs every subfolder that holds sensor.csv, sorted "
+            "by name; size and map_seed come from each metadata.json. A single "
+            "map folder runs on its own. Default: data/100100100_QUICK_MAP_TEST."
         ),
     )
     parser.add_argument(

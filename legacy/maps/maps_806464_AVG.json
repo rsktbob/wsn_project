@@ -1,0 +1,70 @@
+{
+  "split": "test",
+  "generator": "tmp/map_uneven/make_maps.py",
+  "minimum_coverage_required": 3,
+  "target_layout": "fixed_grid",
+  "sensor_layout": "stratified_jitter",
+  "maps": [
+    {
+      "file": "AVG01",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG02",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG03",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG04",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG05",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG06",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG07",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG08",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG09",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "AVG10",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    }
+  ],
+  "validation_maps": []
+}

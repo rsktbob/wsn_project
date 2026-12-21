@@ -51,10 +51,10 @@ def main():
         return
     rng = np.random.default_rng(3)
     check(Problem(B=50, S=30, T=9, F=100, FILE=None), 50, rng)
-    check(Problem(B=100, S=100, T=100, F=10, FILE="MAP01"), 50, rng)
+    check(Problem(B=100, S=100, T=100, F=10, FILE="data/100100100_QUICK_MAP_TEST/MAP01"), 50, rng)
 
     # 電量不均時 energy base 會改變順序，也要一致。
-    problem = Problem(B=100, S=100, T=100, F=10, FILE="MAP02")
+    problem = Problem(B=100, S=100, T=100, F=10, FILE="data/100100100_QUICK_MAP_TEST/MAP02")
     problem.energy = problem.energy * rng.uniform(0.05, 1.0, problem.energy.shape)
     problem.energy_score = problem.energy / np.max(problem.energy)
     check(problem, 30, rng)

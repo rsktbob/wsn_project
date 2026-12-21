@@ -27,7 +27,7 @@ def main():
         ]
     )
     assert args.seed == 7
-    assert args.maps == "maps/maps_100100100.json"
+    assert args.maps == "data/100100100_QUICK_MAP_TEST"
     assert len(args.map_specs) == 6
     assert [spec["name"] for spec in args.map_specs] == [
         "MAP01",

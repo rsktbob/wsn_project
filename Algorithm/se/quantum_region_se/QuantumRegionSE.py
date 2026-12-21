@@ -15,23 +15,8 @@ from scipy.special import betainc
 
 from Algorithm.se.BaseSE import BaseSE
 from Algorithm.se.pooled_evaluator import PooledEvaluator
-from State.PriorityEncoding import PriorityEncoding
 from State.SensorEncoding import SensorEncoding
-from State.initialization import random_priority_coding, random_sensor_coding
-
-
-class _FinalSensorEncoding(SensorEncoding):
-    """Keep the v4 decoder used by the recorded final experiment."""
-
-    def decode(self, problem):
-        return self.decodev4(problem)
-
-
-class _FinalPriorityEncoding(PriorityEncoding):
-    """Keep the v2 decoder used by the recorded final experiment."""
-
-    def decode(self, problem):
-        return self.decodev2(problem)
+from State.initialization import random_sensor_coding
 
 
 class QuantumRegionSE(BaseSE):
@@ -53,7 +38,7 @@ class QuantumRegionSE(BaseSE):
 
     def create_candidate(self, problem, region=None):
         candidate = random_sensor_coding(problem, self.rng, self.random)
-        return _FinalSensorEncoding(candidate.code)
+        return SensorEncoding(candidate.code)
 
     def crossover_points(self):
         difference = 2
@@ -109,6 +94,34 @@ class QuantumRegionSE(BaseSE):
         a[rows, target] = a_t * cos + a_o * sin
         a[rows, observed] = a_o * cos - a_t * sin
 
+    def select_regions(self, fitness, expected, probabilities):
+        """Choose one region per searcher after every region has been evaluated."""
+        selected = np.empty(self.n, dtype=int)
+        for searcher_id in range(self.n):
+            players = self.random.sample(range(self.h), self.TOURNAMENT_SIZE)
+            selected[searcher_id] = max(
+                players, key=lambda r: probabilities[r, searcher_id]
+            )
+        return selected
+
+    def expected_region_values(self, investment, share):
+        """Build the selection input from region history and current children."""
+        best = np.clip(
+            np.nan_to_num(self.region_best_fitness, neginf=0.0), 0.0, 1.0
+        )
+        return np.clip(best[:, None] * investment * share[:, None], 0.0, 1.0)
+
+    def score_regions(self, expected):
+        """Apply the Beta CDF before the two-region tournament."""
+        return betainc(self.ta[:, None], self.tb[:, None], expected)
+
+    def update_selection_memory(self, selected):
+        progress = min(1.0, self.evatime / max(1, self.evaluation_limit))
+        step = self.ADAPTIVE_STEP * (1.0 - progress)
+        for region in selected:
+            self.ta[int(region)] += step
+            self.tb[np.arange(self.h) != int(region)] += step
+
     def vision_search(self, problem):
         searcher_fitness_before = self.searcher_fitness.copy()
 
@@ -144,25 +157,16 @@ class QuantumRegionSE(BaseSE):
             if len(genes):
                 self.rotate(region, genes, target[genes], worst_code[genes])
 
-        best = np.clip(np.nan_to_num(self.region_best_fitness, neginf=0.0), 0.0, 1.0)
-        investment = np.clip(fitness.mean(axis=2).T, 0.0, 1.0)  # (h, n)
+        investment = np.clip(fitness.mean(axis=2).T, 0.0, 1.0)
         region_mean = investment.mean(axis=1)
         total = float(region_mean.sum())
         share = (np.full(self.h, 1.0 / self.h) if total <= np.finfo(float).eps
                  else region_mean / total)
-        expected = np.clip(best[:, None] * investment * share[:, None], 0.0, 1.0)
-        probabilities = betainc(self.ta[:, None], self.tb[:, None], expected)
-        selected = np.empty(self.n, dtype=int)
-        for searcher_id in range(self.n):
-            players = self.random.sample(range(self.h), self.TOURNAMENT_SIZE)
-            selected[searcher_id] = max(players, key=lambda r: probabilities[r, searcher_id])
+        expected = self.expected_region_values(investment, share)
+        probabilities = self.score_regions(expected)
+        selected = self.select_regions(fitness, expected, probabilities)
         self.selected_regions = selected
-
-        progress = min(1.0, self.evatime / max(1, self.evaluation_limit))
-        step = self.ADAPTIVE_STEP * (1.0 - progress)
-        for region in selected:
-            self.ta[int(region)] += step
-            self.tb[np.arange(self.h) != int(region)] += step
+        self.update_selection_memory(selected)
 
         for searcher_id, region in enumerate(selected):
             k = int(np.argmax(fitness[searcher_id, region]))
@@ -171,17 +175,4 @@ class QuantumRegionSE(BaseSE):
                 self.searcher_fitness[searcher_id] = fitness[searcher_id, region, k]
 
 
-class QuantumRegionSEPri(QuantumRegionSE):
-    """The same search with PriorityEncoding chromosomes."""
-
-    def create_candidate(self, problem, region=None):
-        candidate = random_priority_coding(problem, self.rng)
-        return _FinalPriorityEncoding(candidate.code)
-
-    def initialize_market(self, problem, initial_state=None):
-        super().initialize_market(problem, initial_state)
-        domains = np.full(2 * problem.SENSOR_NUMBER, PriorityEncoding.RANK_PRECISION, dtype=int)
-        self._initialize_regions(domains)
-
-
-__all__ = ["QuantumRegionSE", "QuantumRegionSEPri"]
+__all__ = ["QuantumRegionSE"]

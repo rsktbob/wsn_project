@@ -10,6 +10,7 @@ from Problem.services import (
     FitnessServiceV2,
     FitnessServiceV3,
     FitnessServiceV4,
+    FitnessServiceV5,
 )
 
 IMPLEMENTATION_NAME = "algorithm"
@@ -19,11 +20,12 @@ FITNESS_SERVICES = {
     "v2": FitnessServiceV2,
     "v3": FitnessServiceV3,
     "v4": FitnessServiceV4,
+    "v5": FitnessServiceV5,
 }
 ROUTING_SERVICES = ("v1",)
 
-# 2026-10-12 預設改成 v3（使用者稱為 fitness v5：覆蓋不足層 0.5Q−c−0.5，可行與不可行層同 v2）。
-DEFAULT_FITNESS_SERVICE = "v3"
+# 實驗預設使用 v4；歷史實驗可明確指定 --fitness-service v3。
+DEFAULT_FITNESS_SERVICE = "v4"
 DEFAULT_ROUTING_SERVICE = "v1"
 DEFAULT_SENSING_MODE = "discrete"
 
@@ -32,7 +34,7 @@ EXPERIMENT_PRESET = {
     "sensors": 100,
     "targets": 100,
     "full_energy": 10,
-    "file": "A2",
+    "file": "legacy/data/100100100_A2",
     "evaluate": 10000,
     "runs": 5,
     "max_rounds": 2000,

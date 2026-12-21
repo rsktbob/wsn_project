@@ -1,0 +1,296 @@
+<title>路由樹怎麼建</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* 版面：單欄閱讀，三段由上而下：概念 → 線容量計算器 → 逐步模擬器 */
+:root{
+  --bg:#f5f7f7; --panel:#ffffff; --fg:#1b2526; --muted:#5d6b6c; --line:#d5dddd;
+  --accent:#0f7c7a; --accent-soft:#dcefee; --warn:#b4581a; --warn-soft:#f8e6d8; --bad:#b3303a; --bad-soft:#f7dfe1;
+  --font-body:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --font-mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121a1b; --panel:#1a2425; --fg:#e3ecec; --muted:#9aabac; --line:#2e3d3e;
+  --accent:#4cc3bf; --accent-soft:#183a39; --warn:#f0a265; --warn-soft:#3d2a1b; --bad:#f07b84; --bad-soft:#3d1f23; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121a1b; --panel:#1a2425; --fg:#e3ecec; --muted:#9aabac; --line:#2e3d3e;
+  --accent:#4cc3bf; --accent-soft:#183a39; --warn:#f0a265; --warn-soft:#3d2a1b; --bad:#f07b84; --bad-soft:#3d1f23; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15.5px;line-height:1.7;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:32px 64px}
+.wrap{max-width:860px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1{font-size:1.9rem;margin:0;text-wrap:balance;line-height:1.3}
+h2{font-size:1.3rem;margin:0 0 4px;text-wrap:balance}
+p{margin:0;max-width:68ch}
+.lede{color:var(--muted);font-size:1.05rem}
+code,.mono{font-family:var(--font-mono);font-size:.9em}
+section{display:flex;flex-direction:column;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:18px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.flow span.box{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px}
+.flow span.arr{color:var(--muted)}
+.eq{font-family:var(--font-mono);background:var(--accent-soft);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:nowrap}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+label{display:flex;flex-direction:column;gap:4px;font-size:.92rem;color:var(--muted)}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.val{font-family:var(--font-mono);color:var(--fg);font-weight:600}
+.steps{display:flex;flex-direction:column;gap:4px;font-family:var(--font-mono);font-size:.88rem;overflow-x:auto}
+.steps div{white-space:nowrap}
+.big{font-size:1.15rem;font-weight:600;color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button{font:inherit;font-size:.92rem;border:1px solid var(--line);background:var(--panel);color:var(--fg);border-radius:7px;padding:5px 12px;cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+button:disabled{opacity:.4;cursor:default}
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px}
+@media (max-width:720px){.sim{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem;font-variant-numeric:tabular-nums}
+th,td{border-bottom:1px solid var(--line);padding:5px 8px;text-align:center;white-space:nowrap}
+th{color:var(--muted);font-weight:500;font-size:.82rem}
+tr.pick td{background:var(--accent-soft);font-weight:600}
+.msg{border-radius:8px;padding:10px 14px;background:var(--accent-soft)}
+.msg.warn{background:var(--warn-soft)} .msg.bad{background:var(--bad-soft)}
+.pill{display:inline-block;border-radius:99px;padding:0 9px;font-size:.8rem;line-height:1.7}
+.pill.on{background:var(--accent-soft);color:var(--accent)}
+.pill.wait{background:var(--line);color:var(--muted)}
+.pill.unavailable{background:var(--bad-soft);color:var(--bad)}
+.pill.capfail{background:var(--warn-soft);color:var(--warn)}
+ul{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:6px}
+.small{font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){svg line,svg circle{transition:all .25s}}
+</style>
+
+<div class="wrap">
+<header style="display:flex;flex-direction:column;gap:8px">
+  <h1>路由樹怎麼建</h1>
+  <p class="lede">2027WSN 的 <code>RoutingService</code>（Problem/services/routing_service.py）。解碼時把開啟的 sensor 一顆顆接成一棵通到 BS 的樹。下面先算一條線能傳多少，再用 3 顆 sensor 一步步跑。</p>
+</header>
+
+<section>
+  <h2>整體流程</h2>
+  <div class="flow">
+    <span class="box">編碼決定 level 和接入順序</span><span class="arr">→</span>
+    <span class="box">每顆挑一個「已在樹上」的下一跳</span><span class="arr">→</span>
+    <span class="box">接不上就把 level 設 0</span><span class="arr">→</span>
+    <span class="box">每段結束扣掉用掉的電</span>
+  </div>
+</section>
+
+<section>
+  <h2>① 一條線能傳多少：線容量</h2>
+  <p>每顆 sensor、每個 level、每個下一跳都先算好一個值 <code>link_capacity</code>：剩下的電，除以每傳 1 bit 要花的電（<code>build_capacities</code>）。</p>
+  <div class="eq">線容量 = (電量 − 感測成本 + 400 × 電路成本) ÷ (放大器成本(d) + 2 × 電路成本)</div>
+  <p class="small">感測成本 = r² × 100 nJ；電路成本 5 nJ/bit；放大器成本 d ≤ 87 m 時 10 pJ·d²，超過時 0.0013 pJ·d⁴。每輪每顆產生 400 bit。level 0（關）容量是 0，太遠的下一跳也是 0。</p>
+  <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+    <div class="calc">
+      <label for="inE">剩餘電量 <span class="val" id="vE"></span><input id="inE" type="range" min="1" max="1000" value="500"></label>
+      <label for="inR">感測半徑 r（看 level） <span class="val" id="vR"></span><input id="inR" type="range" min="0" max="60" value="20"></label>
+      <label for="inD">到下一跳的距離 d <span class="val" id="vD"></span><input id="inD" type="range" min="5" max="160" value="50"></label>
+    </div>
+    <div class="steps" id="calcSteps"></div>
+    <div>這條線可以撐 <span class="big" id="calcOut"></span> 輪自己的資料。<span class="small">距離過 87 m 後成本變 d⁴，容量會掉很快，拖到 100 m 以上看看。</span></div>
+  </div>
+</section>
+
+<section>
+  <h2>② 逐步接成樹：build_routes</h2>
+  <p>樹上一開始只有 BS（剩餘容量 ∞）。照順序拿出一顆 sensor，對每個已在樹上的候選算</p>
+  <div class="eq">分數 = min(自己到候選的線容量, 候選到 BS 的剩餘容量) − 自己的資料量</div>
+  <p>選分數最大的（同分選先接上的）。接上後，自己和上游每一顆的負載加上這顆的資料量，再從 BS 往下重算每顆的剩餘容量 = min(線容量 − 負載, 上游剩餘容量)。</p>
+  <p class="small">例子用「封包」當單位方便手算：A、B 各產生 1，C 產生 2。各線容量見右下表。</p>
+
+  <div class="panel" style="display:flex;flex-direction:column;gap:14px">
+    <div class="controls"><span class="small">接入順序：</span><span id="orderBtns" class="controls"></span></div>
+    <div class="sim">
+      <div style="min-width:0;display:flex;flex-direction:column;gap:10px">
+        <svg id="net" viewBox="0 0 420 280" role="img" aria-label="三顆 sensor 的路由樹"></svg>
+        <div class="controls">
+          <button id="prev" type="button">← 上一步</button>
+          <button id="next" type="button">下一步 →</button>
+          <span class="small" id="stepLbl"></span>
+        </div>
+      </div>
+      <div style="min-width:0;display:flex;flex-direction:column;gap:12px">
+        <div id="msg" class="msg"></div>
+        <div class="tbl" id="candTbl"></div>
+      </div>
+    </div>
+    <div class="sim">
+      <div class="tbl" style="min-width:0"><div class="small">目前狀態</div><div id="stateTbl"></div></div>
+      <div class="tbl" style="min-width:0"><div class="small">線容量（列＝自己，欄＝下一跳）</div><div id="linkTbl"></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>③ 要記住的幾件事</h2>
+  <ul>
+    <li><b>順序決定接不接得上。</b>B 離 BS 太遠，排在 A 前面時樹上只有 BS 可選，就被拒絕。試試「B → A → C」。</li>
+    <li><b>失敗有兩種：</b>每條線都是 0 叫「沒得接」；有線但最好分數也小於 0 叫「容量不夠」（試「C → B → A」）。兩種都會把那顆的 level 設成 0。</li>
+    <li><b>候選只看已經接上的節點，</b>所以樹不會繞圈；後接的 sensor 會吃掉上游的容量。</li>
+    <li><b>每段結束</b> <code>update_capacities</code> 把那段用掉的電換算後扣回線容量表，下一段在新表上重建。</li>
+  </ul>
+</section>
+</div>
+
+<script>
+// ---------- ① 線容量計算器 ----------
+(function(){
+  const nj=1e-6, pj=1e-9, circuit=5*nj, load=400;
+  const $=id=>document.getElementById(id);
+  const fmt=(x,d=3)=>x.toExponential(d).replace('e','×10^');
+  function upd(){
+    const E=+$('inE').value, r=+$('inR').value, d=+$('inD').value;
+    $('vE').textContent=E+' mJ'; $('vR').textContent=r+' m'; $('vD').textContent=d+' m';
+    const sense=r*r*100*nj;
+    const amp = d<=87 ? 10*pj*d*d : 0.0013*pj*d**4;
+    const budget=E-sense+load*circuit;
+    const per=amp+2*circuit;
+    const cap=budget/per;
+    $('calcSteps').innerHTML=
+      `<div>感測成本   = ${r}² × 100 nJ = ${fmt(sense)} mJ</div>`+
+      `<div>可用電量   = ${E} − ${fmt(sense)} + 400×5 nJ = ${budget.toFixed(4)} mJ</div>`+
+      `<div>放大器成本 = ${d<=87?`10 pJ × ${d}²`:`0.0013 pJ × ${d}⁴`} = ${fmt(amp)} mJ/bit ${d<=87?'(d ≤ 87)':'(d > 87)'}</div>`+
+      `<div>每 bit 成本 = ${fmt(amp)} + 2×5 nJ = ${fmt(per)} mJ</div>`+
+      `<div>線容量     = ${budget.toFixed(4)} ÷ ${fmt(per)} = ${Math.round(cap).toLocaleString()} bit</div>`;
+    $('calcOut').textContent=Math.floor(cap/load).toLocaleString();
+  }
+  ['inE','inR','inD'].forEach(id=>$(id).addEventListener('input',upd)); upd();
+})();
+
+// ---------- ② 逐步模擬（照 build_routes_kernel 的邏輯） ----------
+const LINK={A:{BS:10,B:7,C:5},B:{BS:0,A:8,C:6},C:{BS:2,A:6,B:9}};
+const LOAD={A:1,B:1,C:2};
+const POS={BS:[60,140],A:[190,70],B:[350,50],C:[300,220]};
+const S=['A','B','C'];
+const ORDERS=[['A','B','C'],['A','C','B'],['B','A','C'],['B','C','A'],['C','A','B'],['C','B','A']];
+
+function sim(order){
+  const next={}, tx={A:0,B:0,C:0}, rem={BS:Infinity}, routed=['BS'], status={A:'wait',B:'wait',C:'wait'};
+  const snap=(extra)=>({next:{...next},tx:{...tx},rem:{...rem},status:{...status},routed:[...routed],...extra});
+  const out=[snap({sensor:null})];
+  for(const s of order){
+    const cands=routed.map(p=>{const link=LINK[s][p], r=rem[p], b=Math.min(link,r); return {p,link,rem:r,bott:b,score:b-LOAD[s]};});
+    const maxLink=Math.max(...cands.map(c=>c.link));
+    let result, parent=null, best=-Infinity;
+    if(maxLink<=0){ result='unavailable'; }
+    else{
+      cands.forEach(c=>{ if(c.score>best){best=c.score;parent=c.p;} });
+      result = best<0 ? 'capfail' : 'connected';
+    }
+    let upstream=[];
+    if(result==='connected'){
+      next[s]=parent; routed.push(s);
+      let f=s; while(f!=='BS'){ tx[f]+=LOAD[s]; upstream.push(f); f=next[f]; }
+      for(const c of routed.slice(1)) rem[c]=Math.min(LINK[c][next[c]]-tx[c], rem[next[c]]);
+      status[s]='on';
+    } else status[s]=result;
+    out.push(snap({sensor:s,cands,result,parent,best,maxLink,upstream}));
+  }
+  return out;
+}
+
+let order=ORDERS[0], snaps=sim(order), k=0;
+const STATUS_TXT={on:'接上',wait:'還沒輪到',unavailable:'沒得接 → level 0',capfail:'容量不夠 → level 0'};
+const show=v=>v===Infinity?'∞':(v===undefined||v===null?'—':v);
+const $=id=>document.getElementById(id);
+
+function drawOrderBtns(){
+  $('orderBtns').innerHTML='';
+  ORDERS.forEach(o=>{
+    const b=document.createElement('button'); b.type='button'; b.textContent=o.join(' → ');
+    if(o===order) b.className='on';
+    b.onclick=()=>{order=o; snaps=sim(o); k=0; drawOrderBtns(); render();};
+    $('orderBtns').appendChild(b);
+  });
+}
+
+function css(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim();}
+
+function render(){
+  const sn=snaps[k];
+  const acc=css('--accent'), line=css('--line'), fg=css('--fg'), muted=css('--muted'), panel=css('--panel'), bad=css('--bad'), warn=css('--warn');
+  let g=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${acc}"/></marker></defs>`;
+  // 全部可能的線（淡）
+  const pairs=[['A','BS'],['B','BS'],['C','BS'],['A','B'],['A','C'],['B','C']];
+  pairs.forEach(([a,b])=>{const [x1,y1]=POS[a],[x2,y2]=POS[b]; g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${line}" stroke-width="1.5" stroke-dasharray="4 4"/>`;});
+  // 這一步的候選線
+  if(sn.sensor){
+    sn.cands.forEach(c=>{
+      const [x1,y1]=POS[sn.sensor],[x2,y2]=POS[c.p];
+      const pick=sn.result!=='unavailable'&&c.p===sn.parent;
+      const col=pick?(sn.result==='connected'?acc:warn):muted;
+      g+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${pick?3:1.5}" opacity="${pick?1:.7}"/>`;
+      const mx=(x1+x2)/2, my=(y1+y2)/2;
+      g+=`<rect x="${mx-15}" y="${my-11}" width="30" height="20" rx="5" fill="${panel}" stroke="${col}"/><text x="${mx}" y="${my+4}" text-anchor="middle" font-size="12" font-family="JetBrains Mono,monospace" fill="${col}">${c.link}</text>`;
+    });
+  }
+  // 樹的邊
+  Object.entries(sn.next).forEach(([s,p])=>{
+    const [x1,y1]=POS[s],[x2,y2]=POS[p]; const dx=x2-x1, dy=y2-y1, L=Math.hypot(dx,dy), r=24;
+    g+=`<line x1="${x1+dx/L*r}" y1="${y1+dy/L*r}" x2="${x2-dx/L*r}" y2="${y2-dy/L*r}" stroke="${acc}" stroke-width="3" marker-end="url(#ah)"/>`;
+  });
+  // 節點
+  ['BS',...S].forEach(n=>{
+    const [x,y]=POS[n], st=n==='BS'?'on':sn.status[n];
+    const ring = st==='on'?acc : st==='unavailable'?bad : st==='capfail'?warn : line;
+    const cur = n===sn.sensor;
+    g+=`<circle cx="${x}" cy="${y}" r="22" fill="${n==='BS'?acc:panel}" stroke="${ring}" stroke-width="${cur?4:2}"/>`;
+    g+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="15" font-weight="700" fill="${n==='BS'?panel:fg}">${n}</text>`;
+    if(n!=='BS'){
+      g+=`<text x="${x}" y="${y+40}" text-anchor="middle" font-size="11" fill="${muted}">資料 ${LOAD[n]}${sn.status[n]==='on'?` · 剩 ${sn.rem[n]}`:''}</text>`;
+    } else g+=`<text x="${x}" y="${y+40}" text-anchor="middle" font-size="11" fill="${muted}">剩 ∞</text>`;
+  });
+  $('net').innerHTML=g;
+
+  $('stepLbl').textContent = k===0 ? '開始前' : `第 ${k} / 3 步`;
+  $('prev').disabled = k===0; $('next').disabled = k===snaps.length-1;
+
+  // 訊息與候選表
+  const msg=$('msg'); msg.className='msg';
+  if(!sn.sensor){
+    msg.innerHTML=`樹上只有 BS。按「下一步」處理 <b>${order[0]}</b>。`;
+    $('candTbl').innerHTML='';
+  } else {
+    const s=sn.sensor;
+    if(sn.result==='connected'){
+      msg.innerHTML=`<b>${s}</b> 接到 <b>${sn.parent}</b>（分數 ${sn.best}）。${sn.upstream.join('、')} 的負載各 +${LOAD[s]}，再重算剩餘容量。`;
+    } else if(sn.result==='unavailable'){
+      msg.className='msg bad';
+      msg.innerHTML=`<b>${s}</b> 到每個候選的線容量都 ≤ 0，<b>沒得接</b>，level 設成 0（關掉）。`;
+    } else {
+      msg.className='msg warn';
+      msg.innerHTML=`<b>${s}</b> 有線可接，但最好的分數 ${sn.best} &lt; 0，<b>容量不夠</b>，level 設成 0（關掉）。`;
+    }
+    let t=`<table><tr><th>候選</th><th>線容量</th><th>候選剩餘</th><th>min</th><th>− 資料 ${LOAD[s]}</th><th>分數</th></tr>`;
+    sn.cands.forEach(c=>{
+      const pick = sn.result!=='unavailable' && c.p===sn.parent;
+      t+=`<tr class="${pick?'pick':''}"><td>${c.p}</td><td>${c.link}</td><td>${show(c.rem)}</td><td>${show(c.bott)}</td><td>−${LOAD[s]}</td><td>${sn.result==='unavailable'?'—':c.score}</td></tr>`;
+    });
+    $('candTbl').innerHTML=t+'</table>';
+  }
+
+  // 狀態表
+  let st=`<table><tr><th>sensor</th><th>狀態</th><th>下一跳</th><th>負載</th><th>剩餘容量</th></tr>`;
+  S.forEach(n=>{
+    const s=sn.status[n];
+    st+=`<tr><td>${n}</td><td><span class="pill ${s}">${STATUS_TXT[s]}</span></td><td>${show(sn.next[n])}</td><td>${s==='on'?sn.tx[n]:'—'}</td><td>${s==='on'?sn.rem[n]:'—'}</td></tr>`;
+  });
+  $('stateTbl').innerHTML=st+'</table>';
+}
+
+function drawLinkTbl(){
+  let t=`<table><tr><th></th><th>BS</th><th>A</th><th>B</th><th>C</th></tr>`;
+  S.forEach(s=>{ t+=`<tr><th>${s}</th>`+['BS',...S].map(p=>`<td>${p===s?'—':LINK[s][p]}</td>`).join('')+'</tr>'; });
+  $('linkTbl').innerHTML=t+'</table>';
+}
+
+$('prev').onclick=()=>{if(k>0){k--;render();}};
+$('next').onclick=()=>{if(k<snaps.length-1){k++;render();}};
+document.addEventListener('keydown',e=>{ if(e.target.tagName==='INPUT')return; if(e.key==='ArrowRight')$('next').click(); if(e.key==='ArrowLeft')$('prev').click(); });
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',render);
+new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+drawOrderBtns(); drawLinkTbl(); render();
+</script>

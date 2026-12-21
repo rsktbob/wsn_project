@@ -3,7 +3,12 @@
 import numpy as np
 
 from Problem.Problem import Problem
-from Problem.services import FitnessServiceV2, FitnessServiceV3, FitnessServiceV4
+from Problem.services import (
+    FitnessServiceV2,
+    FitnessServiceV3,
+    FitnessServiceV4,
+    FitnessServiceV5,
+)
 from Problem.services.mobility_service import MobilityService
 
 
@@ -91,7 +96,9 @@ def rebuild_problem_after_movement(problem, positions, powers, mobile_data):
     # 移動後會建立新的 Problem；必須沿用移動前的 fitness 版本，確保整場實驗一致。
     fitness_service = getattr(problem, "fitness_service_name", None)
     if fitness_service is None:
-        if isinstance(problem.fitness_service, FitnessServiceV4):
+        if isinstance(problem.fitness_service, FitnessServiceV5):
+            fitness_service = "v5"
+        elif isinstance(problem.fitness_service, FitnessServiceV4):
             fitness_service = "v4"
         elif isinstance(problem.fitness_service, FitnessServiceV3):
             fitness_service = "v3"

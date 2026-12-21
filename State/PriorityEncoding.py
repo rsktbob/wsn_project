@@ -13,7 +13,7 @@ from State.State import State
 
 # decode() 的預設版本：v1 路由失敗時保留 level；v2 在 State 中關閉路由失敗
 # 的 sensor（level 設 0）。兩版都不修改 chromosome。
-DEFAULT_PRIORITY_ENCODING = "v1"
+DEFAULT_PRIORITY_ENCODING = "v2"
 
 
 class PriorityEncoding(Encoding):

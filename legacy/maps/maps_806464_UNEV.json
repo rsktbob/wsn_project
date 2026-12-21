@@ -1,0 +1,70 @@
+{
+  "split": "test",
+  "generator": "tmp/map_uneven/make_maps.py",
+  "minimum_coverage_required": 3,
+  "target_layout": "fixed_grid",
+  "sensor_layout": "cluster_floor_cluster",
+  "maps": [
+    {
+      "file": "UNEV01",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV02",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV03",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV04",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV05",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV06",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV07",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV08",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV09",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    },
+    {
+      "file": "UNEV10",
+      "boundary": 80,
+      "sensors": 64,
+      "targets": 64
+    }
+  ],
+  "validation_maps": []
+}

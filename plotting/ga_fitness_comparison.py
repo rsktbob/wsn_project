@@ -44,11 +44,11 @@ def parse_args(argv=None):
         "--map",
         "--maps",
         dest="map",
-        default="maps/maps_100100100.json",
-        metavar="JSON",
+        default="data/100100100_QUICK_MAP_TEST",
+        metavar="DIR",
         help=(
-            "Map manifest path, same meaning as experiment_algorithms.py --maps. "
-            "You may pass one or more map entries in this JSON manifest."
+            "Map folder, same meaning as experiment_algorithms.py --maps: "
+            "every map under it, or a single map folder."
         ),
     )
     parser.add_argument("--seed", type=int, default=7)

@@ -1,11 +1,15 @@
 """Per-algorithm labels and hyper-parameters.
 
 ``params`` holds only what the experiment runner actually passes to a
-constructor. Two things deliberately live outside it:
+constructor. A few things deliberately live outside it:
 
 * ``parameter_basis`` -- the prose justification quoted in the experiment
   report. It is documentation, not configuration, so it is stored in
   ``parameter_basis.json`` next to this module.
+* The thesis algorithms (ga, pso, gwo, sa_sets, quantum_region_se and their
+  priority versions) take their run parameters from
+  :mod:`experiments.param_sets` (``--param-set paper2023|tpe``); their
+  ``params`` here mirror paper2023 for reference only.
 * RL training hyper-parameters (replay buffer, batch size, learning rate,
   epsilon schedule, ...). This runner always evaluates a frozen policy, so
   those values changed nothing here while still appearing in the report as if
@@ -191,10 +195,24 @@ ALGORITHM_PRESETS = {
             'mu': 0.1,
         },
     },
+    'ga_pri': {
+        "label": 'GA-pri',
+        "encoding": 'PriorityEncoding v2: activation priorities (E) + routing priorities (E + F)',
+        "params": {
+            'n': 30,
+            'cu': 0.8,
+            'mu': 0.1,
+        },
+    },
     'pso': {
         "label": 'PSO',
         "encoding": 'SensorEncoding: sensing choices + routing-priority ranks',
-        "params": {'n': 30, 'w': 0.7, 'c1': 1.5, 'c2': 1.5, 'vmax': 0.2},
+        "params": {'n': 60, 'w': 0.7968, 'c1': 1.4962, 'c2': 1.4962, 'vmax': 0.2},
+    },
+    'pso_pri': {
+        "label": 'PSO-pri',
+        "encoding": 'PriorityEncoding v2: activation priorities (E) + routing priorities (E + F)',
+        "params": {'n': 60, 'w': 0.7968, 'c1': 1.4962, 'c2': 1.4962, 'vmax': 0.2},
     },
     'sno': {
         "label": 'SNO',
@@ -208,6 +226,11 @@ ALGORITHM_PRESETS = {
     'gwo': {
         "label": 'GWO',
         "encoding": 'SensorEncoding: sensing choices + routing-priority ranks',
+        "params": {'n': 60},
+    },
+    'gwo_pri': {
+        "label": 'GWO-pri',
+        "encoding": 'PriorityEncoding v2: activation priorities (E) + routing priorities (E + F)',
         "params": {'n': 60},
     },
 }

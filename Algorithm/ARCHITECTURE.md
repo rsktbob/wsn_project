@@ -50,12 +50,16 @@ Algorithm/
 ```text
 Algorithm
 ├─ ga.GA
+│  └─ ga.GApri                   （PriorityEncoding）
+├─ pso.PSO
+│  └─ pso.PSOpri                 （PriorityEncoding）
 ├─ BasePSO
 │  └─ Combine.PSO
 ├─ BaseEDA
 │  ├─ Combine.EDA
 │  └─ Scheduling.NBEDA
 ├─ gwo.GWO
+│  └─ gwo.GWOpri                 （PriorityEncoding）
 ├─ sno.SNO                       （通用 SpaceNetOptimizer＋SensorEncoding 取整，見 sno/README.md）
 ├─ BaseNSGAII
 │  ├─ Combine.NSGAII
@@ -72,7 +76,7 @@ Algorithm
 │  │  ├─ se.ring_se.Ring_SEpri
 │  │  └─ se.ring_se.LinUCB_Ring_SE / LinUCB_Ring_SEpri（每組交易用 LinUCB 選區段）
 │  ├─ se.quantum_region_se.QuantumRegionSE（Q-dit 區域，投資後用 SA-SETS 選區）
-│  │  └─ se.quantum_region_se.QuantumRegionSEPri（PriorityEncoding）
+│  │  └─ se.quantum_region_se.QuantumRegionSEPri（PriorityEncoding，獨立檔 QuantumRegionSEPri.py）
 │  └─ Scheduling.SES
 ├─ BaseGIGOMEA
 │  ├─ Combine.GI_GOMEA

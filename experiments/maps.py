@@ -1,6 +1,7 @@
-"""Loading and validating the map manifests an experiment runs over."""
+"""Loading the map folders an experiment runs over."""
 
 import json
+import re
 from pathlib import Path
 
 from experiments import PROJECT_ROOT
@@ -18,11 +19,11 @@ def parse_file_name(value):
 def default_map_spec():
     """Return the historical single-map experiment configuration.
 
-    Only reached when a caller passes no manifest at all; ``--maps`` always
+    Only reached when a caller passes no map folder at all; ``--maps`` always
     supplies one, so this is a fallback for direct library use and tests.
     """
     return {
-        "name": str(EXPERIMENT_PRESET["file"]),
+        "name": Path(str(EXPERIMENT_PRESET["file"])).name,
         "file": parse_file_name(EXPERIMENT_PRESET["file"]),
         "boundary": int(EXPERIMENT_PRESET["boundary"]),
         "sensors": int(EXPERIMENT_PRESET["sensors"]),
@@ -32,60 +33,60 @@ def default_map_spec():
     }
 
 
-def load_map_specs(json_path, section="maps"):
-    """Load and validate map definitions from a JSON manifest."""
-    if json_path is None:
+def natural_key(path):
+    return [int(part) if part.isdigit() else part
+            for part in re.split(r"(\d+)", path.name)]
+
+
+def load_map_specs(path):
+    """Collect every map folder under ``path``, sorted by folder name
+    (numbers compared as numbers, so MAP2 comes before MAP10).
+
+    A map folder holds ``sensor.csv`` and ``metadata.json``; the metadata
+    supplies boundary, sensors, targets and map_seed. ``path`` may also be a
+    single map folder, which then runs on its own.
+    """
+    if path is None:
         return [default_map_spec()]
-    manifest_path = Path(json_path).expanduser()
-    if not manifest_path.is_absolute():
-        manifest_path = PROJECT_ROOT / manifest_path
-    with manifest_path.open("r", encoding="utf-8") as json_file:
-        document = json.load(json_file)
-    entries = document.get(section) if isinstance(document, dict) else document
-    if not isinstance(entries, list) or not entries:
-        raise ValueError(f"maps JSON must contain a non-empty '{section}' list")
+    root = Path(path).expanduser()
+    if not root.is_absolute():
+        root = PROJECT_ROOT / root
+    if not root.is_dir():
+        raise FileNotFoundError(f"map folder does not exist: {root}")
+    if (root / "sensor.csv").is_file():
+        map_dirs = [root]
+    else:
+        map_dirs = sorted(
+            (child for child in root.iterdir() if (child / "sensor.csv").is_file()),
+            key=natural_key,
+        )
+    if not map_dirs:
+        raise ValueError(f"no map folders (with sensor.csv) under {root}")
 
     specs = []
-    names = set()
-    for index, entry in enumerate(entries):
-        if isinstance(entry, str):
-            entry = {"name": entry, "file": entry}
-        if not isinstance(entry, dict):
-            raise ValueError(f"maps[{index}] must be a string or object")
-        file_name = parse_file_name(entry.get("file", entry.get("id")))
-        if file_name is None:
-            raise ValueError(f"maps[{index}] requires 'file' or 'id'")
-        name = str(entry.get("name", file_name)).strip()
-        if not name or Path(name).name != name:
-            raise ValueError(f"maps[{index}].name must be one folder-safe name")
-        if name in names:
-            raise ValueError(f"duplicate map name: {name}")
-        names.add(name)
+    for map_dir in map_dirs:
+        metadata_path = map_dir / "metadata.json"
+        if not metadata_path.is_file():
+            raise FileNotFoundError(f"map has no metadata.json: {map_dir}")
+        metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
+        try:
+            file_path = str(map_dir.relative_to(PROJECT_ROOT))
+        except ValueError:
+            file_path = str(map_dir)
         spec = {
-            "name": name,
-            "file": file_name,
-            "boundary": int(entry.get("boundary", EXPERIMENT_PRESET["boundary"])),
-            "sensors": int(entry.get("sensors", EXPERIMENT_PRESET["sensors"])),
-            "targets": int(entry.get("targets", EXPERIMENT_PRESET["targets"])),
+            "name": map_dir.name,
+            "file": file_path,
+            "boundary": int(metadata["boundary"]),
+            "sensors": int(metadata["sensors"]),
+            "targets": int(metadata["targets"]),
             "full_energy": float(
-                entry.get("full_energy", EXPERIMENT_PRESET["full_energy"])
+                metadata.get("full_energy", EXPERIMENT_PRESET["full_energy"])
             ),
-            "map_seed": entry.get("map_seed"),
-            "geometry_sha256": entry.get("geometry_sha256"),
+            "map_seed": metadata.get("map_seed"),
+            "geometry_sha256": metadata.get("geometry_sha256"),
         }
         if min(spec["boundary"], spec["sensors"], spec["targets"]) <= 0:
-            raise ValueError(f"maps[{index}] dimensions must be positive")
-        dataset_dir = PROJECT_ROOT / "data" / (
-            f'{spec["boundary"]}{spec["sensors"]}{spec["targets"]}_{file_name}'
-        )
-        if not (dataset_dir / "sensor.csv").is_file():
-            raise FileNotFoundError(f"map dataset does not exist: {dataset_dir}")
-        metadata_path = dataset_dir / "metadata.json"
-        if metadata_path.is_file():
-            metadata = json.loads(metadata_path.read_text(encoding="utf-8"))
-            for key in ("map_seed", "geometry_sha256"):
-                if spec.get(key) is None:
-                    spec[key] = metadata.get(key)
+            raise ValueError(f"{metadata_path}: dimensions must be positive")
         specs.append(spec)
     return specs
 
