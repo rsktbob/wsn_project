@@ -1,9 +1,10 @@
-"""Depletion-based fitness with a feasible maximum of one.
+"""Two-case fitness: feasible states graded by quality, every other state
+scored on one shared penalty scale.
 
 重要函式：
 
-* ``FitnessServiceV2._aggregate_depletion``：全網耗電／目前電量的比例
-* ``FitnessServiceV2.evaluate_state``：可行時分數最高 1，不可行時加可行性引導項
+* ``FitnessServiceV4._quality_components``：品質＝0.3 ×（1 − 全網耗電比）＋ 0.7 ×（1 − 最差 target 耗電比）
+* ``FitnessServiceV4.evaluate_state``：只分兩種：可行＝品質；不可行＝0.5 × 品質 − 0.5 − 未覆蓋比例
 """
 
 from __future__ import annotations
@@ -11,17 +12,33 @@ from __future__ import annotations
 import numpy as np
 
 
-class FitnessServiceV2:
-    """Score current-energy depletion while preserving feasibility guidance.
+class FitnessServiceV4:
+    """Score states as feasible or infeasible only.
 
-    For a fully covered, connected, energy-feasible state::
+    ``quality`` is the same as v3::
 
-        fitness = 0.3 * (1 - global_depletion)
-                + 0.7 * (1 - worst_target_depletion)
+        quality = 0.3 * (1 - global_depletion) + 0.7 * (1 - worst_target_depletion)
 
-    The maximum is therefore exactly ``1``.  Incomplete states remain below
-    zero but are ranked by uncovered-target ratio first and energy loss
-    second.  Routing or energy failures remain below ``-2``.
+    The total fitness is::
+
+        feasible (fully covered, connected, energy-feasible):
+            fitness = quality                                            # in [0, 1]
+
+        infeasible (an uncovered target, a disconnected active sensor, or a
+        sensor with negative remaining energy):
+            fitness = 0.5 * quality - 0.5 - uncovered_percent          # in [-1.5, 0]
+
+    v3 split the infeasible case in two: incomplete coverage used the
+    formula above, and disconnected / energy-negative states were floored
+    at -2 and also charged ``energy_deficit_ratio``.  Merging them puts
+    SensorEncoding (which can switch a sensor off and leave a target
+    uncovered) and PriorityEncoding (whose decoder opens every sensor that
+    adds coverage, so a dying sensor ends up disconnected) on one scale.
+    The energy-deficit and disconnected-ratio terms are dropped: a
+    disconnected or energy-negative state is still infeasible, but only
+    coverage and quality grade it.  With SensorEncoding v4 / PriorityEncoding
+    v2 the decoder switches routing failures off, so their targets show up
+    in ``uncovered_percent`` instead.
     """
 
     OBJECTIVE_NAMES = (
@@ -31,63 +48,37 @@ class FitnessServiceV2:
     )
     DEFAULT_WEIGHTS = (0.3, 0.7)
     EPSILON = 1e-15
-    INVALID_BASE_SCORE = -2.0
+    INFEASIBLE_QUALITY_WEIGHT = 0.5
 
     def __init__(self, problem, w1=0.3, w2=0.7):
         self.problem = problem
         weights = np.asarray([w1, w2], dtype=float)
         if np.any(weights < 0.0) or float(np.sum(weights)) <= self.EPSILON:
-            raise ValueError("V5 fitness weights must be non-negative")
+            raise ValueError("fitness weights must be non-negative")
         weights /= float(np.sum(weights))
         self.w1, self.w2 = (float(value) for value in weights)
-        # Keep w3 as the target-weight alias used by existing reports/tests.
+        # Existing result writers expect the final weight to be available.
         self.w3 = self.w2
         self.objective_names = list(self.OBJECTIVE_NAMES)
 
-    def _aggregate_depletion(
-        self,
-        total_energy,
-        positive_cost,
-    ):
-        """Return V5's network-wide cost-to-current-energy ratio."""
-        if total_energy <= self.EPSILON:
-            return 1.0
-        return float(
-            np.clip(np.sum(positive_cost) / total_energy, 0.0, 1.0)
-        )
-
-    def evaluate_state(self, state, debug=False):
-        """Return weighted energy qualities and a feasibility contribution."""
-        problem = self.problem
-        energy = np.asarray(problem.energy, dtype=float)
-        # Decode already resolved physical radii. Share them during evaluation;
-        # only a manually edited or unresolved state requires conversion.
-        sensing_radii = problem.state_radius(state)
-        cost = np.asarray(
-            problem.calculate_total_cost(
-                state,
-                sensing_radii=sensing_radii,
-            ),
-            dtype=float,
-        )
-        remaining_energy = energy - cost
-        target_remaining_energy = problem.calculate_target_remaining_energy(
-            remaining_energy
-        )
-        problem.target_red = target_remaining_energy
-
+    def _quality_components(self, energy, cost):
+        """Return the two energy-quality components for one schedule."""
         positive_cost = np.maximum(cost, 0.0)
         total_energy = float(np.sum(np.maximum(energy, 0.0)))
+        if total_energy <= self.EPSILON:
+            global_depletion = 1.0
+        else:
+            global_depletion = float(
+                np.clip(np.sum(positive_cost) / total_energy, 0.0, 1.0)
+            )
+
         target_energy = np.asarray(
-            problem.target_sensor_mask @ energy, dtype=float
-        )
-        target_cost = np.asarray(
-            problem.target_sensor_mask @ positive_cost,
+            self.problem.target_sensor_mask @ energy,
             dtype=float,
         )
-        aggregate_depletion = self._aggregate_depletion(
-            total_energy,
-            positive_cost,
+        target_cost = np.asarray(
+            self.problem.target_sensor_mask @ positive_cost,
+            dtype=float,
         )
         if len(target_energy) == 0:
             worst_target_depletion = 0.0
@@ -103,14 +94,35 @@ class FitnessServiceV2:
                 np.clip(np.max(target_depletion), 0.0, 1.0)
             )
 
-        energy_component = self.w1 * (1.0 - aggregate_depletion)
+        energy_component = self.w1 * (1.0 - global_depletion)
         target_component = self.w2 * (1.0 - worst_target_depletion)
+        return energy_component, target_component
+
+    def evaluate_state(self, state, debug=False):
+        """Return three components whose sum is the fitness."""
+        problem = self.problem
+        energy = np.asarray(problem.energy, dtype=float)
+        sensing_radii = problem.state_radius(state)
+        cost = np.asarray(
+            problem.calculate_total_cost(
+                state,
+                sensing_radii=sensing_radii,
+            ),
+            dtype=float,
+        )
+        remaining_energy = energy - cost
+        problem.target_red = problem.calculate_target_remaining_energy(
+            remaining_energy
+        )
+
+        energy_component, target_component = self._quality_components(
+            energy, cost
+        )
         quality = energy_component + target_component
-        loss = 1.0 - quality
 
         uncovered_count = len(problem.find_uncovered_targets(state))
         target_count = int(problem.TARGET_NUMBER)
-        coverage_deficit = (
+        uncovered_percent = (
             0.0 if target_count == 0 else uncovered_count / target_count
         )
         disconnected_ids = problem.find_disconnected(
@@ -122,39 +134,15 @@ class FitnessServiceV2:
             (~np.isfinite(remaining_energy)) | (remaining_energy < 0.0)
         )
 
-        if len(energy_failed) or disconnected_count:
-            active_count = max(
-                1,
-                int(
-                    np.count_nonzero(sensing_radii > 0)
-                ),
-            )
-            disconnected_ratio = disconnected_count / active_count
-            finite_deficit = np.where(
-                np.isfinite(remaining_energy),
-                np.maximum(-remaining_energy, 0.0),
-                np.maximum(energy, 0.0),
-            )
-            energy_deficit = float(
-                np.sum(finite_deficit) / max(total_energy, self.EPSILON)
-            )
+        if uncovered_count or disconnected_count or len(energy_failed):
             desired_fitness = (
-                self.INVALID_BASE_SCORE
-                - coverage_deficit
-                - disconnected_ratio
-                - energy_deficit
+                self.INFEASIBLE_QUALITY_WEIGHT * quality
+                - self.INFEASIBLE_QUALITY_WEIGHT
+                - uncovered_percent
             )
             if debug:
                 print("energy failed sensors", energy_failed)
-                print(
-                    "disconnected sensors",
-                    disconnected_ids,
-                )
-        elif uncovered_count:
-            # Half of one target's coverage increment guarantees that covering
-            # one more target dominates every possible energy-loss difference.
-            energy_tiebreak = 0.5 / max(1, target_count)
-            desired_fitness = -coverage_deficit - energy_tiebreak * loss
+                print("disconnected sensors", disconnected_ids)
         else:
             desired_fitness = quality
 
@@ -168,4 +156,4 @@ class FitnessServiceV2:
         )
 
 
-__all__ = ["FitnessServiceV2"]
+__all__ = ["FitnessServiceV4"]
