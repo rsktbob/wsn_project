@@ -17,7 +17,7 @@ WSN 感測範圍排程與路由同時最佳化的實驗程式：各種元啟發�
 | `validation_test.py` | 跑 `tests/` 全部測試（`-j 4` 平行；`--compare tests/baseline.json` 只看新壞掉的） |
 | `tests/` | smoke／單元測試與 `baseline.json` |
 | `plotting/`、`Draw/` | 畫圖腳本（部分還指向舊地圖路徑） |
-| `docs/` | 流程圖、論文圖、計畫書草稿（`proposal/`）、題目提案（`topics/`）、筆記 |
+| `docs/` | 流程圖、論文圖、計畫書草稿（`proposal/`）、題目提案（`topics/`）、編碼教學網頁（`encoding_tutorial/`）、筆記 |
 | `wsn問題研究/` | 量子演算法、SNO 的研究筆記與論文 |
 | `legacy/` | 淘汰的演算法、RL 線、舊地圖與舊實驗；不在 registry 與測試內，見 `legacy/README.md` |
 

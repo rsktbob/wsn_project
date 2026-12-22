@@ -33,3 +33,4 @@
 | 11/16 | 七提案＋三報告總評 | — | [proposal_1116_review](proposal_1116_review.md) |
 | 11/17 | 基礎論文缺陷查證 | — | [proposal_1116_verification](proposal_1116_verification.md) |
 | 11/30 | 外部文件：分層路由五藍圖 | 只有藍圖五 Benders △～○ | [external_1130](external_1130_hierarchical_routing_review.md) |
+| 12/22 | 「排程＋路由都有」的論文整理（11 篇：方法、編碼、漏洞） | 背景資料 | [joint_scheduling_routing_papers_1222](joint_scheduling_routing_papers_1222.md) |

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<title>從編碼到解</title>
+<meta name="claude:search" content="無線感測網路排程與路由的編碼教學網頁。用同一張 4 顆 sensor、8 個 target、基地台在左上角的小地圖，逐步示範七種編碼如何解碼成開關、感測等級與路由。可以改基因、逐步播放，並說明各論文演算法的主要思路。WSN encoding and decoding explainer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--card:light-dark(#fff,#0d3140);--ink:light-dark(#06222e,#e6f5fa);--soft:light-dark(#46616d,#a5c3cf);--line:light-dark(#a9ccd8,#2b5566);--hot:light-dark(#d8005c,#ff5c9b);--sea:light-dark(#0b6f8f,#6fd0ec);--deep:light-dark(#06222e,#02141c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk","Noto Sans TC",sans-serif;line-height:1.2;margin:0}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.08}h2{font-size:clamp(25px,3vw,34px)}h3{font-size:18px;margin-bottom:8px}
+p{margin:0 0 12px;max-width:62ch}a{color:var(--sea)}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+.white{background:var(--card)}
+nav{position:sticky;top:0;z-index:5;background:var(--deep)}
+nav div{display:flex;gap:4px;padding:0 max(5vw,16px);overflow-x:auto}
+nav a{flex:none;color:#e6f5fa;text-decoration:none;padding:12px 10px;font-size:15px}nav a:hover{text-decoration:underline}
+svg{display:block;width:100%;height:auto;background:var(--card);border-radius:6px;--map:var(--card)}.white svg{background:var(--bg);--map:var(--bg)}
+svg text{paint-order:stroke;stroke:var(--map);stroke-width:4px;stroke-linejoin:round;font:700 15px "Space Grotesk","Noto Sans TC",sans-serif;fill:var(--ink)}svg .s{font-size:13px;font-weight:500;fill:var(--soft)}
+svg .in-node{stroke:none}header .two{align-items:center}
+.src{color:var(--soft);font-size:15px}
+.genes{display:grid;grid-template-columns:minmax(76px,auto) repeat(4,minmax(0,1fr));gap:6px;align-items:center;margin:14px 0}
+.genes b{font-size:14px;text-align:center}.genes span{font-size:14px;line-height:1.35}
+select{width:100%;height:44px;font:700 16px "Space Grotesk","Noto Sans TC",sans-serif;text-align:center;text-align-last:center;border:2px solid var(--ink);border-radius:4px;background:var(--card);color:var(--ink);padding:0 2px;appearance:none}
+button{min-height:44px;padding:6px 14px;font:500 15px "Noto Sans TC",sans-serif;border:2px solid var(--ink);border-radius:4px;background:transparent;color:var(--ink);cursor:pointer}
+button.go{background:var(--ink);color:var(--bg)}button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+ol{list-style:none;margin:0;padding:0}
+ol button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--line);border-radius:0;padding:9px 10px;line-height:1.55}
+ol button strong{display:block;font-size:16px}ol button[aria-current=true]{background:var(--ink);color:var(--bg)}
+ul{margin:0;padding-left:1.2em}li{margin-bottom:6px;max-width:62ch}ol li{max-width:none;margin:0}
+.idea{margin-top:28px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid var(--line)}th{font-weight:700;border-bottom:2px solid var(--ink)}
+td.g{color:var(--hot);font-weight:700}
+.big{background:var(--deep);color:#e6f5fa}.big h2{margin-bottom:18px}.big li{max-width:72ch;margin-bottom:12px}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--soft);font-weight:400}}
+</style></head><body>
+
+<header class="band"><div class="in two">
+<div><h1>同一張小地圖，七種編碼怎麼變成解</h1>
+<p style="margin-top:18px">每種方法都要回答三個問題：<b>誰開、開多大、資料傳給誰</b>。差別在於哪些寫進基因、哪些留給解碼規則。</p>
+<ul>
+<li><b>BS</b> 在左上角；S1–S4 是 sensor，下面的數字是剩餘電量。</li>
+<li>T1–T8 是<b>固定的 target</b>，位置不會動，每一回合都要全部蓋到，和你的題目一樣。</li>
+<li>小圈是等級 1，半徑 16，感測耗 1 格電；大圈是等級 2，半徑 26，耗 3 格。</li>
+<li>論文多半不能調範圍，所以論文的例子固定用大圈，通訊半徑設 52（Kim &amp; Yoo、Kabakulak 兩節設 45）。</li>
+</ul>
+<p class="src">這張地圖和所有數字都是為了教學編的，不是論文裡的實驗。</p></div>
+<svg id="hero" viewBox="0 -4 440 404" role="img" aria-label="小地圖：基地台在左上角，四顆 sensor 與八個 target，畫出兩種感測半徑"></svg>
+</div></header>
+
+<nav aria-label="章節"><div id="nav"></div></nav>
+
+<section class="band white" id="overview"><div class="in"><h2>先看差別：三個問題由誰決定</h2>
+<p style="margin-top:12px">粉紅色表示直接寫在基因裡，其他由規則決定。</p>
+<table class="stack"><thead><tr><th>方法</th><th>誰開</th><th>開多大</th><th>傳給誰</th><th>解不合法時</th></tr></thead><tbody id="cmp"></tbody></table></div></section>
+
+<main id="main"></main>
+
+<section class="band white" id="others"><div class="in"><h2>其他論文的做法</h2>
+<p style="margin-top:12px">這幾篇沒有和你類似的染色體，或我只讀到摘要，所以只講思路。</p>
+<table class="stack"><thead><tr><th>論文</th><th>主要思路</th><th>解怎麼表示</th><th>我讀到</th></tr></thead><tbody id="oth"></tbody></table></div></section>
+
+<section class="band big" id="takeaway"><div class="in"><h2>四種設計思路</h2><ul>
+<li><b>直接寫答案。</b>Abbas 把父節點寫進基因。解碼最簡單，基因的意思最清楚；代價是父節點可能在睡，要修復。</li>
+<li><b>只寫 0 和 1。</b>Xu、Kim &amp; Yoo 只寫誰開。染色體短，但路由要另外處理，選誰開的時候看不到轉送要花多少電。</li>
+<li><b>寫優先度，讓規則決定。</b>你的兩種編碼，以及 Nareshkumar 的路徑向量。規則會幫忙做出合理的解；代價是一個基因的效果要看別人的值，同一個解也可能對應很多條染色體。</li>
+<li><b>不編碼。</b>Kabakulak 用規則挑 sensor，再用數學規劃算流量。每一步都很明確，但前面挑錯了，後面不會回頭改。</li></ul>
+<p style="margin-top:20px">你的兩種編碼和這些論文最大的不同，是<b>感測範圍可調</b>，而且<b>排程和路由在同一條染色體裡一起搜尋</b>。</p></div></section>
+
+<footer class="band"><div class="in"><h3>來源</h3><p class="src" style="max-width:none" id="srcs"></p>
+<p class="src">論文內容依 2026 年 12 月 22 日讀到的網頁全文或部分內文整理。部分公式在網頁上有缺字，引用前請對照 PDF。</p></div></footer>
+
+<script src="decoders.js"></script>
+<script>
+{
+const $=(q,e=document)=>e.querySelector(q),K=4.4;
+const L=[
+{id:'sensor',nav:'Sensor encoding',name:'你的 sensor encoding',src:'每顆 sensor 兩個基因：等級、優先',fn:decodeSensor,
+ intro:'等級直接寫在基因裡。優先基因排出一條隊伍，<b>排程和路由都用這條隊伍</b>。',
+ rows:[['l','等級',[0,1,2]],['p','優先',[...Array(10).keys()]]],g:{l:[2,1,0,2],p:[9,5,7,6]},
+ tryG:{l:[2,1,0,1],p:[9,5,7,6]},tryT:'把 S4 改成等級 1',
+ idea:['隊伍前面的先決定開不開。只要能新蓋到至少一個 target，就照基因寫的等級開。','路由照同一個順序接：每顆 sensor 接到「還能傳最多包」的已連線節點。','先接上的 sensor 才能當後面的父節點，所以順序會影響路由。'],
+ toy:'真實設定有等級 0–5。這裡一顆 sensor 每回合只產生 1 包，傳輸耗電也是簡化的。'},
+{id:'priority',nav:'Priority encoding',name:'你的 priority encoding',src:'每顆 sensor 兩個基因：開啟優先、路由優先',fn:decodePriority,
+ intro:'基因只寫兩種順序。<b>等級不在染色體裡</b>，由解碼器貪婪決定：選新增覆蓋最多的最小等級。',
+ rows:[['a','開啟',[...Array(10).keys()]],['b','路由',[...Array(10).keys()]]],g:{a:[2,9,1,3],b:[8,5,5,2]},
+ tryG:{a:[2,9,1,3],b:[0,5,5,9]},tryT:'讓 S4 比 S1 先接路由',
+ idea:['開啟優先度只看電量，電多的先開。','全部挑完後，從隊伍尾端關掉多餘的 sensor。','路由優先度看電量和離 BS 的距離，遠的先接，讓靠近 BS 的 sensor 少當父節點。','接父節點的規則和 sensor encoding 相同。'],
+ toy:'真實設定有等級 0–5，地圖約要開 20 顆。傳輸耗電也是簡化的。'},
+{id:'abbas',nav:'Abbas 2025',name:'Abbas 2025：開關＋父節點',src:'兩階段基因演算法，<i>Network</i> 5(4):50',fn:decodeAbbas,
+ intro:'染色體是兩列的表：第一列寫誰醒著，第二列<b>直接寫父節點是誰</b>。這裡把它的編碼套到你的題目上。',
+ rows:[['on','開關',[0,1]],['par','父節點',[-1,4,0,1,2,3],{'-1':'—',4:'BS',0:'S1',1:'S2',2:'S3',3:'S4'}]],g:{on:[1,0,0,1],par:[4,-1,-1,0]},
+ tryG:{on:[0,0,0,1],par:[4,-1,-1,0]},tryT:'讓 S1 睡著',
+ idea:['分兩階段：第一階段的 GA 決定誰醒著和路由，就是上面示範的部分；第二階段的 GA 再決定其他節點要加入哪個群首。','初始解：把節點依離 BS 遠近分圈，每圈固定叫醒幾顆，電多的機率高。父節點只從醒著、離 BS 更近的鄰居裡抽。','每一代：成本低的較容易被選中 → 單點交配 → 修復 → 突變。突變是讓一顆睡、同一圈另一顆醒，而且次數隨代數變少。','修復：某顆的可能父節點全在睡，就叫醒其中一顆。'],
+ toy:'論文沒有監測 target，評分看的是有多少一般節點沒人接。這裡換成有多少固定的 target 沒蓋到，第二階段也省略。分圈的數量限制省略；修復後怎麼改寫父節點，論文沒寫清楚，這裡假設改接電量最多的。'},
+{id:'kim',nav:'Kim & Yoo 2020',name:'Kim & Yoo 2020：感測＋中繼',src:'二元蝙蝠演算法，<i>Sensors</i> 20(13):3733',fn:decodeKim,
+ intro:'兩條 0/1 向量，一條寫誰感測，一條寫誰中繼，都是 0 就睡覺。<b>中繼只轉送、不感測</b>，這是你的編碼表達不出來的狀態。',
+ rows:[['s','感測',[0,1]],['r','中繼',[0,1]]],rc:RC2,g:{s:[0,1,1,1],r:[1,0,0,0]},
+ tryG:{s:[0,1,1,1],r:[0,0,0,0]},tryT:'關掉中繼 S1',
+ idea:['兩隻蝙蝠一組，一隻記感測向量，一隻記中繼向量。','初始解：貪婪選感測節點直到蓋滿，再用 Steiner tree 找出需要的中繼。','每次移動：不是直接複製目前最好的位置，就是依速度決定哪些 0/1 要翻轉。翻轉過的速度減半，避免來回跳。','成本是耗電加總，剩餘電量越少的節點權重越高。'],
+ toy:'通訊半徑縮成 45，才看得出中繼的作用。這裡省略電量權重。論文用機率式感測，離得越遠越可能漏掉，這裡簡化成圓圈內就算蓋到。節點可不可以同時感測又中繼，論文沒寫清楚，這裡當成感測。'},
+{id:'xu',nav:'Xu 2020',name:'Xu 2020：只有開關',src:'基因演算法＋分群，<i>Sensors</i> 20(21):6127',fn:decodeXu,
+ intro:'一顆 sensor 一個 0/1 基因，抄下來就是排程。<b>路由完全不在染色體裡</b>，排程定案後才用分群協定處理。',
+ rows:[['on','開關',[0,1]]],g:{on:[1,1,0,1]},
+ tryG:{on:[0,0,1,1]},tryT:'改開 S3、S4',
+ idea:['評分是覆蓋率、休眠率、電量項的加權和，權重 0.6、0.2、0.2。','每一代：抽 10 條留最好的 → 單點交配 → 定向突變。定向突變只把多餘的 1 改成 0，不亂翻。','工作中的節點沒電時，從鄰近的備用節點裡叫醒電最多的。','連線靠假設：通訊半徑是感測半徑的 2 倍，蓋滿就視為連得到。'],
+ toy:'群首實際上是抽籤決定，這裡固定選機率最高的那顆。遠方群首怎麼一跳一跳傳到 BS，論文沒有寫出規則。'},
+{id:'naresh',nav:'Nareshkumar 2026',name:'Nareshkumar 2026：三段接力',src:'深度強化學習＋鯨魚／灰狼，<i>Sci. Rep.</i> 16:28157',fn:decodeNaresh,
+ intro:'三個決定分給三段：DQN 決定開關，一條向量選群首，另一條<b>優先值向量</b>找路徑。優先值向量和你的路由基因最像。',
+ rows:[['on','DQN 開關',[0,1]],['z','群首值',[-2,-1,1,2]],['x','路徑優先',[.1,.2,.3,.4,.5,.7,.9]]],g:{on:[1,0,1,1],z:[2,-1,1,1],x:[.4,.5,.7,.9]},
+ tryG:{on:[1,0,1,1],z:[2,-1,1,1],x:[.9,.5,.2,.9]},tryT:'對調 S1、S3 的優先值',
+ idea:['DQN 看每顆 sensor 的電量、鄰居數、離群首距離、連線品質、佇列長度，輸出醒或睡。省電、覆蓋、送達率高有獎勵，延遲要扣分。','群首和路徑都用鯨魚＋灰狼混合搜尋：前期多用鯨魚，大範圍找；後期多用灰狼，往最好的三個解靠近。','路徑評分看跳數、延遲、連線品質、剩餘電量。','你的路由基因排的是「誰先接上」，這裡排的是「下一跳選誰」。'],
+ toy:'DQN 的輸出這裡手動指定。論文沒寫群首的門檻和「優先值加權成本」的公式，這裡假設門檻 0.5、成本是距離，而且能直達 BS 就直達。群首實際上約占 5%，不會全部都是。'},
+{id:'kaba',nav:'Kabakulak 2019',name:'Kabakulak 2019：沒有編碼',src:'數學規劃＋建構式啟發式，<i>Ad Hoc Networks</i> 86:83–102',fn:decodeKaba,
+ intro:'沒有染色體。<b>解是一步一步蓋出來的</b>：先補覆蓋、再補連線、最後算流量。所以下面改的不是基因，是剩餘電量。',
+ rows:[['e','剩餘電量',[10,20,30,40,50,60,70,80,90,100]]],rc:RC2,g:{e:[90,60,70,100]},
+ tryG:{e:[30,60,70,100]},tryT:'S1 只剩 30 格電',
+ idea:['完整問題寫成混合整數規劃：0/1 變數是每一期誰開，連續變數是每條線流多少包。目標是壽命最長。','完整模型太大，所以逐期處理：貪婪挑 sensor，排程固定後，路由就變成很快能解的線性規劃。','外層再用區域搜尋或禁忌搜尋移動 sink 的位置，每換一個位置就重算一次壽命。'],
+ toy:'通訊半徑縮成 45，才看得到補連線那一步。論文還要決定 sensor 和 sink 放在哪裡，並受預算限制，這裡位置固定、成本都當 1。外層搜尋那段我只讀到摘要整理。'}
+];
+$('#nav').innerHTML=[['overview','總覽'],...L.map(m=>[m.id,m.nav]),['others','其他論文']].map(([i,t])=>`<a href="#${i}">${t}</a>`).join('');
+const cell=t=>t[0]=='*'?`<td class="g">${t.slice(1)}</td>`:`<td>${t}</td>`;
+const table=(id,rows)=>{const h=[...$(id).closest('table').tHead.rows[0].cells].map(c=>c.textContent);$(id).innerHTML=rows.map(r=>'<tr>'+r.map((t,i)=>cell(t).replace('<td',`<td data-l="${h[i]}"`)).join('')+'</tr>').join('')};
+table('#cmp',[
+['Sensor encoding（你的）','優先基因排隊，有新增覆蓋才開','*等級基因','用同一條隊伍，接剩餘容量最大的節點','評低分'],
+['Priority encoding（你的）','*開啟基因排隊','貪婪選最小夠用的等級','*路由基因排隊，再接剩餘容量最大的節點','評低分'],
+['Abbas 2025','*0/1 基因','固定','*父節點基因','叫醒可能的父節點'],
+['Kim & Yoo 2020','*感測 0/1、中繼 0/1','固定','沒有決定，只確認連得到','丟掉，留原位置'],
+['Xu 2020','*0/1 基因','固定','另外用分群協定','蓋不滿只是分數低'],
+['Nareshkumar 2026','DQN 輸出','固定','*群首向量、優先值向量','路徑改接最近的群首，不行就結束在 BS'],
+['Kabakulak 2019','貪婪規則','固定','線性規劃算流量','補開 sensor']].map(r=>r.map(t=>t.replace('&','&amp;'))));
+table('#oth',[
+['Chen 2021','可調範圍，但沒有路由。演化出多個覆蓋方案，再用線性規劃分配每個方案開多久','每顆 sensor 的感測範圍；沒蓋到就放大，多餘就縮小','先前的閱讀整理'],
+['Sinde 2020','三段：粒子群分群 → 深度強化學習排班 → 蟻群找幾條路，螢火蟲挑一條','每個時槽選睡眠、監聽或傳送；粒子怎麼編碼沒寫','內文'],
+['Yadawad & Joshi 2024','用 Double DQN 排班，搭配分群路由','睡眠、監聽或傳送','只有摘要'],
+['Çelik & Keskin 2026','混合整數規劃，大問題用拉格朗日啟發式','每期 0/1 變數與流量變數','部分內文'],
+['Yi & Zong 2026','可調半徑＋多跳路由，用混合整數規劃。疑似和 2018 年的論文重複，確認前不要引用','數學規劃的變數','只有摘要'],
+['Han 2022、Wu & Brown 2026','每顆節點依電量和距離的規則自己決定，沒有搜尋','沒有編碼','部分內文']].map(r=>r.map(t=>t.replace('&','&amp;'))));
+$('#srcs').innerHTML=[['Abbas 2025','10.3390/network5040050'],['Kim & Yoo 2020','10.3390/s20133733'],['Xu 2020','10.3390/s20216127'],['Nareshkumar 2026','10.1038/s41598-026-58774-7'],['Kabakulak 2019','10.1016/j.adhoc.2018.11.005'],['Chen 2021','10.1109/TCYB.2020.2977858'],['Sinde 2020','10.3390/s20051540'],['Yadawad & Joshi 2024','10.1007/s12083-024-01664-4'],['Çelik & Keskin 2026','10.1038/s41598-026-46014-x'],['Yi & Zong 2026','10.1177/24056456261462608'],['Han 2022','10.3390/s22041564'],['Wu & Brown 2026','10.3390/s26175505']].map(([n,d])=>`<a href="https://doi.org/${d}">${n.replace('&','&amp;')}</a>`).join('　');
+
+function map(svg,st,E,hero,fixed){
+ const xy=p=>[p[0]*K+22,p[1]*K+26],lv=st.lv,cov=covered(lv);let o='';
+ const on=s=>lv[s]>0||(st.relay||[]).includes(s)||hero;
+ if(hero)for(const s of ids)for(const l of[2,1]){const[x,y]=xy(P[s]);o+=`<circle cx="${x}" cy="${y}" r="${R[l]*K}" fill="var(--sea)" fill-opacity="${l==1?.13:.06}" stroke="var(--sea)" stroke-opacity=".45"/>`}
+ else for(const s of ids)if(lv[s]){const[x,y]=xy(P[s]);o+=`<circle cx="${x}" cy="${y}" r="${R[lv[s]]*K}" fill="var(--sea)" fill-opacity=".16" stroke="var(--sea)"/>`}
+ for(const[a,b,k]of st.links||[]){const p=xy(P[a]),q=xy(P[b]),d=Math.hypot(q[0]-p[0],q[1]-p[1]),u=[(q[0]-p[0])/d,(q[1]-p[1])/d],g=b==BS?24:20;
+  const e=[q[0]-u[0]*g,q[1]-u[1]*g],f=[p[0]+u[0]*17,p[1]+u[1]*17];
+  o+=`<line x1="${f[0]}" y1="${f[1]}" x2="${e[0]-u[0]*8}" y2="${e[1]-u[1]*8}" stroke="var(--hot)" stroke-width="4" ${k?'stroke-dasharray="7 6"':''}/>`;
+  o+=`<polygon fill="var(--hot)" points="${e[0]},${e[1]} ${e[0]-u[0]*13-u[1]*7},${e[1]-u[1]*13+u[0]*7} ${e[0]-u[0]*13+u[1]*7},${e[1]-u[1]*13-u[0]*7}"/>`}
+ T.forEach((t,i)=>{const[x,y]=xy(t),c=hero||cov.includes(i);o+=`<rect x="${x-7}" y="${y-7}" width="14" height="14" transform="rotate(45 ${x} ${y})" fill="${c&&!hero?'var(--ink)':'var(--card)'}" stroke="${c?'var(--ink)':'var(--hot)'}" stroke-width="2.5"/><text x="${i==4?x-12:x+12}" y="${i==2?y+20:i==4?y+5:y-8}" text-anchor="${i==4?'end':'start'}">T${i+1}</text>`});
+ for(const s of ids){const[x,y]=xy(P[s]),h=(st.hot||[]).includes(s),r=(st.relay||[]).includes(s),c=(st.ch||[]).includes(s);
+  o+=`<circle cx="${x}" cy="${y}" r="16" fill="${on(s)?'var(--sea)':'var(--card)'}" stroke="${h?'var(--hot)':'var(--sea)'}" stroke-width="${h?5:2.5}" ${on(s)?'':'stroke-dasharray="4 3"'}/><text x="${x}" y="${y+5}" text-anchor="middle" class="in-node" style="fill:${on(s)?'var(--card)':'var(--ink)'}">S${s+1}</text>`;
+  o+=`<text class="s" x="${x-(s%2?0:16)}" y="${y+33}" text-anchor="middle">${hero?`電量 ${E[s]}`:r?'中繼':c?'群首':lv[s]?(fixed?'開':`等級 ${lv[s]}`):'關'}</text>`}
+ const[bx,by]=xy(P[BS]);o+=`<rect x="${bx-20}" y="${by-15}" width="40" height="30" rx="3" fill="var(--ink)"/><text x="${bx}" y="${by+5}" text-anchor="middle" class="in-node" style="fill:var(--card)">BS</text>`;
+ svg.innerHTML=o}
+map($('#hero'),{lv:[0,0,0,0]},E0,true);
+
+const copy=g=>JSON.parse(JSON.stringify(g)),state=window.claude?.hot?.data?.g||{};
+$('#main').innerHTML=L.map((m,k)=>`<section class="band ${k%2?'white':''}" id="${m.id}"><div class="in"><h2>${m.name.replace('&','&amp;')}</h2><p class="src" style="margin:6px 0 10px">${m.src}</p>
+<div class="two"><div><p>${m.intro}</p><div class="genes"><span></span>${ids.map(s=>`<b>S${s+1}</b>`).join('')}${m.rows.map(([key,lab,opt,nm])=>`<span>${lab}</span>`+ids.map(s=>`<select id="${m.id}-${key}-${s}" aria-label="S${s+1} 的${lab}">${opt.filter(v=>!nm||v!==s).map(v=>`<option value="${v}">${nm?nm[v]:v}</option>`).join('')}</select>`).join('')).join('')}</div>
+<div class="bar"><button class="try">試試看：${m.tryT}</button><button class="reset">還原</button></div>
+<svg viewBox="0 -4 440 404" role="img" aria-label="目前步驟的地圖"></svg></div>
+<div><h3>解碼步驟</h3><div class="bar" style="margin-top:0"><button class="first go">從頭看</button><button class="prev">上一步</button><button class="next">下一步</button></div><ol></ol></div></div>
+<div class="two idea"><div><h3>${k<2?'設計思路':'演算法主要思路'}</h3><ul>${m.idea.map(t=>`<li>${t}</li>`).join('')}</ul></div><div><h3>例子簡化了什麼</h3><p>${m.toy}</p></div></div></div></section>`).join('');
+L.forEach((m,k)=>m.fixed=k>1);
+for(const m of L){
+ const el=$('#'+m.id),svg=$('svg',el),ol=$('ol',el);let g=state[m.id]||copy(m.g),st=[],i=0;state[m.id]=g;
+ const paint=()=>{map(svg,st[i],E0,false,m.fixed);[...ol.children].forEach((li,j)=>li.firstChild.setAttribute('aria-current',j==i));$('.prev',el).disabled=i==0;$('.next',el).disabled=i==st.length-1;svg.setAttribute('aria-label',`${st[i].h}。${st[i].d}`)};
+ const run=()=>{state[m.id]=g;for(const[key]of m.rows)ids.forEach(s=>$(`#${m.id}-${key}-${s}`).value=g[key][s]);st=m.fixed?judge(m.fn(g),m.rc):m.fn(g);i=st.length-1;ol.innerHTML=st.map(s=>`<li><button><strong>${s.h}</strong>${s.d}</button></li>`).join('');paint()};
+ el.addEventListener('change',e=>{const[,key,s]=e.target.id.split('-');g[key][s]=+e.target.value;run()});
+ el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.classList.contains('try')){g=copy(m.tryG);run()}else if(b.classList.contains('reset')){g=copy(m.g);run()}
+  else{if(b.classList.contains('first'))i=0;else if(b.classList.contains('prev'))i--;else if(b.classList.contains('next'))i++;else i=[...ol.children].indexOf(b.parentNode);paint()}});
+ run()}
+window.claude?.hot?.snapshot?.(()=>({g:state}));
+}
+</script></body></html>
