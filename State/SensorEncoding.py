@@ -103,7 +103,7 @@ class SensorEncoding(Encoding):
     
     def copy(self):
         """複製染色體，讓子代可在不影響父代下修改。"""
-        return self.__class__(self.code.copy())
+        return self.__class__(self.code)
 
     def decode(self, problem):
         """Use the shared training/experiment decoder version."""

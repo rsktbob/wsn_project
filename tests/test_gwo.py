@@ -40,10 +40,10 @@ class TestGWO(unittest.TestCase):
         self.assertIsInstance(algorithm, Algorithm)
         np.testing.assert_array_equal(algorithm.domains, [2, 10, 1, 10, 4, 10])
         np.testing.assert_array_equal(
-            algorithm._candidate(np.ones(6)).code, [1, 9, 0, 9, 3, 9]
+            algorithm._candidates(np.ones((1, 6)))[0].code, [1, 9, 0, 9, 3, 9]
         )
         np.testing.assert_array_equal(
-            algorithm._candidate(np.zeros(6)).code, np.zeros(6)
+            algorithm._candidates(np.zeros((1, 6)))[0].code, np.zeros(6)
         )
 
     def test_one_scalar_pair_per_leader(self):
@@ -54,9 +54,9 @@ class TestGWO(unittest.TestCase):
             (2, np.array([0.4, 0.6])),
             (1, np.array([0.6, 0.4])),
         ]
-        moved = algorithm._move(np.array([0.1, 0.9]), leaders, a=2)
+        moved = algorithm._move(np.array([[0.1, 0.9]]), leaders, a=2)
         # Alpha: A=2,C=1; beta: A=0,C=2; delta: A=-2,C=0.
-        np.testing.assert_allclose(moved, [0.4, 17 / 15])
+        np.testing.assert_allclose(moved, [[0.4, 17 / 15]])
         self.assertEqual(algorithm.random.calls, 6)
 
     def test_budget_seed_and_decoded_result(self):

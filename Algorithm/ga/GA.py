@@ -46,9 +46,10 @@ class GA(Algorithm):
     def _select(self, states, fitness):
         player = min(self.TOURNAMENT_SIZE, len(states))
         selected = []
+        scores = fitness.tolist()  # 每次只比幾個數，用 list 比 numpy 快
         for _ in range(self.N):
             ids = self.random.sample(range(len(states)), player)
-            selected.append(states[ids[np.argmax(fitness[ids])]].copy())
+            selected.append(states[max(ids, key=scores.__getitem__)].copy())
         return selected
 
     def _crossover_pair(self, first, second):

@@ -7,7 +7,6 @@
   "smoke_experiment_moving.py": "pass",
   "smoke_fitness_service.py": "pass",
   "smoke_ga.py": "pass",
-  "smoke_numba_evaluation.py": "pass",
   "smoke_problem.py": "pass",
   "smoke_ring_se.py": "pass",
   "smoke_ring_sepri.py": "pass",
@@ -19,6 +18,5 @@
   "smoke_selected_algorithms.py": "pass",
   "smoke_sensing_modes.py": "pass",
   "smoke_sensor_decode_versions.py": "pass",
-  "smoke_si_sets.py": "pass",
   "smoke_target_decode_order.py": "pass"
 }

@@ -5,10 +5,10 @@ import json
 import sys
 from pathlib import Path
 
-
-
+from experiments import PROJECT_ROOT
 from experiments.builder import configured_algorithm_params
 from experiments.config import (
+    CASE_LOG_NAME,
     DEFAULT_FITNESS_SERVICE,
     DEFAULT_ROUTING_SERVICE,
     DEFAULT_SENSING_MODE,
@@ -233,6 +233,16 @@ def build_parser():
         default=None,
         help="Optional folder name under --result-dir. Default is timestamp + algorithm.",
     )
+    parser.add_argument(
+        "--resume",
+        default=None,
+        metavar="DIR",
+        help=(
+            "Continue an interrupted experiment: repeat the original command and "
+            "add --resume <result folder>. Finished cases are skipped; different "
+            "settings are rejected. Overrides --experiment-name."
+        ),
+    )
     return parser
 
 
@@ -267,6 +277,12 @@ def parse_args(argv=None):
         parser.error("--runs must be positive")
     if args.jobs < 0:
         parser.error("--jobs must not be negative")
+    if args.resume is not None:
+        args.resume = Path(args.resume).expanduser()
+        if not args.resume.is_absolute():
+            args.resume = PROJECT_ROOT / args.resume
+        if not (args.resume / CASE_LOG_NAME).is_file():
+            parser.error(f"--resume: no {CASE_LOG_NAME} in {args.resume}")
     try:
         args.map_specs = load_map_specs(args.maps)
     except (OSError, ValueError, TypeError, json.JSONDecodeError) as error:

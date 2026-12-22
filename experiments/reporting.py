@@ -1,12 +1,14 @@
-"""CSV/JSON output: field layout, row assembly and the result folder."""
+"""CSV/JSON output: field layout, row assembly, the result folder and --resume."""
 
 import csv
+import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
 
-from Problem.services import FitnessServiceV2, FitnessServiceV3, FitnessServiceV4
+from Problem.services import FitnessServiceV2
 from Problem.services.evaluation_kernels import NUMBA_AVAILABLE, NUMBA_VERSION
 from State.PriorityEncoding import DEFAULT_PRIORITY_ENCODING
 from State.SensorEncoding import DEFAULT_SENSOR_ENCODING
@@ -14,6 +16,7 @@ from State.SensorEncoding import DEFAULT_SENSOR_ENCODING
 from experiments import PROJECT_ROOT
 from experiments.builder import algorithm_label, algorithm_params
 from experiments.config import (
+    CASE_LOG_NAME,
     DEFAULT_FITNESS_SERVICE,
     IMPLEMENTATION_NAME,
     MOVING_TARGET_ENERGY_THRESHOLD,
@@ -201,31 +204,6 @@ def build_algorithm_parameter_report(algorithms, args):
     if fitness_version == "v2":
         fitness_parameters = {
             "weights": list(FitnessServiceV2.DEFAULT_WEIGHTS),
-            "formula": (
-                "feasible fitness = 1 - (0.3 * global_depletion + "
-                "0.7 * worst_target_depletion)"
-            ),
-            "incomplete_order": (
-                "fitness = -uncovered_ratio - "
-                "0.5 / target_count * weighted_depletion"
-            ),
-            "invalid_base_score": FitnessServiceV2.INVALID_BASE_SCORE,
-        }
-    elif fitness_version == "v3":
-        fitness_parameters = {
-            "weights": list(FitnessServiceV3.DEFAULT_WEIGHTS),
-            "fully_feasible": "fitness = quality",
-            "incomplete": (
-                "fitness = -uncovered_count + 0.5 * quality"
-            ),
-            "infeasible": (
-                "fitness = -uncovered_count - disconnected_ratio - "
-                "energy_deficit_ratio"
-            ),
-        }
-    elif fitness_version == "v4":
-        fitness_parameters = {
-            "weights": list(FitnessServiceV4.DEFAULT_WEIGHTS),
             "feasible": "fitness = quality",
             "infeasible": (
                 "fitness = 0.5 * quality - 0.5 - uncovered_ratio"
@@ -349,6 +327,83 @@ def write_grouped_results(summary_rows, trace_rows, algorithms, args):
     if args.mode == "lifetime":
         write_lifetime_tables(result_root)
     print("result_dir", result_root)
+
+
+# ---- 續跑：每跑完一場就存一行，--resume 時跳過已存的場次 ------------------------
+def open_case_log(algorithms, args):
+    """建立 ``cases.jsonl``；續跑時檢查設定，回傳 ``{index: (summary_row, trace_rows)}``。
+
+    第一行是設定，之後一行一場。只有主程序會寫，平行時不會互相蓋到。
+    """
+    header = {
+        "settings": build_algorithm_parameter_report(algorithms, args),
+        "seed": args.seed,
+        "code": _code_fingerprint(),
+        "command": sys.argv[1:],
+    }
+    resume = getattr(args, "resume", None)
+    if resume is None:
+        path = resolved_result_root(args) / CASE_LOG_NAME
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(header, default=_to_python) + "\n", encoding="utf-8")
+        return {}
+
+    args._resolved_result_root = Path(resume)
+    saved, *lines = (Path(resume) / CASE_LOG_NAME).read_text(encoding="utf-8").splitlines()
+    saved = json.loads(saved)
+    header = json.loads(json.dumps(header, default=_to_python))
+    different = _different_settings(saved, header)
+    if different:
+        raise SystemExit(
+            f"[resume] 設定和原本不同：{', '.join(different)}\n"
+            f"[resume] 原本的參數：{' '.join(saved['command'])}"
+        )
+    if saved["code"] != header["code"]:
+        print("[resume] 注意：程式碼和原本跑的時候不同，新舊場次可能不能放在一起比")
+
+    done = {}
+    for line in lines:
+        try:
+            case = json.loads(line)
+        except json.JSONDecodeError:  # 中斷時只寫了一半的那一行，重跑就好
+            continue
+        done[case["index"]] = (case["summary"], case["trace"])
+    # 補換行，避免接在寫到一半的那一行後面；空行上面會略過。
+    with (Path(resume) / CASE_LOG_NAME).open("a", encoding="utf-8") as log:
+        log.write("\n")
+    return done
+
+
+def append_case(args, index, summary_row, trace_rows):
+    """跑完一場就寫進硬碟。"""
+    case = {"index": index, "summary": summary_row, "trace": trace_rows}
+    with (resolved_result_root(args) / CASE_LOG_NAME).open("a", encoding="utf-8") as log:
+        log.write(json.dumps(case, default=_to_python) + "\n")
+        log.flush()
+        os.fsync(log.fileno())
+
+
+def _to_python(value):
+    """numpy 純量轉成 Python 數字，其餘（例如路徑）轉成字串。"""
+    return value.item() if hasattr(value, "item") else str(value)
+
+
+def _different_settings(saved, current):
+    """列出不同的設定名稱。"""
+    pairs = [("seed", saved["seed"], current["seed"])]
+    pairs.append(("algorithms", saved["settings"]["algorithms"], current["settings"]["algorithms"]))
+    old, new = (x["settings"]["experiment_settings"] for x in (saved, current))
+    pairs.extend((name, old.get(name), new.get(name)) for name in sorted({*old, *new}))
+    return [name for name, before, after in pairs if before != after]
+
+
+def _code_fingerprint():
+    """會影響結果的程式碼的雜湊；還沒 commit 的改動也算在內。"""
+    digest = hashlib.sha1()
+    for folder in ("Algorithm", "Problem", "State", "experiments"):
+        for path in sorted((PROJECT_ROOT / folder).rglob("*.py")):
+            digest.update(path.read_bytes())
+    return digest.hexdigest()
 
 
 def build_result_root(args):

@@ -20,7 +20,7 @@ import State.PriorityEncoding  # noqa: F401
 def main():
     np.random.seed(11)
     problem = configure_fitness_service(
-        Problem(B=50, S=30, T=9, F=100, FILE=None), "v4"
+        Problem(B=50, S=30, T=9, F=100, FILE=None), "v2"
     )
     sensor_module = sys.modules["State.SensorEncoding"]
     priority_module = sys.modules["State.PriorityEncoding"]

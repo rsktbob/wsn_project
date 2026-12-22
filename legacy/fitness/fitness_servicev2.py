@@ -1,4 +1,6 @@
-"""Depletion-based fitness with a feasible maximum of one.
+"""舊的 fitness v2（10 月用），和現在的 ``Problem/services/fitness_servicev2.py`` 公式不同。
+
+Depletion-based fitness with a feasible maximum of one.
 
 重要函式：
 

@@ -17,7 +17,7 @@ from Algorithm.ga.GA import GA
 from Algorithm.se.sets.SA_SETS import SA_SETS
 from Algorithm.se.si_sets.SI_SETS import SI_SETS
 from Problem.Problem import Problem
-from Problem.services.fitness_servicev2 import FitnessServiceV2
+from legacy.fitness.fitness_servicev2 import FitnessServiceV2
 
 
 def build_problem(map_name: str):

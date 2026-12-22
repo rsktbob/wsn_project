@@ -25,9 +25,9 @@ class TestPSO(unittest.TestCase):
     def test_per_sensor_domains_and_boundaries(self):
         algorithm = PSO(HeterogeneousProblem(), seed=7)
         np.testing.assert_array_equal(algorithm.domains, [2, 10, 1, 10, 4, 10])
-        np.testing.assert_array_equal(algorithm._candidate(np.ones(6)).code, [1, 9, 0, 9, 3, 9])
-        np.testing.assert_array_equal(algorithm._candidate(np.zeros(6)).code, np.zeros(6))
-        self.assertIsInstance(algorithm._candidate(np.full(6, 0.5)), SensorEncoding)
+        np.testing.assert_array_equal(algorithm._candidates(np.ones((1, 6)))[0].code, [1, 9, 0, 9, 3, 9])
+        np.testing.assert_array_equal(algorithm._candidates(np.zeros((1, 6)))[0].code, np.zeros(6))
+        self.assertIsInstance(algorithm._candidates(np.full((1, 6), 0.5))[0], SensorEncoding)
 
     def test_runner_budget_and_seed(self):
         for budget in (1, 5, 11):

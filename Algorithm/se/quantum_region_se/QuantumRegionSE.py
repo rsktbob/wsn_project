@@ -78,10 +78,11 @@ class QuantumRegionSE(BaseSE):
     def evaluate_investments(self, problem, investments):
         return self.evaluator.evaluate(self, problem, investments)
 
-    def observe(self, region):
-        cumulative = np.cumsum(self.q_amplitudes[region] ** 2, axis=1)
-        draw = self.rng.random((len(self.domains), 1)) * cumulative[:, -1:]
-        return (cumulative < draw).sum(axis=1)
+    def observe(self):
+        """每個 searcher 在每一區各觀察一條染色體，回傳 observed[searcher, region]。"""
+        cumulative = np.cumsum(self.q_amplitudes ** 2, axis=2)
+        draw = self.rng.random((self.n, self.h, len(self.domains), 1)) * cumulative[:, :, -1:]
+        return (cumulative < draw).sum(axis=3)
 
     def rotate(self, region, rows, target, observed):
         a = self.q_amplitudes[region]
@@ -125,11 +126,12 @@ class QuantumRegionSE(BaseSE):
     def vision_search(self, problem):
         searcher_fitness_before = self.searcher_fitness.copy()
 
+        all_observed = self.observe()
         candidates = []
         for searcher_id in range(self.n):
             row = []
             for region in range(self.h):
-                observed = self.observe(region)
+                observed = all_observed[searcher_id, region]
                 points = self.crossover_points()
                 left, right = points if points else (0, self.code_length)
                 child = self.searchers[searcher_id].copy()

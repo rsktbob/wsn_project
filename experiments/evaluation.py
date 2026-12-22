@@ -125,7 +125,7 @@ def state_metrics(
     metrics.update(
         {
             # V1 overwrites this with its weighted coverage contribution;
-            # V2/V3 leave the raw coverage ratio in place.
+            # V2 leaves the raw coverage ratio in place.
             "coverage": coverage_ratio,
             "fitness": float(np.sum(fitness)),
             "mean_sensor_cost": float(np.mean(cost)),

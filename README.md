@@ -9,7 +9,7 @@ WSN 感測範圍排程與路由同時最佳化的實驗程式：各種元啟發�
 | --- | --- |
 | `experiment_algorithms.py` | **主入口**：跑實驗、寫結果（實作在 `experiments/`） |
 | `experiments/` | 實驗流程：`cli.py` 參數、`registry.py` 演算法名稱表、`presets.py`／`param_sets.py` 參數組（`paper2023`、`tpe`）、`runner.py` 逐段執行、`reporting.py`／`lifetime_tables.py` 寫結果 |
-| `Problem/` | 問題環境：`Problem.py` 地圖、BS、感測等級、能量參數；`services/` 覆蓋、路由、能量、fitness（`fitness_servicev4.py` 為預設），`evaluation_kernels.py` 是 numba 熱路徑 |
+| `Problem/` | 問題環境：`Problem.py` 地圖、BS、感測等級、能量參數；`services/` 覆蓋、路由、能量、fitness（`fitness_servicev2.py` 為預設，2026-12-22 前叫 v4，`fitness_service.py` 是學長版 v1；舊的 v2／v3／v5 在 `legacy/fitness/`），`evaluation_kernels.py` 是 numba 熱路徑 |
 | `State/` | 編碼與解碼：`SensorEncoding.py`（學長的編碼）、`PriorityEncoding.py`（優先權編碼）、量子版編碼、`State.py` 解出來的排程與路由 |
 | `Algorithm/` | 演算法，一個 class 一個演算法。`ga/`、`pso/`、`gwo/`、`sno/`、`quantum/`（QEA、QTS、Qdit-TS）、`se/`（`sets/` SA-SETS、`si_sets/`、`ring_se/`、`quantum_region_se/` 碩論方法 Q-Region-SE、`rl/`）、`core/` 共用契約。`*pri` 結尾＝用 PriorityEncoding 的版本。架構說明見 `Algorithm/ARCHITECTURE.md` 與各子資料夾 README |
 | `Models/` | RL 模型權重（只有 `*.training.json` 進版控） |
@@ -50,5 +50,8 @@ WSN 感測範圍排程與路由同時最佳化的實驗程式：各種元啟發�
 - `--param-set`：`paper2023`（預設，學長論文參數）或 `tpe`（TPE 調參結果）。
 - `--evaluate`：每段評估次數（預算）。
 - `--experiment-name`：結果資料夾名；演算法多時一定要給，否則資料夾名超過 255 字元，結果寫不出來。
-- 結果寫在 `experiment_results/<名稱>/`，全部跑完才寫；`lifetime_tables.md` 是每張圖的平均、標準差與配對 t 檢定。
+- 評估方式：SensorEncoding v1／PriorityEncoding v2 搭配 fitness v1 或 v2 時自動走快速評估（`Algorithm/core/fast_evaluation.py`），只有刷新最佳解時才建 `State`；`evaluate_many`／`evaluate_batch` 會整群一次算，`evaluate` 一條一條算；其他組合或被 monkeypatch 的變體自動走原流程，結果都逐位元相同。
+- SE 系列的子程序：單獨跑時開，平行工作裡不開。量執行時間時用環境變數 `WSN_SE_PROCESSES=1`／`0` 固定。2026-12-22 加入快速評估，之後的搜尋時間不能和更早的結果比。
+- 續跑：每跑完一場就存進結果資料夾的 `cases.jsonl`。中斷後用**同一條指令加 `--resume <結果資料夾>`**，只跑缺的場次；設定不同會直接報錯，程式碼改過會提醒。正在跑到一半的那幾場要從頭來。`tmp/` 變體的程式碼不在檢查範圍，自己確認沒改過。
+- 結果寫在 `experiment_results/<名稱>/`，表格與 CSV 全部跑完才寫；`lifetime_tables.md` 是每張圖的平均、標準差與配對 t 檢定。
 - 舊結果資料夾沒有表時：`~/miniconda3/envs/wsnenv/bin/python -m experiments.lifetime_tables <結果資料夾>`。

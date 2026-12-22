@@ -9,12 +9,16 @@
 * ``find_disconnected_kernel``：連不到 BS 的開啟 sensor
 * ``calculate_routing_cost_kernel``：每顆 sensor 的傳輸耗電
 * ``target_remaining_energy_kernel``：每個 target 周圍 sensor 的剩餘電量總和
+* ``worst_depletion_kernel``：fitness v2 用的最差 target 耗電比
+* ``fused_kernel``：依序呼叫上面的核心，整群染色體一次算到耗電與可行性（快速評估用）
+* ``route_and_measure_kernel``：兩個總函式共用的後半段：接路由 → 檢查等級 → 算耗電 → 查覆蓋與斷線
 * ``warm_evaluation_kernels``：開子程序前先編譯好核心
 """
 
 from __future__ import annotations
 
 import os
+from collections import namedtuple
 
 import numpy as np
 
@@ -64,18 +68,23 @@ def count_covered_targets_kernel(coverage_table, schedule):
 
 @njit(cache=True, nogil=True)
 def find_uncovered_targets_kernel(coverage_table, schedule):
-    """直接找出未覆蓋 target，找到第一顆可覆蓋 sensor 後立即停止。"""
+    """找出未覆蓋 target；先看開啟的 sensor，都蓋不到才看關閉的（level 0 正常蓋不到）。"""
     target_count = coverage_table.shape[0]
     sensor_count = coverage_table.shape[1]
     uncovered = np.empty(target_count, dtype=np.int64)
     uncovered_count = 0
+    active_ids = np.flatnonzero(schedule)
     for target_id in range(target_count):
         covered = False
-        for sensor_id in range(sensor_count):
-            level = schedule[sensor_id]
-            if coverage_table[target_id, sensor_id, level] == 1:
+        for sensor_id in active_ids:
+            if coverage_table[target_id, sensor_id, schedule[sensor_id]] == 1:
                 covered = True
                 break
+        if not covered:
+            for sensor_id in range(sensor_count):
+                if coverage_table[target_id, sensor_id, schedule[sensor_id]] == 1:
+                    covered = True
+                    break
         if not covered:
             uncovered[uncovered_count] = target_id
             uncovered_count += 1
@@ -94,29 +103,27 @@ def decode_sensor_schedule_kernel(
     target_count = coverage_table.shape[0]
     sensor_count = coverage_table.shape[1]
     levels.fill(0)
-    uncovered = np.ones(target_count, dtype=np.uint8)
+    waiting = np.arange(target_count)  # 還沒蓋到的 target，前 waiting_count 個有效
+    waiting_count = target_count
     open_ids = np.empty(sensor_count, dtype=np.int64)
     open_count = 0
 
     # 完整保留 SensorEncoding 的規則：priority 高者先處理，只有能新增
     # 覆蓋的 sensor 才會進入候選路由順序。
     for order_id in range(sensor_order.shape[0]):
+        if waiting_count == 0:
+            break
         sensor_id = int(sensor_order[order_id])
         level = int(schedule_genes[sensor_id])
-        adds_coverage = False
-        for target_id in range(target_count):
-            if (
-                uncovered[target_id] == 1
-                and coverage_table[target_id, sensor_id, level] != 0
-            ):
-                adds_coverage = True
-                break
-        if not adds_coverage:
+        left = 0
+        for index in range(waiting_count):
+            target_id = waiting[index]
+            if coverage_table[target_id, sensor_id, level] == 0:
+                waiting[left] = target_id
+                left += 1
+        if left == waiting_count:
             continue
-
-        for target_id in range(target_count):
-            if coverage_table[target_id, sensor_id, level] != 0:
-                uncovered[target_id] = 0
+        waiting_count = left
         levels[sensor_id] = level
         open_ids[open_count] = sensor_id
         open_count += 1
@@ -178,19 +185,21 @@ def decode_priority_schedule_kernel(
     target_count = coverage_table.shape[0]
     sensor_count = coverage_table.shape[1]
     levels.fill(0)
-    uncovered = np.ones(target_count, dtype=np.uint8)
+    waiting = np.arange(target_count)  # 還沒蓋到的 target，前 waiting_count 個有效
+    waiting_count = target_count
     open_ids = np.empty(sensor_count, dtype=np.int64)
     open_count = 0
     gains = np.zeros(coverage_table.shape[2], dtype=np.int64)
 
     for order_id in range(schedule_order.shape[0]):
+        if waiting_count == 0:
+            break
         sensor_id = int(schedule_order[order_id])
         level_count = int(option_counts[sensor_id])
         # target 在外、level 在內：coverage_table[t, s, :] 在記憶體中連續。
         gains[:level_count] = 0
-        for target_id in range(target_count):
-            if uncovered[target_id] == 0:
-                continue
+        for index in range(waiting_count):
+            target_id = waiting[index]
             for level in range(1, level_count):
                 if coverage_table[target_id, sensor_id, level] > 0:
                     gains[level] += 1
@@ -204,9 +213,13 @@ def decode_priority_schedule_kernel(
         if best_gain == 0:
             continue
 
-        for target_id in range(target_count):
-            if coverage_table[target_id, sensor_id, best_level] > 0:
-                uncovered[target_id] = 0
+        left = 0
+        for index in range(waiting_count):
+            target_id = waiting[index]
+            if coverage_table[target_id, sensor_id, best_level] <= 0:
+                waiting[left] = target_id
+                left += 1
+        waiting_count = left
         levels[sensor_id] = best_level
         open_ids[open_count] = sensor_id
         open_count += 1
@@ -530,6 +543,206 @@ def target_remaining_energy_kernel(target_sensor_mask, remaining_energy):
     return totals
 
 
+@njit(cache=True, nogil=True)
+def worst_depletion_kernel(target_cost, target_energy, epsilon):
+    """最差 target 的耗電比；周圍已經沒電的 target 視為耗電比 1。"""
+    worst = 0.0
+    for target_id in range(target_energy.shape[0]):
+        depletion = 1.0
+        if target_energy[target_id] > epsilon:
+            depletion = target_cost[target_id] / target_energy[target_id]
+        if np.isnan(depletion):
+            return depletion
+        if depletion > worst:
+            worst = depletion
+    return worst
+
+
+# ---- 快速評估用的核心 ----
+# 一段搜尋內不變的輸入，由 Algorithm/core/fast_evaluation.py 準備。
+# near_targets[s, :near_counts[s]] 是 sensor s 用任一等級蓋得到的 target；一顆通常只有幾個，
+# 所以選等級、查覆蓋只看這幾個，不用掃全部 target。
+SegmentTables = namedtuple("SegmentTables", (
+    "coverage_table", "option_counts", "link_capacity", "generated_load",
+    "radius_table", "sensing_costs", "distances", "energy",
+    "first_amp_factor", "second_amp_factor", "circuit_cost", "packet_energy",
+    "switch_distance", "base_station_id", "near_targets", "near_counts",
+))
+
+
+@njit(cache=True, nogil=True)
+def choose_sensor_levels_kernel(schedule_genes, sensor_order, tables, levels):
+    """規則同 ``decode_sensor_schedule_kernel``（不刪冗餘），只看每顆蓋得到的 target。"""
+    covers = tables.coverage_table
+    levels.fill(0)
+    waiting = np.ones(covers.shape[0], dtype=np.uint8)
+    waiting_count = covers.shape[0]
+    open_ids = np.empty(levels.shape[0], dtype=np.int64)
+    open_count = 0
+    for sensor_id in sensor_order:
+        if waiting_count == 0:
+            break
+        level = schedule_genes[sensor_id]
+        waiting_before = waiting_count
+        for index in range(tables.near_counts[sensor_id]):
+            target_id = tables.near_targets[sensor_id, index]
+            if waiting[target_id] == 1 and covers[target_id, sensor_id, level] != 0:
+                waiting[target_id] = 0
+                waiting_count -= 1
+        if waiting_count < waiting_before:
+            levels[sensor_id] = level
+            open_ids[open_count] = sensor_id
+            open_count += 1
+    return open_ids[:open_count]
+
+
+@njit(cache=True, nogil=True)
+def choose_priority_levels_kernel(schedule_order, tables, levels):
+    """規則同 ``decode_priority_schedule_kernel``，只看每顆蓋得到的 target。"""
+    covers = tables.coverage_table
+    near_targets, near_counts = tables.near_targets, tables.near_counts
+    levels.fill(0)
+    coverage_count = np.zeros(covers.shape[0], dtype=np.int64)
+    waiting_count = covers.shape[0]
+    open_ids = np.empty(levels.shape[0], dtype=np.int64)
+    open_count = 0
+    gains = np.zeros(covers.shape[2], dtype=np.int64)
+    for sensor_id in schedule_order:
+        if waiting_count == 0:
+            break
+        level_count = tables.option_counts[sensor_id]
+        gains[:level_count] = 0
+        for index in range(near_counts[sensor_id]):
+            target_id = near_targets[sensor_id, index]
+            if coverage_count[target_id] > 0:
+                continue
+            for level in range(1, level_count):
+                if covers[target_id, sensor_id, level] > 0:
+                    gains[level] += 1
+        best_level = 0
+        best_gain = 0
+        # 嚴格大於才更新，平手保留較小 level。
+        for level in range(1, level_count):
+            if gains[level] > best_gain:
+                best_gain = gains[level]
+                best_level = level
+        if best_gain == 0:
+            continue
+        waiting_count -= best_gain
+        for index in range(near_counts[sensor_id]):
+            target_id = near_targets[sensor_id, index]
+            if covers[target_id, sensor_id, best_level] > 0:
+                coverage_count[target_id] += 1
+        levels[sensor_id] = best_level
+        open_ids[open_count] = sensor_id
+        open_count += 1
+
+    # 從最後開的往回看：蓋到的 target 都還有別顆蓋，就關掉。
+    for open_id in range(open_count - 1, -1, -1):
+        sensor_id = open_ids[open_id]
+        level = levels[sensor_id]
+        removable = True
+        for index in range(near_counts[sensor_id]):
+            target_id = near_targets[sensor_id, index]
+            if covers[target_id, sensor_id, level] > 0 and coverage_count[target_id] < 2:
+                removable = False
+                break
+        if not removable:
+            continue
+        levels[sensor_id] = 0
+        for index in range(near_counts[sensor_id]):
+            target_id = near_targets[sensor_id, index]
+            if covers[target_id, sensor_id, level] > 0:
+                coverage_count[target_id] -= 1
+
+
+@njit(cache=True, nogil=True)
+def count_uncovered_kernel(levels, tables):
+    """沒被任何 sensor 蓋到的 target 數。"""
+    covered = np.zeros(tables.coverage_table.shape[0], dtype=np.uint8)
+    for sensor_id in range(levels.shape[0]):
+        for index in range(tables.near_counts[sensor_id]):
+            target_id = tables.near_targets[sensor_id, index]
+            if tables.coverage_table[target_id, sensor_id, levels[sensor_id]] == 1:
+                covered[target_id] = 1
+    return covered.shape[0] - int(covered.sum())
+
+
+@njit(cache=True, nogil=True)
+def route_and_measure_kernel(levels, routing_ids, tables, cost):
+    """接路由 → 檢查等級 → 算耗電 → 查電量、覆蓋、斷線。
+
+    每顆 sensor 的耗電寫進 ``cost``；回傳 (等級越界的 sensor 或 -1, 未覆蓋的 target 數,
+    是否不可行, 容量失敗的 sensor id)。
+    """
+    sensor_count = levels.shape[0]
+    base_station_id = tables.base_station_id
+    next_hops = np.empty(sensor_count, dtype=np.int64)
+    tx_load = np.empty(sensor_count, dtype=np.int64)
+    remaining_capacity = np.empty(sensor_count + 1, dtype=np.float64)
+    capacity_failed = build_routes_kernel(
+        levels, routing_ids, tables.link_capacity, tables.generated_load,
+        sensor_count, sensor_count + 1, base_station_id, True,
+        next_hops, tx_load, remaining_capacity,
+    )[3]
+    invalid = first_out_of_range_per_sensor_kernel(levels, tables.option_counts)
+    if invalid >= 0:
+        return invalid, 0, True, capacity_failed
+
+    radii = np.empty(sensor_count, dtype=np.float64)
+    for sensor_id in range(sensor_count):
+        radii[sensor_id] = tables.radius_table[sensor_id, levels[sensor_id]]
+    routing_cost = calculate_routing_cost_kernel(
+        radii, next_hops, tx_load.astype(np.float64), tables.distances,
+        tables.generated_load.astype(np.float64),
+        tables.first_amp_factor, tables.second_amp_factor,
+        tables.circuit_cost, tables.packet_energy, tables.switch_distance,
+    )
+    energy_failed = False
+    for sensor_id in range(sensor_count):
+        cost[sensor_id] = (
+            tables.sensing_costs[sensor_id, levels[sensor_id]] + routing_cost[sensor_id]
+        )
+        remaining = tables.energy[sensor_id] - cost[sensor_id]
+        if remaining < 0.0 or not np.isfinite(remaining):
+            energy_failed = True
+
+    uncovered_count = count_uncovered_kernel(levels, tables)
+    disconnected_count = len(find_disconnected_kernel(
+        next_hops, radii, base_station_id, np.zeros(sensor_count, dtype=np.uint8)
+    ))
+    infeasible = energy_failed or uncovered_count > 0 or disconnected_count > 0
+    return -1, uncovered_count, infeasible, capacity_failed
+
+
+@njit(cache=True, nogil=True)
+def fused_kernel(is_sensor, schedules, orders, tables, costs, outcomes, capacity_failed):
+    """整群染色體逐條：選等級 → ``route_and_measure_kernel``。
+
+    SensorEncoding：``schedules`` 是等級、``orders`` 是 sensor 順序。
+    PriorityEncoding：``schedules`` 是開啟順序、``orders`` 是路由順序。
+    結果寫進 ``costs``、``outcomes``（等級越界的 sensor 或 -1、未覆蓋數、是否不可行）、
+    ``capacity_failed``（容量失敗的 sensor 標 1）。
+    """
+    levels = np.empty(schedules.shape[1], dtype=np.int64)
+    for row in range(schedules.shape[0]):
+        if is_sensor:
+            routing_ids = choose_sensor_levels_kernel(
+                schedules[row], orders[row], tables, levels
+            )
+        else:
+            choose_priority_levels_kernel(schedules[row], tables, levels)
+            routing_ids = np.array([s for s in orders[row] if levels[s] > 0], dtype=np.int64)
+        invalid, uncovered, infeasible, failed = route_and_measure_kernel(
+            levels, routing_ids, tables, costs[row]
+        )
+        outcomes[row, 0] = invalid
+        outcomes[row, 1] = uncovered
+        outcomes[row, 2] = infeasible
+        for sensor_id in failed:
+            capacity_failed[row, sensor_id] = 1
+
+
 def warm_evaluation_kernels():
     """在建立 worker 前產生快取，避免 Windows 子程序同時編譯。"""
     global _KERNELS_WARMED
@@ -590,22 +803,41 @@ def warm_evaluation_kernels():
         0.0,
         87.0,
     )
+    worst_depletion_kernel(np.zeros(1), np.ones(1), 0.0)
+    tables = SegmentTables(
+        coverage, np.ones(1, dtype=np.int64), np.zeros((1, 1, 2)), schedule,
+        np.zeros((1, 1)), np.zeros((1, 1)), np.zeros((2, 2)), np.zeros(1),
+        0.0, 0.0, 0.0, 0.0, 87.0, 1, np.zeros((1, 1), dtype=np.int64), schedule,
+    )
+    row = np.zeros((1, 1), dtype=np.int64)
+    for is_sensor in (True, False):
+        fused_kernel(
+            is_sensor, row, row, tables, np.empty((1, 1)),
+            np.empty((1, 3), dtype=np.int64), np.zeros((1, 1), dtype=np.uint8),
+        )
     _KERNELS_WARMED = True
 
 
 __all__ = [
+    "SegmentTables",
     "NUMBA_AVAILABLE",
     "NUMBA_INSTALLED",
     "NUMBA_VERSION",
     "calculate_routing_cost_kernel",
     "build_routes_kernel",
+    "choose_priority_levels_kernel",
+    "choose_sensor_levels_kernel",
     "count_covered_targets_kernel",
+    "count_uncovered_kernel",
     "decode_sensor_schedule_kernel",
     "decode_priority_schedule_kernel",
     "find_disconnected_kernel",
     "find_uncovered_targets_kernel",
+    "fused_kernel",
     "first_out_of_range_kernel",
     "first_out_of_range_per_sensor_kernel",
+    "route_and_measure_kernel",
     "target_remaining_energy_kernel",
     "warm_evaluation_kernels",
+    "worst_depletion_kernel",
 ]

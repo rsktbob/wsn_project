@@ -5,6 +5,9 @@ import numpy as np
 from Algorithm.core.Algorithm import Algorithm
 from State.SensorEncoding import SensorEncoding
 
+# 位置 1.0 要落在最後一個選項，不能超出範圍。
+BELOW_ONE = np.nextafter(1.0, 0.0)
+
 
 class PSO(Algorithm):
     """Optimize sensing choices and routing priorities with a bounded swarm.
@@ -14,6 +17,8 @@ class PSO(Algorithm):
     Personal and global bests retain the continuous position that produced the
     evaluated chromosome.
     """
+
+    ENCODING = SensorEncoding
 
     def __init__(self, DP, n=30, w=0.7, c1=1.5, c2=1.5, vmax=0.2, seed=None):
         super().__init__(seed=seed)
@@ -35,9 +40,10 @@ class PSO(Algorithm):
             raise ValueError("all sensor gene domains must be positive")
         DP.prepare_coding_cache()
 
-    def _candidate(self, position):
-        bounded = np.clip(position, 0.0, np.nextafter(1.0, 0.0))
-        return SensorEncoding(np.floor(bounded * self.domains).astype(int))
+    def _candidates(self, positions):
+        """整群位置一次換成基因值，回傳每個位置的染色體。"""
+        codes = (np.clip(positions, 0.0, BELOW_ONE) * self.domains).astype(int)
+        return [self.ENCODING(code) for code in codes]
 
     def search(self, P, budget, state=None):
         if budget < 1:
@@ -61,15 +67,15 @@ class PSO(Algorithm):
 
         while self.evatime < budget:
             evaluated = min(swarm_size, budget - self.evatime)
-            for i in range(evaluated):
-                score = self.score(P, self._candidate(positions[i]))
+            candidates = self._candidates(positions[:evaluated])
+            scores = self.evaluate_many(P, candidates, record_history=True)
+            for i, score in enumerate(scores):
                 if score > personal_scores[i]:
                     personal_scores[i] = score
                     personal_positions[i] = positions[i].copy()
                 if global_position is None or score > global_score:
                     global_score = score
                     global_position = positions[i].copy()
-                self.history[self.evatime - 1] = self.fitness
 
             self.on_iteration_finish(
                 problem=P, state=self.best_state, iteration=generation, run=0,

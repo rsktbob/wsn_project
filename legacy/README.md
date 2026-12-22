@@ -16,6 +16,7 @@
 | `priority_encoding/` | PriorityEncoding 只留 EF 前的完整版本（C4 等） | PriorityEncoding 其他版本 |
 | `sa_sets2023/` | 學長 SA-SETS 原始程式重現，**可直接執行** | SA-SETS 2023 原始程式重現 |
 | `rl_experiments/` | E01–E06 RL 實驗 | rl_experiments |
+| `fitness/` | 舊的 fitness v2、v3、v5（現行只留 v1 學長版、v2 預設；現行 v2 是原本的 v4） | 最後一節 |
 | `artifacts/` | 9/19–10/10 原本在 `wsn_project/artifacts/` 的一次性腳本、報告與舊實驗結果 | artifacts |
 | `experiment/` | 原 `Algorithm/experiment/`：分散式路由、保留路由、局部排程、量子局部 v2、mealpy GA、TN-GEO 等獨立原型與結果 | experiment |
 
@@ -279,3 +280,49 @@ E07 用到的 E03／E06 環境程式已複製進 E07（`base_e03.py`、`base_e06
 
 整個資料夾原封不動搬來（程式、設計文件、log、`results/`、`.numba_cache`），各子專案說明見資料夾內 README。
 程式裡的 `from Algorithm.experiment...` 仍指向原位置，要重跑需先把 import 改成 `legacy.experiment...` 或移回原位。
+
+## fitness 舊 v2、v3、v5，以及 v4 改名 v2（2026-12-22，檔案在 `fitness/`）
+
+`--fitness-service` 現在只剩 `v1`（學長版）和 `v2`（預設）。**現在的 v2 就是原本的 v4，公式沒變，只改名字。**
+
+| 看到的名字 | 2026-12-22 之前指的是 | 現在的檔案 |
+| --- | --- | --- |
+| v1 | 學長版 | `Problem/services/fitness_service.py`（沒變） |
+| **v4** | 11/06 起的預設 | `Problem/services/fitness_servicev2.py`（**改叫 v2**） |
+| **v2** | 10 月的舊版，公式不同 | `legacy/fitness/fitness_servicev2.py` |
+| v3、v5 | 同名 | `legacy/fitness/fitness_servicev3.py`、`fitness_servicev5.py` |
+
+**同名檔案：** `Problem/services/fitness_servicev2.py`（現行，原本的 v4）和 `legacy/fitness/fitness_servicev2.py`（10 月的舊 v2）檔名、類別名都一樣，但**公式不同**，看資料夾分辨。
+
+**看舊結果：** `summary.csv`、`config.json`、週報、文件裡 12/22 之前的 fitness `v4`＝現在的 v2；12/22 之前的 `v2`＝舊 v2，**不能和現在的 v2 比**。
+更早的舊名：10/12 前後的「V5」是舊 v2 或 v3（例如 `plotting/fitness_curve_experiment.py` 的 V5 是舊 v2）。
+
+共同的品質 Q ＝ 0.3 ×（1 − 全網耗電比）＋ 0.7 ×（1 − 最差 target 耗電比），耗電比＝這個排程的耗電／目前電量。
+可行解的 fitness 都是 Q；c＝未覆蓋 target 比例，T＝target 數。
+
+| 版本 | 沒蓋滿（沒有斷線、缺電） | 斷線或電量變負 | 和現行 v2 的差別 |
+| --- | --- | --- | --- |
+| 舊 v2 | −c − (0.5/T)(1 − Q) | −2 − c − 斷線比例 − 缺電比例 | 沒蓋滿時品質只用來分平手；不可行分兩級 |
+| v3 | 0.5Q − 0.5 − c | 同舊 v2 | 不可行分兩級 |
+| v5 | 0.5Q − 0.5 − c | 0.5Q − 0.5 − c | Q 的最差 target 只算還付得起感測成本的 sensor |
+| 現行 v2（原 v4） | 0.5Q − 0.5 − c | 0.5Q − 0.5 − c | |
+
+**搬走的原因：** 現行 v2 把 v3 的兩級不可行合併成一級，取代舊 v2、v3（11/06 起為預設）；
+v5 對現行 v2 的 lifetime 是 GA −1.0%、Q-Region-SE −0.9%，都不顯著，沒採用（11/23）。
+
+**重跑舊腳本要注意：**
+- 寫 `v4` 的（`tmp/` 裡 11 月以後的多數腳本，例如 `tpe_1215/scale_run.py`）：會報錯，把 `v4` 改成 `v2` 就好；import `FitnessServiceV4` 的改成 `FitnessServiceV2`。
+- 寫 `v2` 的（`legacy/experiment/`、10 月的 `tmp/` 腳本）：**不會報錯，但會用到現在的 v2**，要重現舊結果得照下面註冊舊 v2。
+- 寫 `v3` 的（`Algorithm/se/rl/experiments/` 的 E07–E13）：會報錯，要先註冊 v3。
+
+**要再用舊版：** 在自己的腳本裡註冊，不用搬回去（正式程式不改）：
+
+```python
+from experiments.config import FITNESS_SERVICES
+from legacy.fitness.fitness_servicev3 import FitnessServiceV3
+FITNESS_SERVICES["v3"] = FitnessServiceV3   # 要在 build_problem／experiment_algorithms.main() 之前
+```
+
+舊 v2 用 `from legacy.fitness.fitness_servicev2 import FitnessServiceV2`，註冊名用 `"v2_old"`，不要蓋掉 `"v2"`。
+這三版不支援快速評估，會自動走原流程（編碼 → `State` → fitness），結果正確但較慢。
+舊 v2、v3 的測試在 `legacy/tests/smoke_fitness_service.py`，可直接執行。

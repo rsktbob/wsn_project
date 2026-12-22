@@ -5,27 +5,20 @@ import random
 
 import numpy as np
 
-from Problem.services import (
-    FitnessService,
-    FitnessServiceV2,
-    FitnessServiceV3,
-    FitnessServiceV4,
-    FitnessServiceV5,
-)
+from Problem.services import FitnessService, FitnessServiceV2
 
 IMPLEMENTATION_NAME = "algorithm"
 
 FITNESS_SERVICES = {
     "v1": FitnessService,
     "v2": FitnessServiceV2,
-    "v3": FitnessServiceV3,
-    "v4": FitnessServiceV4,
-    "v5": FitnessServiceV5,
 }
 ROUTING_SERVICES = ("v1",)
+# 每跑完一場存一行的檔案，--resume 用。
+CASE_LOG_NAME = "cases.jsonl"
 
-# 實驗預設使用 v4；歷史實驗可明確指定 --fitness-service v3。
-DEFAULT_FITNESS_SERVICE = "v4"
+# 實驗預設使用 v2（2026-12-22 前叫 v4）；v1 是學長的 fitness。舊的 v2／v3／v5 在 legacy/fitness/。
+DEFAULT_FITNESS_SERVICE = "v2"
 DEFAULT_ROUTING_SERVICE = "v1"
 DEFAULT_SENSING_MODE = "discrete"
 

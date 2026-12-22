@@ -7,6 +7,7 @@ from typing import Any
 
 import numpy as np
 
+from Algorithm.core.fast_evaluation import create_segment, is_original
 from Algorithm.core.result import AlgorithmResult
 from Problem.services.fitness_service import FitnessService
 
@@ -18,6 +19,9 @@ class Algorithm:
     and best-result tracking, the public search contract, and result packaging.
     Candidate creation and search operators remain family-specific.
     """
+
+    # 快速評估的資料；run() 期間才有，不支援的組合是 None。
+    _segment = None
 
     def __init__(self, seed=None):
         self.Fname = list(FitnessService.OBJECTIVE_NAMES)
@@ -73,7 +77,27 @@ class Algorithm:
         Encoding implementations share the ``decode(problem)`` contract. A
         decoded State is accepted directly.  Only this method consumes one
         unit of the optimizer's evaluation budget.
+
+        支援的組合走快速評估，只有刷新最佳解時才建 State。
         """
+        segment = self._segment
+        if segment is not None and segment.supports(problem, candidate):
+            code_before = candidate.code.copy()
+            objectives = segment.evaluate(candidate)
+            self.evatime += 1
+            fitness = float(np.add.reduce(objectives))
+            if self.is_new_best(fitness):
+                self.update_best(
+                    problem,
+                    segment.build_state(candidate.__class__(code_before), objectives),
+                    objectives,
+                    fitness,
+                    candidate=(
+                        candidate if source_candidate is None else source_candidate
+                    ),
+                )
+            return objectives
+
         state = self.decode_candidate(problem, candidate)
         if not all(
             hasattr(state, name)
@@ -104,28 +128,50 @@ class Algorithm:
 
     def score(self, problem, candidate):
         """Evaluate one candidate and return its summed scalar fitness."""
-        return float(np.sum(self.evaluate(problem, candidate)))
+        return float(np.add.reduce(self.evaluate(problem, candidate)))
 
     def evaluate_batch(self, problem, candidates, *, record_history=False):
         """Evaluate candidates once and return (objective vectors, scalar scores).
 
+        支援快速評估時整群一次算完，再照順序逐條記次數、更新最佳解，結果和逐條 ``evaluate`` 相同。
+        ``evaluate`` 被子類別或變體換掉時逐條呼叫它。
         When ``record_history`` is true, ``history`` must be preallocated and
         receives the running best score after each evaluation.
         """
+        segment = self._segment
+        batch = None
+        if (
+            segment is not None
+            and is_original(self, Algorithm, "evaluate")
+            and all(segment.supports(problem, candidate) for candidate in candidates)
+        ):
+            originals = [candidate.copy() for candidate in candidates]
+            batch = segment.evaluate_many(candidates)
+
         objectives = []
         scores = []
-        for candidate in candidates:
-            values = self.evaluate(problem, candidate)
+        for index, candidate in enumerate(candidates):
+            values = self.evaluate(problem, candidate) if batch is None else batch[index]
+            fitness = float(np.add.reduce(values))
+            if batch is not None:
+                self.evatime += 1
+                if self.is_new_best(fitness):
+                    state = segment.build_state(originals[index], values)
+                    self.update_best(problem, state, values, fitness, candidate=candidate)
             objectives.append(values)
-            scores.append(float(np.sum(values)))
+            scores.append(fitness)
             if record_history:
                 self.history[self.evatime - 1] = self.fitness
         return objectives, np.asarray(scores, dtype=float)
 
-    def evaluate_many(self, problem, candidates):
+    def evaluate_many(self, problem, candidates, *, record_history=False):
         """Evaluate candidates and return their scalar fitness values."""
-        _, scores = self.evaluate_batch(problem, candidates)
+        _, scores = self.evaluate_batch(problem, candidates, record_history=record_history)
         return scores
+
+    def is_new_best(self, fitness):
+        """這個 fitness 會不會刷新歷史最佳（平手不算）。"""
+        return self.best_state is None or not fitness <= self.fitness
 
     def update_best(
         self,
@@ -145,7 +191,7 @@ class Algorithm:
         meaning of "best" may replace this method.
         """
         fitness = float(fitness)
-        if self.best_state is not None and fitness <= self.fitness:
+        if not self.is_new_best(fitness):
             return False
 
         self.best_state = state.copy()
@@ -173,7 +219,15 @@ class Algorithm:
 
         # Every family uses the same search contract. The iteration limit is
         # execution state, not another positional protocol.
-        searched_state = self.search(problem, budget, state)
+        keeps_default = all(
+            is_original(self, Algorithm, name)
+            for name in ("decode_candidate", "update_best")
+        )
+        self._segment = create_segment(problem) if keeps_default else None
+        try:
+            searched_state = self.search(problem, budget, state)
+        finally:
+            self._segment = None
         best_state = (
             self.best_state.copy()
             if self.best_state is not None

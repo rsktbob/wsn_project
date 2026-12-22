@@ -165,8 +165,8 @@ RL_SETS v1–v5、`rl_sets_components.py`、`train_rl_sets.py` 及其測試與�
 | 舊名稱 | 新內部名稱 | 語意 |
 | --- | --- | --- |
 | `CreateState` | `create_candidate` | 建立一個候選編碼 |
-| `Evaluate` | `Algorithm.evaluate` | 解碼並評估一個候選解 |
-| `FitnessFunction` | `evaluate_many` / `evaluate_population` | 評估族群 |
+| `Evaluate` | `Algorithm.evaluate` | 評估一個候選解；預設組合走 `core/fast_evaluation.py`，刷新最佳解時才解碼成 `State` |
+| `FitnessFunction` | `evaluate_many` / `evaluate_population` | 評估族群；支援快速評估時整群一次算 |
 | `StateCrossOver` | concrete `_crossover` | 交配兩個候選解 |
 | `Transition` | concrete `transition` | 執行演算法專屬變異操作 |
 | `GoToRegion` | `align_region` | 對齊 SE region |

@@ -196,10 +196,13 @@ class SETS(BaseSE):
         if points is None:
             investment = searcher.copy()
         else:
-            first, second = swap_segment(searcher, good, *points)
-            investment = (
-                first if self.random.random() < 0.5 else second
+            # 只組會用到的那個子代：outer 的兩端＋inner 的中段。
+            left, right = points
+            outer, inner = (
+                (searcher, good) if self.random.random() < 0.5 else (good, searcher)
             )
+            investment = outer.copy()
+            investment.code[left:right] = inner.code[left:right]
         if self.random.random() < self.mutation_rate:
             self.mutate_candidate(problem, investment)
         return investment

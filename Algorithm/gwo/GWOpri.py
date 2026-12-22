@@ -15,16 +15,14 @@ from State.initialization import random_priority_coding
 class GWOpri(GWO):
     """GWO 的流程，搜尋 PriorityEncoding 染色體。"""
 
+    ENCODING = PriorityEncoding
+
     def __init__(self, DP, **kwargs):
         super().__init__(DP, **kwargs)
         self.domains = np.full(DP.SENSOR_NUMBER * 2, PriorityEncoding.RANK_PRECISION, dtype=int)
 
     def _initial_position(self, problem):
         return random_priority_coding(problem, self.rng).code / self.domains
-
-    def _candidate(self, position):
-        bounded = np.clip(position, 0.0, np.nextafter(1.0, 0.0))
-        return PriorityEncoding(np.floor(bounded * self.domains).astype(int))
 
 
 __all__ = ["GWOpri"]

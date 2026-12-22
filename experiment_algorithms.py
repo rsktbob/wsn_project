@@ -63,10 +63,12 @@ from experiments.registry import (
 from experiments.reporting import (
     SUMMARY_FIELDNAMES,
     TRACE_FIELDNAMES,
+    append_case,
     build_algorithm_parameter_report,
     build_result_root,
     build_trace_row,
     common_result_fields,
+    open_case_log,
     resolved_result_root,
     write_algorithm_parameters,
     write_grouped_results,
@@ -163,6 +165,7 @@ def _parallel_job_count(args, case_count):
     來回，因此工作負載是延遲受限而非吞吐受限，別的 case 正好填滿那些空檔。
     實測（A2、sa_sets、6 個 case、16 執行緒）：
     循序 120.5s、jobs=2 63.3s、jobs=4 50.4s、jobs=6 45.4s。
+    （2026-12-22 起預設組合走快速評估，平行跑時 SE 不再開市場子程序；上面是之前的實測。）
     所以預設不人為設限，只以核心數為上界避免 case 極多時開爆。
     """
     if args.jobs > 0:
@@ -172,33 +175,56 @@ def _parallel_job_count(args, case_count):
 
 
 def _run_cases(args, algorithms):
-    """Return one (index, summary_row, trace_rows) tuple per case."""
+    """Return one (index, summary_row, trace_rows) tuple per case.
+
+    每跑完一場就存檔；``--resume`` 時跳過已存的場次。每場的 seed 固定，
+    所以跳過不影響其他場的結果。
+    """
     cases = _build_cases(args, algorithms)
+    done = open_case_log(algorithms, args)
+    pending = [case for case in cases if case[0] not in done]
+    if done:
+        print(f"[resume] 已完成 {len(done)} 場，剩 {len(pending)} 場")
+    results = [(index, *rows) for index, rows in done.items()]
+    for result in _iterate_cases(pending, args):
+        append_case(args, *result)
+        results.append(result)
+    return results
+
+
+def _iterate_cases(cases, args):
+    """Yield each case's result as soon as it finishes, in any order."""
     if args.execution != "parallel" or len(cases) < 2:
-        return [_run_one_case(case, args) for case in cases]
+        yield from (_run_one_case(case, args) for case in cases)
+        return
 
     # 繪圖後端與互動視窗無法安全地在多個子程序同時使用。
     if getattr(args, "draw_save", False) or getattr(args, "show", False):
         print(
             "[execution] --draw-save/--show 需要單一程序，已改用 sequential"
         )
-        return [_run_one_case(case, args) for case in cases]
+        yield from (_run_one_case(case, args) for case in cases)
+        return
 
     jobs = _parallel_job_count(args, len(cases))
     if jobs < 2:
-        return [_run_one_case(case, args) for case in cases]
+        yield from (_run_one_case(case, args) for case in cases)
+        return
 
     print(f"[execution] parallel: {len(cases)} 個 case，同時跑 {jobs} 個")
     # ProcessPoolExecutor 的 worker 不是 daemon，因此每個 case 仍能啟動
     # 自己的 SE 市場子程序；multiprocessing.Pool 的 daemon worker 不行。
-    results = []
     with ProcessPoolExecutor(max_workers=jobs) as executor:
         futures = [
             executor.submit(_run_one_case, case, args) for case in cases
         ]
-        for future in as_completed(futures):
-            results.append(future.result())
-    return results
+        try:
+            for future in as_completed(futures):
+                yield future.result()
+        except BaseException:
+            # 有一場出錯或被中斷：還沒開始的不要再跑，已存的可以續跑。
+            executor.shutdown(wait=False, cancel_futures=True)
+            raise
 
 
 def main():

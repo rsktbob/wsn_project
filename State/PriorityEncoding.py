@@ -64,7 +64,7 @@ class PriorityEncoding(Encoding):
         return cls(code)
 
     def copy(self):
-        return self.__class__(self.code.copy())
+        return self.__class__(self.code)
 
     def _order(self, base, genes):
         """priority = base × (0.5 + gene / 9)，由高到低排序。"""

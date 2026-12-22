@@ -2,10 +2,48 @@
 
 重要函式：
 
+* ``initial_target_energy``：正規化用的初始電量（總和、最少的 target）
+* ``original_components``：三個分量的公式（``FitnessService`` 與快速評估
+  ``Algorithm/core/fast_evaluation.py`` 共用）
 * ``FitnessService.evaluate_state``：回傳三個 fitness 分量，總和就是 fitness
 """
 
 import numpy as np
+
+
+def initial_target_energy(problem):
+    """回傳 (所有 target 周圍初始電量的總和, 周圍初始電量最少的 target 的電量)。"""
+    mask = problem.target_sensor_mask
+    return (
+        np.sum(problem.initial_energy * mask),
+        problem.initial_energy * np.min(np.sum(mask, axis=1)),
+    )
+
+
+def original_components(
+    remaining_energy, target_remaining_energy, initial_energy_sums,
+    uncovered_count, target_count, w1, w2, w3,
+):
+    """三個分量，相加就是 fitness；有 sensor 電量變負時固定回傳 (-1, -5, -1)。"""
+    if np.any(remaining_energy < 0):
+        return -1, -5, -1
+
+    total_initial, min_initial = initial_energy_sums
+    energy_balance_score = 0
+    if total_initial != 0:
+        energy_balance_score = np.sum(target_remaining_energy) / total_initial
+
+    min_target_remaining = (
+        np.min(target_remaining_energy) if len(target_remaining_energy) > 0 else 0
+    )
+    min_energy_score = 0
+    if min_target_remaining >= 0 and min_initial != 0:
+        min_energy_score = min_target_remaining / min_initial
+
+    coverage_score = 0
+    if target_count != 0:
+        coverage_score = (target_count - uncovered_count) / target_count
+    return w1 * energy_balance_score, w2 * min_energy_score, w3 * coverage_score
 
 
 class FitnessService:
@@ -40,57 +78,25 @@ class FitnessService:
         )
         problem.target_red = target_remaining_energy
 
-        total_target_remaining_energy = np.sum(target_remaining_energy)
-        total_initial_target_energy = np.sum(
-            problem.initial_energy * problem.target_sensor_mask
-        )
-        if total_initial_target_energy == 0:
-            energy_balance_score = 0
-        else:
-            energy_balance_score = (
-                total_target_remaining_energy / total_initial_target_energy
-            )
-
-        if len(target_remaining_energy) > 0:
-            min_target_remaining_energy = np.min(target_remaining_energy)
-        else:
-            min_target_remaining_energy = 0
-
-        min_initial_target_energy = problem.initial_energy * np.min(
-            np.sum(problem.target_sensor_mask, axis=1)
-        )
-        min_energy_score = 0
-        if min_target_remaining_energy >= 0 and min_initial_target_energy != 0:
-            min_energy_score = (
-                min_target_remaining_energy / min_initial_target_energy
-            )
-
-        energy_failed_sensors = np.where(remaining_energy < 0)[0]
-        if len(energy_failed_sensors) > 0:
-            if debug:
-                print("energy failed sensors", energy_failed_sensors)
-                for sensor_id in energy_failed_sensors:
-                    print(
-                        sensor_id,
-                        state.levels[sensor_id],
-                        state.next_hops[sensor_id],
-                        remaining_energy[sensor_id],
-                    )
-            return -1, -5, -1
-
-        uncovered_targets = problem.find_uncovered_targets(state.levels)
-        if len(problem.target) == 0:
-            coverage_score = 0
-        else:
-            coverage_score = (
-                len(problem.target) - len(uncovered_targets)
-            ) / len(problem.target)
-
-        return (
-            self.w1 * energy_balance_score,
-            self.w2 * min_energy_score,
-            self.w3 * coverage_score,
+        if debug:
+            for sensor_id in np.where(remaining_energy < 0)[0]:
+                print(
+                    "energy failed sensor",
+                    sensor_id,
+                    state.levels[sensor_id],
+                    state.next_hops[sensor_id],
+                    remaining_energy[sensor_id],
+                )
+        return original_components(
+            remaining_energy,
+            target_remaining_energy,
+            initial_target_energy(problem),
+            len(problem.find_uncovered_targets(state.levels)),
+            len(problem.target),
+            self.w1,
+            self.w2,
+            self.w3,
         )
 
 
-__all__ = ["FitnessService"]
+__all__ = ["FitnessService", "initial_target_energy", "original_components"]

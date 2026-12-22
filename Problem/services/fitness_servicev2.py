@@ -1,18 +1,58 @@
 """Two-case fitness: feasible states graded by quality, every other state
 scored on one shared penalty scale.
 
+2026-12-22 從 v4 改名為 v2（公式不變）；之前結果裡寫的 v4 就是這一版，寫的 v2 是
+``legacy/fitness/fitness_servicev2.py``。v3、v5 也在 ``legacy/fitness/``。
+
 重要函式：
 
-* ``FitnessServiceV4._quality_components``：品質＝0.3 ×（1 − 全網耗電比）＋ 0.7 ×（1 − 最差 target 耗電比）
-* ``FitnessServiceV4.evaluate_state``：只分兩種：可行＝品質；不可行＝0.5 × 品質 − 0.5 − 未覆蓋比例
+* ``quality_components``：品質公式（``FitnessServiceV2`` 與快速評估 ``Algorithm/core/fast_evaluation.py`` 共用）
+* ``total_components``：依可行／不可行把品質換成三個 fitness 分量（同上，共用）
+* ``FitnessServiceV2._quality_components``：品質＝0.3 ×（1 − 全網耗電比）＋ 0.7 ×（1 − 最差 target 耗電比）
+* ``FitnessServiceV2.evaluate_state``：只分兩種：可行＝品質；不可行＝0.5 × 品質 − 0.5 − 未覆蓋比例
 """
 
 from __future__ import annotations
 
 import numpy as np
 
+from Problem.services.evaluation_kernels import worst_depletion_kernel
 
-class FitnessServiceV4:
+
+def quality_components(cost, total_energy, target_energy, target_mask, w1, w2, epsilon):
+    """品質的兩個分量：w1 ×（1 − 全網耗電比）、w2 ×（1 − 最差 target 耗電比）。
+
+    ``total_energy`` 是全網電量總和、``target_energy`` 是每個 target 周圍 sensor 的
+    電量總和；兩者在一段搜尋內不變，由呼叫端準備。
+    """
+    positive_cost = np.maximum(cost, 0.0)
+    # 加總與矩陣乘法留在 numpy：numba 的加總順序不同，最後一位會差。
+    global_depletion = 1.0
+    if total_energy > epsilon:
+        total_cost = float(np.add.reduce(positive_cost))
+        global_depletion = min(max(total_cost / total_energy, 0.0), 1.0)
+    worst_target_depletion = min(
+        worst_depletion_kernel(target_mask @ positive_cost, target_energy, epsilon), 1.0
+    )
+    return w1 * (1.0 - global_depletion), w2 * (1.0 - worst_target_depletion)
+
+
+def total_components(
+    energy_component, target_component, infeasible, uncovered_percent, infeasible_weight
+):
+    """三個分量，相加就是 fitness：可行＝品質；不可行＝0.5 × 品質 − 0.5 − 未覆蓋比例。"""
+    quality = energy_component + target_component
+    fitness = quality
+    if infeasible:
+        fitness = infeasible_weight * quality - infeasible_weight - uncovered_percent
+    return (
+        energy_component,
+        target_component,
+        fitness - energy_component - target_component,
+    )
+
+
+class FitnessServiceV2:
     """Score states as feasible or infeasible only.
 
     ``quality`` is the same as v3::
@@ -63,40 +103,16 @@ class FitnessServiceV4:
 
     def _quality_components(self, energy, cost):
         """Return the two energy-quality components for one schedule."""
-        positive_cost = np.maximum(cost, 0.0)
-        total_energy = float(np.sum(np.maximum(energy, 0.0)))
-        if total_energy <= self.EPSILON:
-            global_depletion = 1.0
-        else:
-            global_depletion = float(
-                np.clip(np.sum(positive_cost) / total_energy, 0.0, 1.0)
-            )
-
-        target_energy = np.asarray(
-            self.problem.target_sensor_mask @ energy,
-            dtype=float,
+        target_mask = self.problem.target_sensor_mask
+        return quality_components(
+            cost,
+            total_energy=float(np.sum(np.maximum(energy, 0.0))),
+            target_energy=np.asarray(target_mask @ energy, dtype=float),
+            target_mask=target_mask,
+            w1=self.w1,
+            w2=self.w2,
+            epsilon=self.EPSILON,
         )
-        target_cost = np.asarray(
-            self.problem.target_sensor_mask @ positive_cost,
-            dtype=float,
-        )
-        if len(target_energy) == 0:
-            worst_target_depletion = 0.0
-        else:
-            target_depletion = np.ones_like(target_energy, dtype=float)
-            np.divide(
-                target_cost,
-                target_energy,
-                out=target_depletion,
-                where=target_energy > self.EPSILON,
-            )
-            worst_target_depletion = float(
-                np.clip(np.max(target_depletion), 0.0, 1.0)
-            )
-
-        energy_component = self.w1 * (1.0 - global_depletion)
-        target_component = self.w2 * (1.0 - worst_target_depletion)
-        return energy_component, target_component
 
     def evaluate_state(self, state, debug=False):
         """Return three components whose sum is the fitness."""
@@ -118,7 +134,6 @@ class FitnessServiceV4:
         energy_component, target_component = self._quality_components(
             energy, cost
         )
-        quality = energy_component + target_component
 
         uncovered_count = len(problem.find_uncovered_targets(state))
         target_count = int(problem.TARGET_NUMBER)
@@ -134,26 +149,22 @@ class FitnessServiceV4:
             (~np.isfinite(remaining_energy)) | (remaining_energy < 0.0)
         )
 
-        if uncovered_count or disconnected_count or len(energy_failed):
-            desired_fitness = (
-                self.INFEASIBLE_QUALITY_WEIGHT * quality
-                - self.INFEASIBLE_QUALITY_WEIGHT
-                - uncovered_percent
+        infeasible = bool(
+            uncovered_count or disconnected_count or len(energy_failed)
+        )
+        if infeasible and debug:
+            print("energy failed sensors", energy_failed)
+            print("disconnected sensors", disconnected_ids)
+        return tuple(
+            float(value)
+            for value in total_components(
+                energy_component,
+                target_component,
+                infeasible,
+                uncovered_percent,
+                self.INFEASIBLE_QUALITY_WEIGHT,
             )
-            if debug:
-                print("energy failed sensors", energy_failed)
-                print("disconnected sensors", disconnected_ids)
-        else:
-            desired_fitness = quality
-
-        constraint_component = (
-            desired_fitness - energy_component - target_component
-        )
-        return (
-            float(energy_component),
-            float(target_component),
-            float(constraint_component),
         )
 
 
-__all__ = ["FitnessServiceV4"]
+__all__ = ["FitnessServiceV2", "quality_components", "total_components"]

@@ -21,12 +21,13 @@ The final preset uses `n=8`, `h=4`, `w=4`, rotation `0.20π`, and probability
 floor `0.01`. `w` is kept to match the recorded preset, although this variant
 always observes each region once; each full round costs 64 evaluations. The
 encoding classes pin the final decoder versions independently of the project
-wide defaults. To reproduce the recorded setup, also select fitness v4:
+wide defaults. To reproduce the recorded setup, also select fitness v2
+(named v4 before 2026-12-22):
 
 ```bash
 python experiment_algorithms.py --algorithm quantum_region_se quantum_region_se_pri \
   --mode lifetime --maps data/100100100_QUICK_MAP_TEST --runs 5 --seed 7 \
-  --evaluate 10000 --fitness-service v4
+  --evaluate 10000 --fitness-service v2
 ```
 
 The recorded experimental results are under

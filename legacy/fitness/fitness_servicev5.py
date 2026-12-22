@@ -1,10 +1,10 @@
-"""v4 fitness whose target neighbourhood depends on the current energy.
+"""v2（2026-12-22 前叫 v4）fitness whose target neighbourhood depends on the current energy.
 
 重要函式：
 
 * ``FitnessServiceV5._affordable_target_mask``：sensor i 算 target t 的周圍，
   只在 i 有某個 level 蓋得到 t、且該 level 的感測成本 ≤ i 目前電量
-* ``FitnessServiceV5._quality_components``：與 v4 相同，只把最差 target
+* ``FitnessServiceV5._quality_components``：與 v2 相同，只把最差 target
   耗電比的 ``target_sensor_mask`` 換成上面的電量版 mask
 """
 
@@ -12,17 +12,17 @@ from __future__ import annotations
 
 import numpy as np
 
-from Problem.services.fitness_servicev4 import FitnessServiceV4
+from Problem.services.fitness_servicev2 import FitnessServiceV2
 
 
-class FitnessServiceV5(FitnessServiceV4):
-    """Same as v4 except for which sensors count around each target.
+class FitnessServiceV5(FitnessServiceV2):
+    """Same as v2 except for which sensors count around each target.
 
-    v4 uses ``target_sensor_mask``: sensor i belongs to target t when any
+    v2 uses ``target_sensor_mask``: sensor i belongs to target t when any
     level of i covers t, regardless of energy.  v5 keeps i only when one of
     those covering levels has sensing cost ``<= energy[i]`` at the start of
     the segment.  Routing cost is not included, since it depends on the
-    schedule.  A target with no affordable sensor keeps v4's rule and gets
+    schedule.  A target with no affordable sensor keeps v2's rule and gets
     depletion 1.
     """
 

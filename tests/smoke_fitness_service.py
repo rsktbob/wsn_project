@@ -12,8 +12,11 @@ if str(PROJECT_ROOT) not in sys.path:
 
 from Problem.Problem import Problem
 from Problem.services.fitness_service import FitnessService
-from Problem.services.fitness_servicev2 import FitnessServiceV2
-from Problem.services.fitness_servicev3 import FitnessServiceV3
+from Problem.services.fitness_servicev2 import (
+    FitnessServiceV2,
+    quality_components,
+    total_components,
+)
 from State.SensorEncoding import SensorEncoding
 from State.State import State
 
@@ -51,188 +54,53 @@ def expected_original_fitness(problem, state):
     )
 
 
-def expected_v5_fitness(problem, service, state, target_summed=False):
+def expected_v2_fitness(problem, service, state):
     energy = np.asarray(problem.energy, dtype=float)
     cost = np.asarray(problem.calculate_total_cost(state), dtype=float)
-    remaining = energy - cost
-    positive_cost = np.maximum(cost, 0.0)
-    total_energy = np.sum(np.maximum(energy, 0.0))
-    target_energy = problem.target_sensor_mask @ energy
-    target_cost = problem.target_sensor_mask @ positive_cost
-    if target_summed:
-        aggregate_depletion = np.clip(
-            np.sum(target_cost) / np.sum(target_energy),
-            0.0,
-            1.0,
-        )
-    else:
-        aggregate_depletion = np.clip(
-            np.sum(positive_cost) / total_energy,
-            0.0,
-            1.0,
-        )
-    target_depletion = np.ones_like(target_energy, dtype=float)
-    np.divide(
-        target_cost,
-        target_energy,
-        out=target_depletion,
-        where=target_energy > service.EPSILON,
-    )
-    worst_target_depletion = np.clip(np.max(target_depletion), 0.0, 1.0)
-    energy_component = service.w1 * (1.0 - aggregate_depletion)
-    target_component = service.w2 * (1.0 - worst_target_depletion)
+    global_depletion = np.sum(cost) / np.sum(energy)
+    mask = problem.target_sensor_mask
+    worst_depletion = np.max((mask @ cost) / (mask @ energy))
+    energy_component = service.w1 * (1.0 - min(global_depletion, 1.0))
+    target_component = service.w2 * (1.0 - min(worst_depletion, 1.0))
     quality = energy_component + target_component
-    loss = 1.0 - quality
 
     uncovered = len(problem.find_uncovered_targets(state))
-    coverage_deficit = uncovered / problem.TARGET_NUMBER
-    disconnected = len(problem.find_disconnected(state))
-    failed = np.any((~np.isfinite(remaining)) | (remaining < 0.0))
-    if failed or disconnected:
-        active = max(
-            1,
-            np.count_nonzero(problem.resolve_state_radius(state) > 0),
-        )
-        finite_deficit = np.where(
-            np.isfinite(remaining),
-            np.maximum(-remaining, 0.0),
-            np.maximum(energy, 0.0),
-        )
-        desired = (
-            service.INVALID_BASE_SCORE
-            - coverage_deficit
-            - disconnected / active
-            - np.sum(finite_deficit) / total_energy
-        )
-    elif uncovered:
-        desired = (
-            -coverage_deficit
-            - 0.5 / problem.TARGET_NUMBER * loss
-        )
-    else:
-        desired = quality
+    infeasible = (
+        uncovered or len(problem.find_disconnected(state)) or np.any(energy < cost)
+    )
+    fitness = quality
+    if infeasible:
+        fitness = 0.5 * quality - 0.5 - uncovered / problem.TARGET_NUMBER
     return np.asarray(
-        [
-            energy_component,
-            target_component,
-            desired - energy_component - target_component,
-        ]
+        [energy_component, target_component, fitness - quality]
     )
 
 
-class _FakeState:
-    pass
+def numpy_quality_components(cost, total_energy, target_energy, target_mask, w1, w2, epsilon):
+    """2026-12-22 改用 numba 之前的寫法，用來確認逐位元相同。"""
+    positive_cost = np.maximum(cost, 0.0)
+    global_depletion = 1.0
+    if total_energy > epsilon:
+        global_depletion = min(max(float(np.add.reduce(positive_cost)) / total_energy, 0.0), 1.0)
+    depletion = np.ones(len(target_energy))
+    np.divide(target_mask @ positive_cost, target_energy, out=depletion, where=target_energy > epsilon)
+    worst = min(max(float(depletion.max()), 0.0), 1.0)
+    return w1 * (1.0 - global_depletion), w2 * (1.0 - worst)
 
 
-class _FakeProblem:
-    """Minimal double exposing exactly what FitnessServiceV3 reads.
-
-    Every sensor shares the same energy (10.0) and the same flat sensing
-    cost, so with an all-ones ``target_sensor_mask`` both depletion ratios
-    collapse to ``cost / 10.0`` -- i.e. ``quality = 1 - cost / 10.0``. Use
-    ``cost_for_quality`` to pick a cost that lands on an exact desired
-    quality value.
-    """
-
-    def __init__(self, target_count, sensor_count, disconnected_ids, cost=0.0):
-        self.TARGET_NUMBER = target_count
-        self.energy = np.full(sensor_count, 10.0)
-        self.target_sensor_mask = np.ones((target_count, sensor_count))
-        self._disconnected_ids = disconnected_ids
-        self._cost = cost
-
-    @staticmethod
-    def cost_for_quality(quality):
-        return 10.0 * (1.0 - quality)
-
-    def state_radius(self, state):
-        return np.full(len(self.energy), 5.0)
-
-    def calculate_total_cost(self, state, sensing_radii=None):
-        return np.full(len(self.energy), self._cost)
-
-    def calculate_target_remaining_energy(self, remaining_energy):
-        return self.target_sensor_mask @ remaining_energy
-
-    def find_uncovered_targets(self, state):
-        return list(range(state.uncovered_count))
-
-    def find_disconnected(self, state, sensing_radii=None):
-        return self._disconnected_ids
-
-
-def test_v3_tier_ordering_regression():
-    """An infeasible state must never outscore a healthier incomplete one.
-
-    Before the fix, V3 scored both tiers with the raw uncovered target
-    count, so a mildly-infeasible state (few uncovered, one disconnected
-    sensor) could outscore a badly-incomplete-but-healthy state (more
-    uncovered, nothing broken) -- the opposite of the intended
-    feasible > incomplete > infeasible ordering. Regression case for that.
-    """
-    target_count, sensor_count = 5, 2
-
-    mildly_infeasible = _FakeState()
-    mildly_infeasible.uncovered_count = 1
-    infeasible_service = FitnessServiceV3(
-        _FakeProblem(target_count, sensor_count, disconnected_ids=[0])
-    )
-    infeasible_score = float(
-        np.sum(infeasible_service.evaluate_state(mildly_infeasible))
-    )
-
-    badly_incomplete_but_healthy = _FakeState()
-    badly_incomplete_but_healthy.uncovered_count = 3
-    incomplete_service = FitnessServiceV3(
-        _FakeProblem(target_count, sensor_count, disconnected_ids=[])
-    )
-    incomplete_score = float(
-        np.sum(incomplete_service.evaluate_state(badly_incomplete_but_healthy))
-    )
-
-    assert incomplete_score > infeasible_score, (
-        "incomplete state must outrank infeasible state regardless of "
-        "relative uncovered-target counts"
-    )
-    print("smoke_fitness_servicev3_tier_ordering_ok")
-
-
-def test_v3_feasible_beats_any_incomplete():
-    """Every feasible state beats every incomplete one.
-
-    The incomplete tier is shifted down by INCOMPLETE_QUALITY_WEIGHT, so
-    its best value approaches 0 from below, while feasible states start
-    at quality 0. The tiers do not overlap.
-    """
-    target_count, sensor_count = 100, 4
-
-    near_miss = _FakeState()
-    near_miss.uncovered_count = 1
-    problem = _FakeProblem(
-        target_count, sensor_count, disconnected_ids=[],
-        cost=_FakeProblem.cost_for_quality(1.0),
-    )
-    incomplete_score = float(
-        np.sum(FitnessServiceV3(problem).evaluate_state(near_miss))
-    )
-
-    fully_covered_worst = _FakeState()
-    fully_covered_worst.uncovered_count = 0
-    worst_problem = _FakeProblem(
-        target_count, sensor_count, disconnected_ids=[],
-        cost=_FakeProblem.cost_for_quality(0.0),
-    )
-    feasible_score = float(
-        np.sum(FitnessServiceV3(worst_problem).evaluate_state(
-            fully_covered_worst
-        ))
-    )
-
-    assert incomplete_score < feasible_score, (
-        "even a near-complete, perfect-quality state must lose to a "
-        "fully-covered state with quality 0"
-    )
-    print("smoke_fitness_servicev3_feasible_beats_incomplete_ok")
+def check_numba_formula():
+    """各種 sensor 數、電量快用完、target 周圍沒電，都要逐位元相同。"""
+    rng = np.random.default_rng(0)
+    for case in range(4000):
+        sensors, targets = (int(rng.integers(1, high)) for high in (400, 60))
+        cost = rng.random(sensors) * 10.0 ** rng.uniform(-6, 0, sensors)
+        cost[rng.random(sensors) < 0.3] = 0.0
+        mask = (rng.random((targets, sensors)) < 0.2).astype(float)
+        energy = rng.random(sensors) * (0.0 if case % 50 == 0 else 10.0 ** rng.uniform(-4, 1))
+        arguments = (cost, float(np.sum(energy)), mask @ energy, mask, 0.3, 0.7, 1e-15)
+        expected = np.asarray(numpy_quality_components(*arguments))
+        actual = np.asarray(quality_components(*arguments), dtype=float)
+        assert expected.tobytes() == actual.tobytes(), (case, sensors, expected, actual)
 
 
 def main():
@@ -274,30 +142,30 @@ def main():
         expected_original_fitness(problem, state),
     )
 
-    # V5 directly scores depletion against current energy.  Fully feasible
-    # states are in [0, 1], incomplete states are below zero, and the all-off
-    # state still exposes the two maximum quality components before its
-    # feasibility contribution is applied.
-    v5 = FitnessServiceV2(problem)
-    assert v5.objective_names == [
+    # v2 scores depletion against current energy: feasible states are in
+    # [0, 1], infeasible ones are at most zero.
+    v2 = FitnessServiceV2(problem)
+    assert v2.objective_names == [
         "energy_efficiency",
         "target_region_balance",
         "constraint_score",
     ]
-    np.testing.assert_allclose([v5.w1, v5.w2], [0.3, 0.7])
-    np.testing.assert_allclose(v5.evaluate_state(all_off), [0.3, 0.7, -2.0])
-    assert np.isclose(np.sum(v5.evaluate_state(all_off)), -1.0)
-    v5_values = np.asarray(v5.evaluate_state(state), dtype=float)
+    np.testing.assert_allclose([v2.w1, v2.w2], [0.3, 0.7])
+    # 全關：品質 1、全部沒蓋到，fitness = 0.5 - 0.5 - 1 = -1。
+    np.testing.assert_allclose(v2.evaluate_state(all_off), [0.3, 0.7, -2.0])
     np.testing.assert_allclose(
-        v5_values,
-        expected_v5_fitness(problem, v5, state),
+        v2.evaluate_state(state),
+        expected_v2_fitness(problem, v2, state),
+        atol=1e-12,
     )
-    assert np.sum(v5_values) <= 1.0
 
+    # 可行的最差解（品質 0）仍不輸給只差 1 個 target、品質 1 的解。
+    assert sum(total_components(0.0, 0.0, False, 0.0, 0.5)) == 0.0
+    assert sum(total_components(0.3, 0.7, True, 0.01, 0.5)) < 0.0
+
+    check_numba_formula()
     print("smoke_fitness_service_ok")
 
 
 if __name__ == "__main__":
     main()
-    test_v3_tier_ordering_regression()
-    test_v3_feasible_beats_any_incomplete()
